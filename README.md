@@ -1,0 +1,147 @@
+# CrabTracker
+
+Mod gratuito para **Everything is Crab** que acompanha a conquista que você escolher e avisa, na hora de evoluir, quais cartas ajudam e quais estragam o plano.
+
+**[⬇ Baixar a versão mais recente](https://github.com/viitus/CrabTracker/releases/latest)** · [Como instalar](#como-instalar) · [Como usar](#como-usar) · [Problemas comuns](#problemas-comuns) · [Como desinstalar](#como-desinstalar)
+
+![Tela de evolução com a caixa da conquista e um selo de pré-requisito na carta Carapaça](docs/imagens/evolucao.jpg)
+
+> **English:** CrabTracker tracks one achievement and marks which evolutions help or block it. The mod's own labels are in Brazilian Portuguese only for now; evolution and achievement names follow the game's language.
+
+## Antes de instalar
+
+- O mod é feito por fã. Não é oficial nem tem ligação com a Odd Dreams Digital.
+- Ele **só lê** o jogo. Não desbloqueia conquistas, não muda a partida e não dá vantagem além dos avisos.
+- Usar mods é por sua conta e risco. O jogo tem ranking e código contra trapaças, e não sabemos como ele trata partidas com mods.
+- Funciona em **Windows de 64 bits**, com o jogo da **Steam**. Foi testado na versão **1.3.3** do jogo com o MelonLoader **0.7.5**, em um único computador.
+- Os selos e avisos do mod estão em **português**.
+
+## Como instalar
+
+Você não precisa saber programar. São quatro etapas, feitas uma única vez.
+
+### 1. Instale o .NET 6 da Microsoft
+
+É um componente do Windows que o carregador de mods usa.
+
+1. Baixe o [.NET Runtime 6.0.36 para Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer), no site da Microsoft.
+2. Abra o arquivo baixado e clique em **Install** (Instalar).
+
+A Microsoft não atualiza mais o .NET 6, mas é a versão que o MelonLoader exige.
+
+### 2. Instale o MelonLoader
+
+É o programa que permite ao jogo carregar mods. É gratuito e de código aberto.
+
+1. **Feche o jogo.**
+2. Baixe o [MelonLoader.Installer.exe](https://github.com/LavaGang/MelonLoader.Installer/releases/latest/download/MelonLoader.Installer.exe), da página oficial.
+3. Abra o instalador. O Windows pode mostrar um aviso por não conhecer o programa. Confira se você baixou pelo link acima antes de continuar.
+4. Clique em **Everything is Crab** na lista. Se ele não aparecer, use **Add Game Manually** e escolha o arquivo `Everything is Crab.exe` na [pasta do jogo](#onde-fica-a-pasta-do-jogo).
+5. Escolha a versão **0.7.5** e clique em **Install**.
+
+### 3. Abra o jogo uma vez
+
+1. Abra o jogo pela Steam, **com internet**.
+2. Uma janela preta com texto aparece junto. É normal: é o MelonLoader preparando o jogo. A primeira vez pode levar alguns minutos.
+3. Quando chegar ao menu principal, **feche o jogo**.
+
+### 4. Coloque o CrabTracker
+
+1. Na [página de downloads](https://github.com/viitus/CrabTracker/releases/latest), em **Assets**, baixe o arquivo **CrabTracker** que termina em `.zip`. Não baixe os que se chamam "Source code".
+2. Clique no arquivo com o botão direito e escolha **Extrair Tudo**.
+3. Dentro da pasta extraída há duas pastas: `Mods` e `UserData`. Copie as duas.
+4. Abra a [pasta do jogo](#onde-fica-a-pasta-do-jogo) e cole. Se o Windows perguntar, aceite mesclar as pastas e substituir os arquivos.
+
+No fim, deve ficar assim:
+
+```text
+Everything is Crab
+├── Everything is Crab.exe
+├── MelonLoader
+├── Mods
+│   └── CrabTracker.dll
+└── UserData
+    └── CrabTracker
+        └── recipes.json
+```
+
+Abra o jogo e aperte **F8**. Se a lista de conquistas aparecer, deu certo.
+
+### Onde fica a pasta do jogo
+
+Na Steam, clique com o botão direito em **Everything is Crab** > **Gerenciar** > **Explorar arquivos locais**.
+
+## Como usar
+
+1. Aperte **F8** e clique na conquista que quer acompanhar. A roda do mouse rola a lista, e F8 fecha.
+2. A estrela marca as conquistas que têm avisos. Nas outras, a caixa mostra a descrição e o progresso.
+3. Jogue normalmente. Os avisos aparecem sozinhos.
+4. Para parar, aperte F8 e escolha **Nenhuma**.
+
+![Lista de conquistas aberta com a tecla F8](docs/imagens/lista.jpg)
+
+### Durante a partida
+
+| Selo na carta | O que quer dizer |
+|---|---|
+| **NECESSÁRIA** | É uma peça da conquista. |
+| **PRÉ-REQUISITO** | Libera uma peça da conquista. |
+| **BLOQUEIA** | Impede uma peça da conquista. Evite. |
+| **AJUDA** | Facilita, mas não é obrigatória. |
+| **ATRAPALHA** | Joga contra, sem impedir. |
+
+Carta sem selo não interfere na conquista, até onde o mod sabe.
+
+![Tela de especialização: Dominante bloqueia e Barbatana Caudal é necessária](docs/imagens/especializacao.jpg)
+
+A caixa no canto superior direito mostra o que você já tem e o que falta. Ela some quando uma dica do jogo usa o mesmo lugar.
+
+### Antes da partida
+
+Nas telas de pressão, desafio e genética, o mod avisa o que a conquista exige. Os selos são **NECESSÁRIO**, **AJUDA**, **ATRAPALHA** e **IMPOSSÍVEL**. Passe o mouse sobre a opção para ver o motivo.
+
+![Tela de genéticas: Vegano atrapalha e Expert ajuda a conquista do tubarão](docs/imagens/geneticas.jpg)
+
+## Problemas comuns
+
+**O jogo não abre depois do MelonLoader.** Confira se instalou o .NET 6 **x64** (etapa 1). Se continuar, [desinstale](#como-desinstalar) para voltar ao jogo original.
+
+**O jogo abre, mas F8 não faz nada.** Confira se `CrabTracker.dll` está em `Mods`, e não dentro de outra pasta. Em notebooks, tente **Fn + F8**. Espere o menu principal carregar.
+
+**A lista abre, mas não há estrelas nem selos.** Falta o arquivo `recipes.json`. Ele deve estar em `UserData\CrabTracker`.
+
+**O mod parou depois de uma atualização do jogo.** Atualizações podem quebrar mods. Veja se há versão nova aqui. Até lá, apague `Mods\CrabTracker.dll`.
+
+**A caixa está em um lugar ruim.** Feche o jogo, abra `UserData\CrabTracker\config.json` no Bloco de Notas e mude `BoxRight` (distância da direita) e `BoxTop` (distância do topo). O arquivo aparece depois que você escolhe uma conquista. A tela inteira mede 480 x 270 nessa unidade.
+
+**Outro problema.** [Abra uma issue](https://github.com/viitus/CrabTracker/issues) contando o que aconteceu e anexe `MelonLoader\Latest.log`, que fica na pasta do jogo. O arquivo pode conter seu nome de usuário do Windows; apague-o do texto se preferir.
+
+## Como atualizar
+
+Feche o jogo, baixe o novo `.zip` e repita a etapa 4. A conquista escolhida é mantida.
+
+## Como desinstalar
+
+**Só o CrabTracker:** com o jogo fechado, apague `Mods\CrabTracker.dll` e a pasta `UserData\CrabTracker`.
+
+**Tudo, voltando ao jogo original:** com o jogo fechado, apague da pasta do jogo as pastas `MelonLoader`, `Mods`, `Plugins`, `UserData` e `UserLibs`, e o arquivo `winhttp.dll` (ou `version.dll`, conforme a versão do MelonLoader). Isso remove também outros mods. Depois, na Steam, use **Propriedades** > **Arquivos instalados** > **Verificar integridade dos arquivos**.
+
+## Para quem programa
+
+Requer o SDK do .NET 8 e o jogo com MelonLoader, aberto ao menos uma vez.
+
+```powershell
+dotnet build src\CrabTracker.Mod -c Release
+```
+
+```powershell
+dotnet test src\CrabTracker.Tests
+```
+
+- Jogo em outra pasta: acrescente `-p:GameDir="D:\caminho\Everything is Crab"` à compilação.
+- `src/CrabTracker.Core`: regras, sem depender do jogo. `src/CrabTracker.Mod`: leitura do jogo e interface.
+- As exigências de cada conquista ficam em [recipes.json](src/CrabTracker.Mod/recipes.json). Correções são bem-vindas.
+
+## Licença
+
+O código está sob a [licença MIT](LICENSE). Everything is Crab, seus nomes, textos e imagens pertencem à Odd Dreams Digital.

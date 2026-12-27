@@ -1,0 +1,661 @@
+[
+  {
+    "achievementId": "Feats_Shaaark",
+    "parts": [
+      { "evolutionId": "Passive_DorsalFin" },
+      { "evolutionId": "Dash_Dive" },
+      { "evolutionId": "Attack_Jaws", "specializationId": "Jaws_Stalker" },
+      { "evolutionId": "Passive_Tail", "specializationId": "Tail_CaudalFin" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Yeet",
+    "parts": [
+      { "evolutionId": "Attack_PistolPincer" }
+    ]
+  },
+  {
+    "achievementId": "Feats_HowDoYouLikeItThen",
+    "parts": [
+      { "evolutionId": "Attack_Trunk" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Wahoo",
+    "parts": [
+      { "evolutionId": "Dash_Leap", "specializationId": "Leap_Heavy" }
+    ]
+  },
+  {
+    "achievementId": "Feats_GetTurtled",
+    "parts": [
+      { "evolutionId": "Dash_Hide", "specializationId": "Hide_Spiked" }
+    ]
+  },
+  {
+    "achievementId": "Feats_JustParry",
+    "parts": [
+      { "evolutionId": "Dash_Hide" }
+    ]
+  },
+  {
+    "achievementId": "Feats_PestControl",
+    "parts": [
+      { "evolutionId": "Attack_Jaws" }
+    ]
+  },
+  {
+    "achievementId": "Feats_100Coats",
+    "parts": [
+      { "evolutionId": "Attack_Moulting" }
+    ]
+  },
+  {
+    "achievementId": "Feats_TwoBirdsOneStone",
+    "parts": [
+      { "evolutionId": "Attack_Stoner" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_MountainMan",
+    "parts": [
+      { "evolutionId": "Attack_Stoner" }
+    ]
+  },
+  {
+    "achievementId": "Genetic_Bullseye",
+    "parts": [
+      { "evolutionId": "Attack_Stoner" }
+    ]
+  },
+  {
+    "achievementId": "Genetic_SelectivePressure_1",
+    "setup": {
+      "pressure": 1
+    }
+  },
+  {
+    "achievementId": "Genetic_SelectivePressure_5",
+    "setup": {
+      "pressure": 5
+    }
+  },
+  {
+    "achievementId": "Genetic_SelectivePressure_10",
+    "setup": {
+      "pressure": 10
+    }
+  },
+  {
+    "achievementId": "Genetic_SelectivePressure_15",
+    "setup": {
+      "pressure": 15
+    }
+  },
+  {
+    "achievementId": "Genetic_SelectivePressure_20",
+    "setup": {
+      "pressure": 20
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_2",
+    "setup": {
+      "pressure": 2
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_3",
+    "setup": {
+      "pressure": 3
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_4",
+    "setup": {
+      "pressure": 4
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_6",
+    "setup": {
+      "pressure": 6
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_7",
+    "setup": {
+      "pressure": 7
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_8",
+    "setup": {
+      "pressure": 8
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_9",
+    "setup": {
+      "pressure": 9
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_11",
+    "setup": {
+      "pressure": 11
+    }
+  },
+  {
+    "achievementId": "Evolution_SelectivePressure_12",
+    "setup": {
+      "pressure": 12
+    }
+  },
+  {
+    "achievementId": "Feats_Endless",
+    "setup": {
+      "pressure": 10
+    }
+  },
+  {
+    "achievementId": "Genetic_EnvoyOfChaos",
+    "setup": {
+      "pressure": 10,
+      "orHigher": true,
+      "genetic": "SpawnOfChaos"
+    }
+  },
+  {
+    "achievementId": "Genetic_Underdog",
+    "setup": {
+      "pressure": 10,
+      "orHigher": true,
+      "note": "Vença com nível 30 ou menos"
+    }
+  },
+  {
+    "achievementId": "Feats_Easy",
+    "setup": {
+      "pressure": 20,
+      "note": "2 vitórias seguidas"
+    }
+  },
+  {
+    "achievementId": "Feats_Easier",
+    "setup": {
+      "pressure": 20,
+      "note": "3 vitórias seguidas"
+    }
+  },
+  {
+    "achievementId": "Feats_Easiest",
+    "setup": {
+      "pressure": 20,
+      "note": "5 vitórias seguidas"
+    }
+  },
+  {
+    "achievementId": "Feats_Complete",
+    "setup": {
+      "pressure": 20,
+      "note": "Vença com todas as genéticas"
+    }
+  },
+  {
+    "achievementId": "Feats_Hardheaded",
+    "setup": {
+      "genetic": "Stubborn",
+      "note": "Faça só escolhas de Teimoso"
+    }
+  },
+  {
+    "achievementId": "Playstyle_Hoarder",
+    "setup": {
+      "avoidGenetic": "Simple"
+    }
+  },
+  {
+    "achievementId": "Playstyle_HoarderPlus",
+    "setup": {
+      "avoidGenetic": "Simple"
+    }
+  },
+  {
+    "achievementId": "Playstyle_HoarderPlusPlus",
+    "setup": {
+      "avoidGenetic": "Simple"
+    }
+  },
+  {
+    "achievementId": "Feats_Challenger_1",
+    "setup": {
+      "challengeOnly": true,
+      "challengeTier": 1
+    }
+  },
+  {
+    "achievementId": "Feats_Challenger_2",
+    "setup": {
+      "challengeOnly": true,
+      "challengeTier": 2
+    }
+  },
+  {
+    "achievementId": "Feats_Challenger_3",
+    "setup": {
+      "challengeOnly": true,
+      "challengeTier": 3
+    }
+  },
+  {
+    "achievementId": "Feats_Challenger_4",
+    "setup": {
+      "challengeOnly": true,
+      "challengeTier": 4
+    }
+  },
+  {
+    "achievementId": "Feats_Challenger_5",
+    "setup": {
+      "challengeOnly": true,
+      "challengeTier": 5
+    }
+  },
+  {
+    "achievementId": "Feats_Challenger_6",
+    "setup": {
+      "challengeOnly": true,
+      "challengeTier": 6
+    }
+  },
+  {
+    "achievementId": "Feats_Challenger_7",
+    "setup": {
+      "challengeOnly": true,
+      "challengeTier": 7
+    }
+  },
+  {
+    "achievementId": "Feats_Challengednt",
+    "setup": {
+      "challengeOnly": true,
+      "note": "Vença todos os desafios"
+    }
+  },
+  {
+    "achievementId": "Feats_Gilded",
+    "setup": {
+      "challengeOnly": true,
+      "note": "Vença um só com todas as genéticas"
+    }
+  },
+  {
+    "achievementId": "Feats_Really",
+    "setup": {
+      "challengeOnly": true,
+      "note": "Vença todos com todas as genéticas"
+    }
+  },
+  {
+    "achievementId": "Feats_Sniped",
+    "parts": [
+      { "evolutionId": "Attack_Stoner" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_Predator",
+    "affinity": "Predator",
+    "affinityGoal": 40,
+    "hurts": [
+      { "evolutionId": "Passive_Herbivore" },
+      { "evolutionId": "Passive_Vegan" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_Prey",
+    "affinity": "Prey",
+    "affinityGoal": 40,
+    "hurts": [
+      { "evolutionId": "Passive_Carnivore" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_Trickster",
+    "affinity": "Trickster",
+    "affinityGoal": 40
+  },
+  {
+    "achievementId": "Playstyle_Imposing",
+    "affinity": "Imposing",
+    "affinityGoal": 40,
+    "hurts": [
+      { "evolutionId": "Passive_Smol" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_Gregarious",
+    "affinity": "Gregarious",
+    "affinityGoal": 40
+  },
+  {
+    "achievementId": "Feats_Frens",
+    "helps": [
+      { "evolutionId": "Attack_Courting" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_TailWag" },
+      { "evolutionId": "Passive_Whining" },
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Provider" },
+      { "evolutionId": "Passive_Fungoid", "specializationId": "Fungoid_Cordyceps" },
+      { "evolutionId": "Attack_Spur", "specializationId": "Spur_Marking" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Alpha" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Passive_Exoskeleton" }
+    ],
+    "tip": "Limite de aliados: Social dividido por 3"
+  },
+  {
+    "achievementId": "Feats_ILikeTurtles",
+    "helps": [
+      { "evolutionId": "Attack_Courting" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_TailWag" },
+      { "evolutionId": "Passive_Whining" },
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Provider" },
+      { "evolutionId": "Passive_Fungoid", "specializationId": "Fungoid_Cordyceps" },
+      { "evolutionId": "Attack_Spur", "specializationId": "Spur_Marking" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Alpha" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Passive_Exoskeleton" }
+    ],
+    "tip": "Limite de aliados: Social dividido por 3"
+  },
+  {
+    "achievementId": "Feats_IntrovertParty",
+    "helps": [
+      { "evolutionId": "Attack_Courting" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_TailWag" },
+      { "evolutionId": "Passive_Whining" },
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Provider" },
+      { "evolutionId": "Passive_Fungoid", "specializationId": "Fungoid_Cordyceps" },
+      { "evolutionId": "Attack_Spur", "specializationId": "Spur_Marking" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Alpha" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Passive_Exoskeleton" }
+    ],
+    "tip": "Limite de aliados: Social dividido por 3"
+  },
+  {
+    "achievementId": "Feats_Rebellious",
+    "helps": [
+      { "evolutionId": "Attack_Courting" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_TailWag" },
+      { "evolutionId": "Passive_Whining" },
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Provider" },
+      { "evolutionId": "Passive_Fungoid", "specializationId": "Fungoid_Cordyceps" },
+      { "evolutionId": "Attack_Spur", "specializationId": "Spur_Marking" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Alpha" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Passive_Exoskeleton" }
+    ],
+    "tip": "Limite de aliados: Social dividido por 3"
+  },
+  {
+    "achievementId": "Feats_DarwinsMusicians",
+    "helps": [
+      { "evolutionId": "Attack_Courting" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_TailWag" },
+      { "evolutionId": "Passive_Whining" },
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Provider" },
+      { "evolutionId": "Passive_Fungoid", "specializationId": "Fungoid_Cordyceps" },
+      { "evolutionId": "Attack_Spur", "specializationId": "Spur_Marking" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Alpha" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Passive_Exoskeleton" }
+    ],
+    "tip": "Limite de aliados: Social dividido por 3"
+  },
+  {
+    "achievementId": "Feats_BestPilfriends",
+    "helps": [
+      { "evolutionId": "Attack_Courting" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_TailWag" },
+      { "evolutionId": "Passive_Whining" },
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Provider" },
+      { "evolutionId": "Passive_Fungoid", "specializationId": "Fungoid_Cordyceps" },
+      { "evolutionId": "Attack_Spur", "specializationId": "Spur_Marking" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Alpha" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Passive_Exoskeleton" }
+    ],
+    "tip": "Limite de aliados: Social dividido por 3"
+  },
+  {
+    "achievementId": "Evolution_Carcinised",
+    "helps": [
+      { "evolutionId": "Passive_Legs", "specializationId": "Legs_Arthropod" },
+      { "evolutionId": "Passive_MoreLegs" },
+      { "evolutionId": "Attack_Pincer" },
+      { "evolutionId": "Passive_Shell" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Passive_Exoskeleton" },
+      { "evolutionId": "Attack_Moulting" },
+      { "evolutionId": "Dash_Scuttle" },
+      { "evolutionId": "Passive_ConvergentEvolution" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Flippers" },
+      { "evolutionId": "Attack_Claws" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_Carapace" },
+      { "evolutionId": "Passive_DorsalFin" },
+      { "evolutionId": "Passive_Fur" },
+      { "evolutionId": "Passive_Scales" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Dash_Leap" },
+      { "evolutionId": "Passive_Legs", "specializationId": "Legs_Bipedal" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_CarcinisedPlus",
+    "helps": [
+      { "evolutionId": "Passive_Legs", "specializationId": "Legs_Arthropod" },
+      { "evolutionId": "Passive_MoreLegs" },
+      { "evolutionId": "Attack_Pincer" },
+      { "evolutionId": "Passive_Shell" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Passive_Exoskeleton" },
+      { "evolutionId": "Attack_Moulting" },
+      { "evolutionId": "Dash_Scuttle" },
+      { "evolutionId": "Passive_ConvergentEvolution" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Flippers" },
+      { "evolutionId": "Attack_Claws" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_Carapace" },
+      { "evolutionId": "Passive_DorsalFin" },
+      { "evolutionId": "Passive_Fur" },
+      { "evolutionId": "Passive_Scales" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Dash_Leap" },
+      { "evolutionId": "Passive_Legs", "specializationId": "Legs_Bipedal" }
+    ]
+  },
+  {
+    "achievementId": "Feats_CarcinisedPlusPlus",
+    "helps": [
+      { "evolutionId": "Passive_Legs", "specializationId": "Legs_Arthropod" },
+      { "evolutionId": "Passive_MoreLegs" },
+      { "evolutionId": "Attack_Pincer" },
+      { "evolutionId": "Passive_Shell" },
+      { "evolutionId": "Passive_Antennae" },
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Passive_Exoskeleton" },
+      { "evolutionId": "Attack_Moulting" },
+      { "evolutionId": "Dash_Scuttle" },
+      { "evolutionId": "Passive_ConvergentEvolution" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Flippers" },
+      { "evolutionId": "Attack_Claws" },
+      { "evolutionId": "Attack_ToeBeans" },
+      { "evolutionId": "Passive_Carapace" },
+      { "evolutionId": "Passive_DorsalFin" },
+      { "evolutionId": "Passive_Fur" },
+      { "evolutionId": "Passive_Scales" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Dash_Leap" },
+      { "evolutionId": "Passive_Legs", "specializationId": "Legs_Bipedal" }
+    ]
+  },
+  {
+    "achievementId": "Genetic_Grandiose",
+    "helps": [
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Alpha" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_Smol" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_Chonkers",
+    "helps": [
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Alpha" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_Smol" }
+    ]
+  },
+  {
+    "achievementId": "Genetic_Minimalist",
+    "helps": [
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_Smol" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Alpha" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_Dechonked",
+    "helps": [
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_Smol" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Alpha" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_Shifty",
+    "helps": [
+      { "evolutionId": "Passive_Agile" },
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_MoreEyes" },
+      { "evolutionId": "Passive_MoreEyes", "specializationId": "MoreEyes_Compound" },
+      { "evolutionId": "Passive_Flippers" },
+      { "evolutionId": "Passive_Shifty" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_Dodgy",
+    "helps": [
+      { "evolutionId": "Passive_Agile" },
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_MoreEyes" },
+      { "evolutionId": "Passive_MoreEyes", "specializationId": "MoreEyes_Compound" },
+      { "evolutionId": "Passive_Flippers" },
+      { "evolutionId": "Passive_Shifty" }
+    ]
+  },
+  {
+    "achievementId": "Feats_YouShowSpeed",
+    "helps": [
+      { "evolutionId": "Passive_Legs" },
+      { "evolutionId": "Passive_Legs", "specializationId": "Legs_Arthropod" },
+      { "evolutionId": "Passive_MoreLegs" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Passive_Tentacles" },
+      { "evolutionId": "Passive_HollowBones" },
+      { "evolutionId": "Passive_Wings" },
+      { "evolutionId": "Passive_Smol" },
+      { "evolutionId": "Passive_Migratory" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_SlowMetabolism" },
+      { "evolutionId": "Passive_Legs", "specializationId": "Legs_Bipedal" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_Toxic",
+    "helps": [
+      { "evolutionId": "Attack_Stinger" },
+      { "evolutionId": "Passive_PoisonousSaliva" },
+      { "evolutionId": "Passive_PoisonousSpores" },
+      { "evolutionId": "Passive_Virulent" },
+      { "evolutionId": "Passive_Spines", "specializationId": "Spines_Poisonous" },
+      { "evolutionId": "Passive_PedalGlands", "specializationId": "PedalGlands_Nemertide" }
+    ]
+  },
+  {
+    "achievementId": "Genetic_Spiky",
+    "helps": [
+      { "evolutionId": "Passive_Spines" },
+      { "evolutionId": "Dash_Hide", "specializationId": "Hide_Spiked" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_BlindingStrike",
+    "helps": [
+      { "evolutionId": "Passive_BlindingStrike" },
+      { "evolutionId": "Attack_Ink" }
+    ]
+  },
+  {
+    "achievementId": "Feats_HalfPlated",
+    "helps": [
+      { "evolutionId": "Passive_Plated" },
+      { "evolutionId": "Passive_Carapace" },
+      { "evolutionId": "Passive_Exoskeleton" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Disguised",
+    "helps": [
+      { "evolutionId": "Passive_DorsalFin" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Eviction",
+    "helps": [
+      { "evolutionId": "Attack_Beak", "specializationId": "Beak_Long" }
+    ]
+  },
+  {
+    "achievementId": "Feats_ThePauseMenu",
+    "legendaryOnly": true
+  }
+]

@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GameDir>C:\Program Files (x86)\Steam\steamapps\common\Everything is Crab</GameDir>
+  </PropertyGroup>
+  <!-- O pacote publicado não leva caminhos do computador de quem compilou. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <!-- Ajustes só deste computador (pasta do jogo, saída da compilação). Fica fora do repositório. -->
+  <Import Project="Local.props" Condition="Exists('$(MSBuildThisFileDirectory)Local.props')" />
+</Project>

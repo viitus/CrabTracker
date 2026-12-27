@@ -1,0 +1,5 @@
+bin/
+obj/
+dist/
+backup-save/
+src/Local.props

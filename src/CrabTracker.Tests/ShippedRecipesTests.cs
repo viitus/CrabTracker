@@ -1,0 +1,62 @@
+using System.Text.Json;
+using CrabTracker.Core;
+using Xunit;
+
+public class ShippedRecipesTests
+{
+    [Fact]
+    public void EveryIdExistsInTheGame()
+    {
+        var recipes = RecipeStore.Load(Path.Combine(AppContext.BaseDirectory, "recipes.json"), m => Assert.Fail(m));
+        using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "dados-do-jogo.json")));
+        var evos = doc.RootElement.GetProperty("evolutions").EnumerateArray().ToDictionary(e => e.GetProperty("id").GetString()!);
+        var achievements = doc.RootElement.GetProperty("achievements").EnumerateArray().Select(a => a.GetProperty("id").GetString()).ToHashSet();
+        Assert.NotEmpty(recipes);
+        foreach (var r in recipes)
+        {
+            Assert.Contains(r.AchievementId, achievements);
+            foreach (var p in r.Parts.Concat(r.Helps).Concat(r.Hurts))
+            {
+                Assert.True(evos.ContainsKey(p.EvolutionId), p.EvolutionId);
+                if (p.SpecializationId != null)
+                    Assert.Contains(p.SpecializationId, evos[p.EvolutionId].GetProperty("specs").EnumerateArray().Select(s => s.GetProperty("id").GetString()));
+            }
+        }
+    }
+
+    /// <summary>A pressão escrita na receita tem de ser a que aparece na descrição do jogo.</summary>
+    [Fact]
+    public void SetupMatchesTheGameDescription()
+    {
+        var recipes = RecipeStore.Load(Path.Combine(AppContext.BaseDirectory, "recipes.json"), m => Assert.Fail(m));
+        using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "dados-do-jogo.json")));
+        var text = doc.RootElement.GetProperty("achievements").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("description").GetString()!);
+        Assert.Equal(recipes.Count, recipes.Select(r => r.AchievementId).Distinct().Count());
+        foreach (var (id, d) in text)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(d, @"Pressão (\d+)( ou maior)?");
+            if (!m.Success) continue;
+            var setup = recipes.SingleOrDefault(r => r.AchievementId == id)?.Setup;
+            Assert.True(setup != null, id);
+            Assert.Equal((int.Parse(m.Groups[1].Value), m.Groups[2].Success), (setup!.Pressure, setup.OrHigher));
+        }
+    }
+
+    [Fact]
+    public void AffinityGoalsMatchTheGameDescription()
+    {
+        var recipes = RecipeStore.Load(Path.Combine(AppContext.BaseDirectory, "recipes.json"), m => Assert.Fail(m));
+        using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "dados-do-jogo.json")));
+        var names = new Dictionary<string, string> { ["Predador"] = "Predator", ["Presa"] = "Prey", ["Ladino"] = "Trickster", ["Coativo"] = "Imposing", ["Sociável"] = "Gregarious" };
+        var checkedGoals = 0;
+        foreach (var a in doc.RootElement.GetProperty("achievements").EnumerateArray())
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(a.GetProperty("description").GetString()!, @"(\d+) ou mais de afinidade de (\w+)");
+            if (!m.Success) continue;
+            var r = recipes.Single(x => x.AchievementId == a.GetProperty("id").GetString());
+            Assert.Equal((names[m.Groups[2].Value], int.Parse(m.Groups[1].Value)), (r.Affinity, r.AffinityGoal));
+            checkedGoals++;
+        }
+        Assert.Equal(5, checkedGoals);
+    }
+}

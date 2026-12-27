@@ -1,0 +1,49 @@
+namespace CrabTracker.Core;
+
+public record Prereq(string EvolutionId, int MinLevel);
+/// <summary>Requires: todos os grupos precisam ser cumpridos; em cada grupo basta uma opção.</summary>
+public record EvolutionInfo(string Id, string Name, IReadOnlyList<string> Bans, IReadOnlyList<IReadOnlyList<Prereq>> Requires)
+{
+    /// <summary>Afinidades ligadas à evolução (Predator, Prey...). Mudam a chance de ela aparecer.</summary>
+    public IReadOnlyList<string> Affinities { get; init; } = Array.Empty<string>();
+}
+public record Part(string EvolutionId, string? SpecializationId);
+public record Recipe(string AchievementId, string Title, string Description, IReadOnlyList<Part> Parts)
+{
+    /// <summary>O que a conquista exige antes de a partida começar; nulo se não exige nada.</summary>
+    public SetupRule? Setup { get; init; }
+    /// <summary>Escolhas que facilitam ou dificultam, sem que nenhuma seja obrigatória.</summary>
+    public IReadOnlyList<Part> Helps { get; init; } = Array.Empty<Part>();
+    public IReadOnlyList<Part> Hurts { get; init; } = Array.Empty<Part>();
+    /// <summary>Afinidade que a conquista pede; as evoluções ligadas a ela ajudam.</summary>
+    public string? Affinity { get; init; }
+    public int AffinityGoal { get; init; }
+    /// <summary>Só valem evoluções Lendárias ou Ramificadas.</summary>
+    public bool LegendaryOnly { get; init; }
+    public string? Tip { get; init; }
+    public bool HasGuidance => Parts.Count > 0 || Helps.Count > 0 || Affinity != null || LegendaryOnly;
+}
+
+/// <summary>ChallengeTier: só contam os desafios dessa categoria.</summary>
+public record SetupRule(int? Pressure = null, bool OrHigher = false, string? Genetic = null, string? AvoidGenetic = null,
+    bool ChallengeOnly = false, int? ChallengeTier = null, string? Note = null);
+
+/// <summary>Banned: evoluções e especializações que o desafio não oferece.</summary>
+public record ChallengeInfo(string Id, string Name, IReadOnlySet<string> Banned, string? StartsWith = null, bool RandomEvolutions = false);
+
+/// <summary>Estado da partida. Specializations: evolução -> especialização escolhida.</summary>
+public record RunState(
+    IReadOnlyDictionary<string, int> Levels,
+    IReadOnlyDictionary<string, string> Specializations,
+    IReadOnlySet<string> Locked)
+{
+    /// <summary>Evoluções e especializações banidas pelo desafio em curso.</summary>
+    public IReadOnlySet<string> Banned { get; init; } = new HashSet<string>();
+}
+
+public enum Verdict { None, Needed, Prerequisite, Blocks, Helps, Hurts }
+public enum PartStatus { Done, Missing, Locked, Lost }
+public record Advice(Verdict Verdict, string? AffectedEvolutionId);
+
+public enum Fit { None, Helps, Required, Hurts, Impossible }
+public record FitAdvice(Fit Fit, string Reason);

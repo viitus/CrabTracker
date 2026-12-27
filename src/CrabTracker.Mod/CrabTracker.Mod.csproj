@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <AssemblyName>CrabTracker</AssemblyName>
+    <RootNamespace>CrabTracker.Mod</RootNamespace>
+    <NoWarn>$(NoWarn);MSB3277;CS8632</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Core compilado junto: um único DLL para instalar -->
+    <Compile Include="..\CrabTracker.Core\*.cs" LinkBase="Core" />
+    <Reference Include="$(GameDir)\MelonLoader\net6\MelonLoader.dll" Private="false" />
+    <Reference Include="$(GameDir)\MelonLoader\net6\0Harmony.dll" Private="false" />
+    <Reference Include="$(GameDir)\MelonLoader\net6\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(GameDir)\MelonLoader\net6\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(GameDir)\MelonLoader\Il2CppAssemblies\*.dll" Private="false" />
+  </ItemGroup>
+</Project>

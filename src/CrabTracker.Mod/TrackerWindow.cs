@@ -1,0 +1,283 @@
+using CrabTracker.Core;
+using Il2CppTMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace CrabTracker.Mod;
+
+enum LineKind { Done, Missing, Lost, Locked, Info, Warning, Success }
+record BoxLine(LineKind Kind, string Text);
+record BoxContent(string Title, string Count, IReadOnlyList<BoxLine> Lines);
+record ListRow(string? Id, string Title, string Description, string Count, bool Star, bool Unlocked);
+enum BadgeStyle { Good, Hint, Help, Bad }
+/// <summary>Onde o selo encosta: borda de baixo da carta, borda de cima da especialização ou topo de um quadro pequeno.</summary>
+enum BadgePlace { CardBottom, CardTop, Tile }
+record Badge(string Key, Rect Screen, BadgePlace Place, BadgeStyle Style, string Text);
+/// <summary>Left negativo conta a partir da borda direita da tela.</summary>
+record BoxPlace(float Left, float Top, float Width);
+
+/// <summary>
+/// Desenha a caixa, a lista e os selos com os recursos do jogo. Não decide nada sobre a partida.
+/// Medidas em unidades da interface do jogo: tela de 480 x 270, a partir do canto superior esquerdo.
+/// </summary>
+class TrackerWindow
+{
+    const int Rows = 8, RowStep = 20;
+    const float ListW = 211, ListH = 240, Pad = 5;
+
+    readonly GameSkin _skin;
+    GameObject? _hudRoot, _listRoot, _box, _panel;
+    readonly List<GameObject> _badgeObjects = new();
+    string _boxKey = "", _badgeKey = "", _listKey = "";
+    int _scroll;
+
+    public TrackerWindow(GameSkin skin) => _skin = skin;
+
+    static float K => Math.Min(Screen.width / 480f, Screen.height / 270f);
+    static float W => Screen.width / K;
+    static float H => Screen.height / K;
+
+    // ---------- caixa ----------
+    public void ShowBox(BoxContent? c, BoxPlace place)
+    {
+        if (c == null) { if (_box != null) _box.SetActive(false); return; }
+        var key = $"{_skin.Version}|{place}|{W}|{c.Title}|{c.Count}|{string.Join("|", c.Lines)}";
+        if (_box != null && key == _boxKey) { _box.SetActive(true); return; }
+        _boxKey = key;
+        Destroy(ref _box);
+
+        var img = NewImage(HudRoot(), "Caixa", "tooltip_box_taller", place.Left < 0 ? W + place.Left - place.Width : place.Left, place.Top, place.Width, 20);
+        _box = img.gameObject;
+        var root = _box.transform;
+        var inner = place.Width - 2 * Pad;
+        var countW = c.Count == "" ? 0 : 20;
+        NewText(root, c.Title, 8, GameSkin.Ink, Pad, Pad - 1, inner - countW, 10, bold: true);
+        if (countW > 0) NewText(root, c.Count, 8, GameSkin.Soft, Pad + inner - countW, Pad - 1, countW, 10, align: TextAlignmentOptions.TopRight);
+
+        float y = Pad + 10;
+        foreach (var l in c.Lines)
+        {
+            var (icon, color) = l.Kind switch
+            {
+                LineKind.Done => ("check_icon", GameSkin.Good),
+                LineKind.Missing => ("locked_box", GameSkin.Ink),
+                LineKind.Lost => ("x_on_top_box", GameSkin.Bad),
+                LineKind.Locked => ("mini_lock_icon", GameSkin.Soft),
+                LineKind.Warning => (null, GameSkin.Bad),
+                LineKind.Success => (null, GameSkin.Good),
+                _ => ((string?)null, GameSkin.Ink),
+            };
+            var x = icon == null ? Pad : Pad + 8;
+            var t = NewText(root, l.Text, 7, color, x, y, place.Width - Pad - x, 8, wrap: true);
+            if (l.Kind == LineKind.Lost) t.fontStyle = FontStyles.Strikethrough;
+            var h = Math.Max(8, (float)Math.Ceiling(t.GetPreferredValues(t.text, place.Width - Pad - x, 0).y));
+            t.rectTransform.sizeDelta = new(place.Width - Pad - x, h);
+            if (icon != null) NewIcon(root, icon, Pad, y + 1, 6);
+            y += h;
+        }
+        img.rectTransform.sizeDelta = new(place.Width, y + Pad + 1);
+    }
+
+    // ---------- selos ----------
+    public void ShowBadges(IReadOnlyList<Badge> badges)
+    {
+        var key = $"{_skin.Version}|" + string.Join("|", badges.Select(b => $"{b.Key}{b.Style}{b.Text}"));
+        if (key != _badgeKey || _badgeObjects.Any(o => o == null))
+        {
+            _badgeKey = key;
+            foreach (var o in _badgeObjects) if (o != null) Object.Destroy(o);
+            _badgeObjects.Clear();
+            foreach (var b in badges) _badgeObjects.Add(NewBadge(b));
+        }
+        for (var i = 0; i < badges.Count; i++)
+        {
+            var rt = _badgeObjects[i].GetComponent<RectTransform>();
+            var card = badges[i].Screen;
+            var (dx, top) = badges[i].Place switch
+            {
+                BadgePlace.CardBottom => (16f, card.yMax / K - 8),
+                BadgePlace.CardTop => (18f, card.yMin / K - 1),
+                _ => (0f, card.yMin / K - 3),
+            };
+            rt.anchoredPosition = new((float)Math.Round(card.center.x / K + dx - rt.sizeDelta.x / 2), -(float)Math.Round(top));
+        }
+    }
+
+    GameObject NewBadge(Badge b)
+    {
+        var (sprite, icon) = b.Style switch
+        {
+            BadgeStyle.Good => ("etiquette_rarity_box_common", "check_icon"),
+            BadgeStyle.Hint => ("etiquette_rarity_box_legendary", "star_icon_big"),
+            BadgeStyle.Help => ("etiquette_rarity_box_rare", "star_icon_big"),
+            _ => ("etiquette_rarity_box_boss", "x_on_top_box"),
+        };
+        // Nos quadros pequenos não cabe ícone: só a palavra.
+        var tile = b.Place == BadgePlace.Tile;
+        float size = tile ? 6 : 8, h = tile ? 8 : 10, x = tile ? 3 : 12;
+        var img = NewImage(HudRoot(), "Selo", sprite, 0, 0, 40, h);
+        var t = NewText(img.transform, b.Text, size, GameSkin.Ink, x, 0, 100, h, align: TextAlignmentOptions.Left);
+        var w = Math.Min(120, (float)Math.Ceiling(t.GetPreferredValues(t.text).x));
+        t.rectTransform.sizeDelta = new(w + 1, h);
+        img.rectTransform.sizeDelta = new(x + w + 4, h);
+        if (!tile) NewIcon(img.transform, icon, 2, 1, 8);
+        return img.gameObject;
+    }
+
+    // ---------- lista ----------
+    public void OpenList(int selectedIndex)
+    {
+        _scroll = Math.Max(0, selectedIndex - Rows / 2);
+        _listKey = "";
+        ListRoot().SetActive(true);
+    }
+
+    public void CloseList() { if (_listRoot != null) _listRoot.SetActive(false); }
+
+    public void Scroll(float delta, int count)
+    {
+        if (delta != 0) _scroll -= Math.Sign(delta) * 2;
+        _scroll = Math.Clamp(_scroll, 0, Math.Max(0, count - Rows));
+    }
+
+    public void ShowList(IReadOnlyList<ListRow> rows, string? selected, Vector2 mousePx)
+    {
+        var hover = RowIndexAt(rows.Count, mousePx);
+        var key = $"{_skin.Version}|{_scroll}|{hover}|{selected}|{Screen.width}x{Screen.height}";
+        if (_panel != null && key == _listKey) return;
+        _listKey = key;
+        Destroy(ref _panel);
+
+        var panel = NewImage(ListRoot().transform, "Painel", "settings_main_box", PanelX, PanelY, ListW, ListH);
+        _panel = panel.gameObject;
+        var p = panel.transform;
+        NewText(p, "Qual conquista acompanhar?", 14, GameSkin.Ink, 10, 8, ListW - 20, 18, bold: true, align: TextAlignmentOptions.Center);
+        for (var i = 0; i < Rows && i + _scroll < rows.Count; i++)
+        {
+            var index = i + _scroll;
+            var row = rows[index];
+            var y = 30 + i * RowStep;
+            var bg = row.Id == selected ? "boxes" : index == hover ? "boxes_hovered" : "boxes_empty";
+            NewImage(p, "Linha", bg, 10, y, 180, 18);
+            if (row.Unlocked) NewIcon(p, "check_icon", 13, y + 4, 10);
+            else if (row.Star) NewIcon(p, "star_icon_big", 13, y + 4, 10);
+            NewText(p, row.Title, 12, row.Unlocked ? GameSkin.Value : GameSkin.Ink, 27, y, 110, 18, align: TextAlignmentOptions.Left);
+            NewText(p, row.Count, 12, GameSkin.Value, 138, y, 48, 18, align: TextAlignmentOptions.Right);
+        }
+        if (rows.Count > Rows)
+        {
+            const float track = Rows * RowStep - 2;
+            NewImage(p, "Trilho", "slider_bar_box", 193, 30, 10, track);
+            var h = Math.Max(16, track * Rows / rows.Count);
+            NewImage(p, "Alca", "slider_bar", 194, 30 + (track - h) * _scroll / (rows.Count - Rows), 8, h);
+        }
+        var shown = hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected);
+        NewText(p, shown?.Description ?? "", 9, GameSkin.Soft, 12, 192, ListW - 24, 30, wrap: true);
+        NewText(p, "Clique escolhe, roda do mouse rola, F8 fecha. Estrela: tem avisos.", 7, GameSkin.Ink, 12, 224, ListW - 24, 10);
+    }
+
+    /// <summary>Linha sob o mouse (pixels, origem no topo), ou -1.</summary>
+    public int RowIndexAt(int count, Vector2 mousePx)
+    {
+        float x = mousePx.x / K - PanelX - 10, y = mousePx.y / K - PanelY - 30;
+        if (x < 0 || x > 180 || y < 0) return -1;
+        var i = (int)(y / RowStep);
+        return i < Rows && y % RowStep <= 18 && i + _scroll < count ? i + _scroll : -1;
+    }
+
+    static float PanelX => (float)Math.Round((W - ListW) / 2);
+    static float PanelY => (float)Math.Round((H - ListH) / 2);
+
+    // ---------- montagem ----------
+    Transform HudRoot()
+    {
+        if (_hudRoot == null) _hudRoot = NewCanvas("CrabTrackerHud", 500);
+        return _hudRoot.transform;
+    }
+
+    /// <summary>O fundo escuro também segura os cliques, para não acionar botões do jogo atrás da lista.</summary>
+    GameObject ListRoot()
+    {
+        if (_listRoot != null) return _listRoot;
+        _listRoot = NewCanvas("CrabTrackerLista", 32000);
+        _listRoot.AddComponent<GraphicRaycaster>();
+        var go = new GameObject("Fundo");
+        go.transform.SetParent(_listRoot.transform, false);
+        var img = go.AddComponent<Image>();
+        img.color = new(0, 0, 0, 0.8f);
+        var rt = img.rectTransform;
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+        return _listRoot;
+    }
+
+    static GameObject NewCanvas(string name, int order)
+    {
+        var go = new GameObject(name);
+        Object.DontDestroyOnLoad(go);
+        var canvas = go.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = order;
+        canvas.pixelPerfect = true;
+        // Texto TMP precisa destes canais no canvas.
+        canvas.additionalShaderChannels = AdditionalCanvasShaderChannels.TexCoord1 | AdditionalCanvasShaderChannels.Normal | AdditionalCanvasShaderChannels.Tangent;
+        var scaler = go.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new(480, 270);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        return go;
+    }
+
+    static RectTransform Place(RectTransform rt, Transform parent, float x, float y, float w, float h)
+    {
+        rt.SetParent(parent, false);
+        rt.anchorMin = rt.anchorMax = rt.pivot = new(0, 1);
+        rt.anchoredPosition = new(x, -y);
+        rt.sizeDelta = new(w, h);
+        return rt;
+    }
+
+    Image NewImage(Transform parent, string name, string sprite, float x, float y, float w, float h)
+    {
+        var img = new GameObject(name).AddComponent<Image>();
+        Place(img.rectTransform, parent, x, y, w, h);
+        img.raycastTarget = false;
+        var s = _skin.Sprite(sprite);
+        img.sprite = s;
+        img.color = s == null ? GameSkin.Fallback(sprite) : Color.white;
+        if (s != null && s.border != Vector4.zero) img.type = Image.Type.Sliced;
+        return img;
+    }
+
+    void NewIcon(Transform parent, string sprite, float x, float y, float size)
+    {
+        var img = NewImage(parent, sprite, sprite, x, y, size, size);
+        img.type = Image.Type.Simple;
+        img.preserveAspect = true;
+    }
+
+    TextMeshProUGUI NewText(Transform parent, string text, float size, Color color, float x, float y, float w, float h,
+        bool bold = false, bool wrap = false, TextAlignmentOptions align = TextAlignmentOptions.TopLeft)
+    {
+        var t = new GameObject("Texto").AddComponent<TextMeshProUGUI>();
+        Place(t.rectTransform, parent, x, y, w, h);
+        t.font = _skin.Font;
+        t.text = GameText.Clean(text);
+        t.fontSize = size;
+        t.color = color;
+        t.alignment = align;
+        t.raycastTarget = false;
+        t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+        t.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+        t.overflowMode = TextOverflowModes.Truncate;
+        if (!wrap) { t.enableAutoSizing = true; t.fontSizeMin = Math.Min(6, size); t.fontSizeMax = size; }
+        return t;
+    }
+
+    static void Destroy(ref GameObject? o)
+    {
+        if (o != null) { o.SetActive(false); Object.Destroy(o); }
+        o = null;
+    }
+}

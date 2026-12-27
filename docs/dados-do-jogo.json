@@ -1,0 +1,2233 @@
+{
+ "evolutions": [
+  {
+   "id": "Attack_BasicStarting",
+   "name": "Pancada",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Claws",
+   "name": "Garras",
+   "bans": [
+    "Passive_Flippers",
+    "Attack_Pincer"
+   ],
+   "constraints": "((Passive_Tentacles GreaterThanOrEquals 3 OU Passive_Arms GreaterThanOrEquals 1))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Pincer",
+   "name": "Pinça",
+   "bans": [
+    "Attack_Claws",
+    "Attack_ToeBeans",
+    "Passive_Flippers"
+   ],
+   "constraints": "((Passive_Tentacles GreaterThanOrEquals 3 OU Passive_Arms GreaterThanOrEquals 1))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_ToeBeans",
+   "name": "Almofadinhas",
+   "bans": [
+    "Attack_Pincer",
+    "Passive_Flippers"
+   ],
+   "constraints": "((Passive_Tentacles GreaterThanOrEquals 3 OU Passive_Arms GreaterThanOrEquals 1))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Stoner",
+   "name": "Pedregoso",
+   "bans": [],
+   "constraints": "((Passive_Arms GreaterThanOrEquals 1 OU Passive_Tentacles GreaterThanOrEquals 1 OU Passive_PrehensileTail GreaterThanOrEquals 1 OU Attack_Trunk GreaterThanOrEquals 1))",
+   "specLevel": 2,
+   "specs": [
+    {
+     "id": "Stoner_Training",
+     "name": "Treinamento"
+    },
+    {
+     "id": "Stoner_Signal",
+     "name": "Sinal"
+    }
+   ]
+  },
+  {
+   "id": "Attack_Beak",
+   "name": "Bico",
+   "bans": [
+    "Attack_Jaws",
+    "Passive_Snout",
+    "Attack_Trunk"
+   ],
+   "constraints": null,
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Beak_Sharp",
+     "name": "Afiado"
+    },
+    {
+     "id": "Beak_Long",
+     "name": "Longo"
+    }
+   ]
+  },
+  {
+   "id": "Attack_Leech",
+   "name": "Sanguessuga",
+   "bans": [
+    "Attack_Jaws",
+    "Passive_Snout",
+    "Attack_Trunk"
+   ],
+   "constraints": null,
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Leech_Vasodilators",
+     "name": "Vasodilatadores"
+    },
+    {
+     "id": "Leech_Anaesthetic",
+     "name": "Anestésico"
+    }
+   ]
+  },
+  {
+   "id": "Attack_Antlers",
+   "name": "Galhadas",
+   "bans": [
+    "Attack_Horns"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Jaws",
+   "name": "Mandíbula",
+   "bans": [
+    "Attack_Beak",
+    "Attack_Leech"
+   ],
+   "constraints": null,
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Jaws_NeckBite",
+     "name": "Mordida no Pescoço"
+    },
+    {
+     "id": "Jaws_Stalker",
+     "name": "Stalker"
+    }
+   ]
+  },
+  {
+   "id": "Attack_Horns",
+   "name": "Chifres",
+   "bans": [
+    "Attack_Antlers"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Trunk",
+   "name": "Tromba",
+   "bans": [
+    "Passive_Snout",
+    "Attack_Beak",
+    "Attack_Leech"
+   ],
+   "constraints": null,
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Attack_Stinger",
+   "name": "Ferroada",
+   "bans": [
+    "Passive_DetachableTail"
+   ],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_BodySlam",
+   "name": "Batida Corporal",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Spur",
+   "name": "Esporão",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Spur_Marking",
+     "name": "Marcação"
+    },
+    {
+     "id": "Spur_Primal",
+     "name": "Primordial"
+    }
+   ]
+  },
+  {
+   "id": "Attack_Spit",
+   "name": "Cuspe",
+   "bans": [],
+   "constraints": "((Attack_Jaws GreaterThanOrEquals 1 OU Attack_Beak GreaterThanOrEquals 1 OU Passive_Saliva GreaterThanOrEquals 1))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_ProjectileTongue",
+   "name": "Língua Balística",
+   "bans": [],
+   "constraints": "(HasAchievement)",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "ProjectileTongue_Sticky",
+     "name": "Grudento"
+    },
+    {
+     "id": "ProjectileTongue_Whiplash",
+     "name": "Chicote"
+    }
+   ]
+  },
+  {
+   "id": "Attack_Courting",
+   "name": "Cortejo",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Sharpen",
+   "name": "Afiação",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_PistolPincer",
+   "name": "Pinça-pistola",
+   "bans": [],
+   "constraints": "(Attack_Pincer GreaterThanOrEquals 1)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Constriction",
+   "name": "Constrição",
+   "bans": [],
+   "constraints": "((Passive_Slithery GreaterThanOrEquals 1 OU Passive_Tail GreaterThanOrEquals 1) E HasAchievement)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Attack_Moulting",
+   "name": "Ecdise",
+   "bans": [],
+   "constraints": "(Passive_Exoskeleton GreaterThanOrEquals 1 E HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Attack_Burrower",
+   "name": "Escavador",
+   "bans": [],
+   "constraints": "(HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Attack_LickWounds",
+   "name": "Feridas Lambidas",
+   "bans": [
+    "Passive_PoisonousSaliva"
+   ],
+   "constraints": "(HasAchievement E (Passive_Saliva GreaterThanOrEquals 1 OU Passive_Whining GreaterThanOrEquals 1))",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Attack_Spinnerets",
+   "name": "Fiandeiras",
+   "bans": [],
+   "constraints": "(HasAchievement)",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Spinnerets_EggSac",
+     "name": "Saco de Ovos"
+    },
+    {
+     "id": "Spinnerets_Trap",
+     "name": "Armadilha"
+    }
+   ]
+  },
+  {
+   "id": "Attack_Ink",
+   "name": "Tinta",
+   "bans": [],
+   "constraints": "(HasAchievement E (Passive_Tentacles GreaterThanOrEquals 1 OU Passive_DorsalFin GreaterThanOrEquals 1) E (NAO IsTrialMode))",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Ink_Diffuse",
+     "name": "Difusão"
+    },
+    {
+     "id": "Ink_Stain",
+     "name": "Mancha"
+    }
+   ]
+  },
+  {
+   "id": "Dash_BasicStarting",
+   "name": "Arrancada Básica",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Dash_Slide",
+   "name": "Escorregão",
+   "bans": [],
+   "constraints": "(Passive_Slithery GreaterThanOrEquals 1)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Dash_Sprint",
+   "name": "Corrida",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Dash_Hide",
+   "name": "Golpe Carapaça",
+   "bans": [],
+   "constraints": "((Passive_Carapace GreaterThanOrEquals 1 OU Passive_Shell GreaterThanOrEquals 1))",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Hide_Reinforced",
+     "name": "Reforçado"
+    },
+    {
+     "id": "Hide_Spiked",
+     "name": "Espinhoso"
+    }
+   ]
+  },
+  {
+   "id": "Dash_Leap",
+   "name": "Salto",
+   "bans": [
+    "Dash_Scuttle"
+   ],
+   "constraints": "(Passive_Legs GreaterThanOrEquals 1)",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Leap_Heavy",
+     "name": "Pesado"
+    },
+    {
+     "id": "Leap_Bouncy",
+     "name": "Saltitante"
+    }
+   ]
+  },
+  {
+   "id": "Dash_Scuttle",
+   "name": "Escapulida",
+   "bans": [
+    "Dash_Leap"
+   ],
+   "constraints": "(Passive_Legs GreaterThanOrEquals 1)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Dash_Jet",
+   "name": "Jato",
+   "bans": [],
+   "constraints": "(HasAchievement E Passive_Tentacles GreaterThanOrEquals 1 E (Passive_PedalGlands GreaterThanOrEquals 1 OU Attack_Spinnerets GreaterThanOrEquals 1 OU Attack_Ink GreaterThanOrEquals 1 OU Passive_Fungoid GreaterThanOrEquals 1))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Dash_Dive",
+   "name": "Mergulho",
+   "bans": [],
+   "constraints": "((Passive_Wings GreaterThanOrEquals 1 OU Passive_DorsalFin GreaterThanOrEquals 1) E (NAO IsTrialMode))",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Dive_Amphibious",
+     "name": "Anfíbio"
+    },
+    {
+     "id": "Dive_Plunge",
+     "name": "Imersão"
+    }
+   ]
+  },
+  {
+   "id": "Passive_MoreLegs",
+   "name": "Mais Patas!",
+   "bans": [
+    "Passive_Slithery"
+   ],
+   "constraints": "(espec Legs_Arthropod)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Slithery",
+   "name": "Deslizante",
+   "bans": [
+    "Passive_Legs"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Tentacles",
+   "name": "Tentáculos",
+   "bans": [
+    "Passive_Legs"
+   ],
+   "constraints": "((NAO Passive_Arms GreaterThan 0 OU (Passive_Tentacles LessThan 2 E Passive_Arms GreaterThan 0)))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_HollowBones",
+   "name": "Ossos Ocos",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Wings",
+   "name": "Asas",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Legs",
+   "name": "Patas",
+   "bans": [
+    "Passive_Slithery",
+    "Passive_Tentacles"
+   ],
+   "constraints": null,
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Legs_Arthropod",
+     "name": "Artrópode"
+    },
+    {
+     "id": "Legs_Bipedal",
+     "name": "Bípede"
+    }
+   ]
+  },
+  {
+   "id": "Passive_DorsalFin",
+   "name": "Barbatana Dorsal",
+   "bans": [
+    "Passive_Hump",
+    "Passive_Shell",
+    "Passive_Carapace",
+    "Passive_Spines"
+   ],
+   "constraints": "(HasAchievement E (NAO IsTrialMode))",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Flippers",
+   "name": "Aleta",
+   "bans": [
+    "Attack_Pincer",
+    "Attack_ToeBeans",
+    "Attack_Claws"
+   ],
+   "constraints": "(HasAchievement E (NAO IsTrialMode))",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Lotic",
+   "name": "Lótico",
+   "bans": [
+    "Passive_Pelagic"
+   ],
+   "constraints": "(HasAchievement E Passive_DorsalFin GreaterThanOrEquals 1 E (NAO IsTrialMode))",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Pelagic",
+   "name": "Pelágico",
+   "bans": [
+    "Passive_Lotic"
+   ],
+   "constraints": "(HasAchievement E Passive_DorsalFin GreaterThanOrEquals 1 E (NAO IsTrialMode))",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_SlowMetabolism",
+   "name": "Metabolismo Lento",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Migratory",
+   "name": "Migratório",
+   "bans": [],
+   "constraints": "((Passive_Fur GreaterThan 0 OU Passive_Scales GreaterThan 0 OU Passive_DorsalFin GreaterThan 0 OU Passive_Wings GreaterThan 0) E HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Arms",
+   "name": "Braços",
+   "bans": [],
+   "constraints": "(NAO Passive_Tentacles GreaterThanOrEquals 3)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_PrehensileTail",
+   "name": "Cauda Preênsil",
+   "bans": [],
+   "constraints": "(Passive_Tail GreaterThanOrEquals 1)",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "PrehensileTail_Arboreal",
+     "name": "Arbóreo"
+    },
+    {
+     "id": "PrehensileTail_Thrower",
+     "name": "Arremessador"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Stomach",
+   "name": "Estômago",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Saliva",
+   "name": "Saliva",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Forager",
+   "name": "Coletor",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_CheekPouch",
+   "name": "Bolsa na Bochecha",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "CheekPouch_Provider",
+     "name": "Provedor"
+    },
+    {
+     "id": "CheekPouch_Storage",
+     "name": "Depósito"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Herbivore",
+   "name": "Herbívoro",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Carnivore",
+   "name": "Carnívoro",
+   "bans": [
+    "Passive_Vegan"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Piscivore",
+   "name": "Ictiofagia",
+   "bans": [
+    "Passive_Vegan"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Omnivore",
+   "name": "Onívoro",
+   "bans": [],
+   "constraints": "(Passive_Herbivore GreaterThan 0 E Passive_Carnivore GreaterThan 0 E Passive_Piscivore GreaterThan 0)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Vegan",
+   "name": "Vegano",
+   "bans": [
+    "Passive_Carnivore",
+    "Passive_Piscivore",
+    "Passive_Carrion"
+   ],
+   "constraints": "((Passive_Herbivore GreaterThanOrEquals 2 OU IsGeneticEquipped))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Carrion",
+   "name": "Necrófago",
+   "bans": [
+    "Passive_Vegan"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Ruminant",
+   "name": "Ruminante",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Chonky",
+   "name": "Rechonchudo",
+   "bans": [],
+   "constraints": "()",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Reach",
+   "name": "Extensão",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_MuscularTissue",
+   "name": "Tecido Muscular",
+   "bans": [],
+   "constraints": "()",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_MoreMass",
+   "name": "Mais Massa",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Alpha",
+   "name": "Alfa",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Elusive",
+   "name": "Elusivo",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Smol",
+   "name": "Pitico",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Ambush",
+   "name": "Emboscada",
+   "bans": [],
+   "constraints": "(HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_PoisonousSaliva",
+   "name": "Saliva Peçonhenta",
+   "bans": [
+    "Attack_LickWounds"
+   ],
+   "constraints": "((Attack_Jaws GreaterThanOrEquals 1 OU Attack_Beak GreaterThanOrEquals 1 OU Attack_Spit GreaterThanOrEquals 1 OU Attack_Leech GreaterThanOrEquals 1) E (Passive_Saliva GreaterThanOrEquals 1))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Revenge",
+   "name": "Vingança",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_PoisonousSpores",
+   "name": "Esporos Tóxicos",
+   "bans": [],
+   "constraints": "(Passive_Fungoid GreaterThanOrEquals 1)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Virulent",
+   "name": "Virulento",
+   "bans": [],
+   "constraints": "((Attack_Stinger GreaterThanOrEquals 1 OU Passive_PoisonousSaliva GreaterThanOrEquals 1 OU Passive_PoisonousSpores GreaterThanOrEquals 1 OU espec Spines_Poisonous) E HasAchievement)",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Virulent_Neurotoxin",
+     "name": "Neurotoxina"
+    },
+    {
+     "id": "Virulent_Metabolisation",
+     "name": "Metabolismo"
+    }
+   ]
+  },
+  {
+   "id": "Passive_BlindingStrike",
+   "name": "Golpe Cegante",
+   "bans": [],
+   "constraints": "(HasAchievement E (Attack_Pincer GreaterThanOrEquals 1 OU Attack_Beak GreaterThanOrEquals 2))",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Aggressive",
+   "name": "Agressivo",
+   "bans": [],
+   "constraints": "(IsInEndlessMode)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Cunning",
+   "name": "Astuto",
+   "bans": [],
+   "constraints": "(IsInEndlessMode)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Plated",
+   "name": "Placas",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Scales",
+   "name": "Escamas",
+   "bans": [
+    "Passive_Fur",
+    "Passive_Exoskeleton"
+   ],
+   "constraints": null,
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Scales_Basking",
+     "name": "Banho de Sol"
+    },
+    {
+     "id": "Scales_Hard",
+     "name": "Duro"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Carapace",
+   "name": "Carapaça",
+   "bans": [
+    "Passive_Shell",
+    "Passive_DorsalFin"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Fur",
+   "name": "Pelo",
+   "bans": [
+    "Passive_Scales",
+    "Passive_Exoskeleton"
+   ],
+   "constraints": null,
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Fur_SnowDive",
+     "name": "Mergulho na Neve"
+    },
+    {
+     "id": "Fur_Wool",
+     "name": "Lã"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Shell",
+   "name": "Concha",
+   "bans": [
+    "Passive_Carapace",
+    "Passive_DorsalFin"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Spines",
+   "name": "Espinhas",
+   "bans": [
+    "Passive_DorsalFin"
+   ],
+   "constraints": null,
+   "specLevel": 4,
+   "specs": [
+    {
+     "id": "Spines_Poisonous",
+     "name": "Venenoso"
+    },
+    {
+     "id": "Spines_Detachable",
+     "name": "Removível"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Overwhelm",
+   "name": "Sobrecarga",
+   "bans": [],
+   "constraints": "(((NAO IsPlayingTutorial OU PlayerEvolutionLevel)) E HasAchievement)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Exoskeleton",
+   "name": "Exoesqueleto",
+   "bans": [
+    "Passive_Fur",
+    "Passive_Scales"
+   ],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Agile",
+   "name": "Agilidade",
+   "bans": [],
+   "constraints": "()",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Dexterous",
+   "name": "Destreza",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_MoreEyes",
+   "name": "Mais Olhos!",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 4,
+   "specs": [
+    {
+     "id": "MoreEyes_Compound",
+     "name": "Olhos Compostos"
+    },
+    {
+     "id": "MoreEyes_Spotting",
+     "name": "Fixação Visual"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Shifty",
+   "name": "Mutável",
+   "bans": [],
+   "constraints": "(((NAO IsPlayingTutorial OU PlayerEvolutionLevel)) E HasAchievement E StatValue)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Fat",
+   "name": "Gordura Subcutânea",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Resistant",
+   "name": "Sistema Imune",
+   "bans": [],
+   "constraints": "(HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Impervious",
+   "name": "Impenetrável",
+   "bans": [],
+   "constraints": "(((NAO IsPlayingTutorial OU PlayerEvolutionLevel)) E HasAchievement)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_PedalGlands",
+   "name": "Glândulas Pedais",
+   "bans": [],
+   "constraints": "((HasAchievement E Passive_Slithery GreaterThanOrEquals 1))",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "PedalGlands_Nemertide",
+     "name": "Peptídeo Nemertídeo"
+    },
+    {
+     "id": "PedalGlands_Thick",
+     "name": "Maciço"
+    }
+   ]
+  },
+  {
+   "id": "Passive_RegenerativeTissue",
+   "name": "Tecido Regenerativo",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Hump",
+   "name": "Corcova",
+   "bans": [
+    "Passive_DorsalFin"
+   ],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Robust",
+   "name": "Robusto",
+   "bans": [],
+   "constraints": "(StatValue)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Pack",
+   "name": "Grupo",
+   "bans": [],
+   "constraints": "(Passive_Alpha GreaterThanOrEquals 1)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Hyperkeratosis",
+   "name": "Fibroblastos",
+   "bans": [],
+   "constraints": "(((NAO IsPlayingTutorial OU PlayerEvolutionLevel)) E HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Sturdy",
+   "name": "Robusto",
+   "bans": [],
+   "constraints": "(IsInEndlessMode)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Tail",
+   "name": "Cauda",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Tail_Dominant",
+     "name": "Dominante"
+    },
+    {
+     "id": "Tail_CaudalFin",
+     "name": "Barbatana Caudal"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Antennae",
+   "name": "Antenas",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_DetachableTail",
+   "name": "Autotomia",
+   "bans": [
+    "Attack_Stinger"
+   ],
+   "constraints": "(Passive_Tail GreaterThanOrEquals 2)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_TailWag",
+   "name": "Abanar de Cauda",
+   "bans": [],
+   "constraints": "(Passive_Tail GreaterThanOrEquals 1)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Whining",
+   "name": "Reclamação",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Commanding",
+   "name": "Dominante",
+   "bans": [],
+   "constraints": "(IsInEndlessMode)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Cortex",
+   "name": "Córtex",
+   "bans": [],
+   "constraints": null,
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Synapse",
+   "name": "Sinapse",
+   "bans": [],
+   "constraints": "(Passive_Cortex GreaterThanOrEquals 3)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Snout",
+   "name": "Focinho",
+   "bans": [
+    "Attack_Beak",
+    "Attack_Leech",
+    "Attack_Trunk"
+   ],
+   "constraints": "(((NAO IsPlayingTutorial OU PlayerEvolutionLevel)) E HasAchievement)",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Snout_Whiskers",
+     "name": "Bigodinhos"
+    },
+    {
+     "id": "Snout_ToxicDiet",
+     "name": "Sequestro Tóxico"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Tracker",
+   "name": "Rastreador",
+   "bans": [],
+   "constraints": "(HasAchievement E (Passive_MoreEyes GreaterThanOrEquals 2 OU Passive_Snout GreaterThanOrEquals 1 OU Passive_Nomadic GreaterThanOrEquals 1))",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Fungoid",
+   "name": "Fungoide",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 3,
+   "specs": [
+    {
+     "id": "Fungoid_Cordyceps",
+     "name": "Cordyceps"
+    },
+    {
+     "id": "Fungoid_Ejection",
+     "name": "Ejeção"
+    }
+   ]
+  },
+  {
+   "id": "Passive_Outlier",
+   "name": "Anomalia",
+   "bans": [],
+   "constraints": "((OutlierEvolution E ((NAO IsPlayingTutorial OU PlayerEvolutionLevel))))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_ConvergentEvolution",
+   "name": "Evolução Convergente",
+   "bans": [],
+   "constraints": "(HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Resourceful",
+   "name": "Engenhoso",
+   "bans": [],
+   "constraints": "(IsInEndlessMode)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Nomadic",
+   "name": "Nômade",
+   "bans": [],
+   "constraints": "((NAO IsPlayingTutorial OU PlayerEvolutionLevel))",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Diurnal",
+   "name": "Diurno",
+   "bans": [
+    "Passive_Nocturnal"
+   ],
+   "constraints": "(((NAO IsPlayingTutorial OU PlayerEvolutionLevel)) E HasAchievement)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Nocturnal",
+   "name": "Noturno",
+   "bans": [
+    "Passive_Diurnal"
+   ],
+   "constraints": "(((NAO IsPlayingTutorial OU PlayerEvolutionLevel)) E HasAchievement)",
+   "specLevel": 0,
+   "specs": null
+  },
+  {
+   "id": "Passive_Hibernation",
+   "name": "Hibernação",
+   "bans": [],
+   "constraints": "(Passive_Fur GreaterThanOrEquals 1 E HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Pollinator",
+   "name": "Polinizador",
+   "bans": [],
+   "constraints": "(HasAchievement)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_Extremophile",
+   "name": "Extremófilo",
+   "bans": [],
+   "constraints": "(IsInFinalBossFight)",
+   "specLevel": 3,
+   "specs": null
+  },
+  {
+   "id": "Passive_StrengthInNumbers",
+   "name": "Força do Grupo",
+   "bans": [],
+   "constraints": "(IsInFinalBossFight)",
+   "specLevel": 3,
+   "specs": null
+  }
+ ],
+ "achievements": [
+  {
+   "id": "Genetic_SelectivePressure_1",
+   "title": "Pressão Seletiva 1",
+   "description": "Vença em uma partida de Pressão 1",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_SelectivePressure_5",
+   "title": "Pressão Seletiva 5",
+   "description": "Vença em uma partida de Pressão 5",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 5
+  },
+  {
+   "id": "Genetic_SelectivePressure_10",
+   "title": "Pressão Seletiva 10",
+   "description": "Vença em uma partida de Pressão 10",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 10
+  },
+  {
+   "id": "Genetic_SelectivePressure_15",
+   "title": "Pressão Seletiva 15",
+   "description": "Vença em uma partida de Pressão 15",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 15
+  },
+  {
+   "id": "Genetic_SelectivePressure_20",
+   "title": "Pressão Seletiva 20",
+   "description": "Vença em uma partida de Pressão 20",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 20
+  },
+  {
+   "id": "Genetic_Explorer",
+   "title": "Explorador",
+   "description": "Encontre 7 Pontos de Interesse diferentes",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 7
+  },
+  {
+   "id": "Genetic_Alphaest",
+   "title": "Alfazão",
+   "description": "Derrote 50 Alfas",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 50
+  },
+  {
+   "id": "Genetic_Expert",
+   "title": "Expert",
+   "description": "Escolha 5 Especializações diferentes",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 5
+  },
+  {
+   "id": "Genetic_Independent",
+   "title": "Independente",
+   "description": "Escolha 7 Evoluções Ramificadas diferentes",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 7
+  },
+  {
+   "id": "Genetic_Picky",
+   "title": "Exigente",
+   "description": "Rerrole 100 vezes",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 100
+  },
+  {
+   "id": "Genetic_EnvoyOfChaos",
+   "title": "Emissário do Caos",
+   "description": "Vença em uma partida de Pressão 10 ou maior com Cria do Caos",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_Spiky",
+   "title": "Espinhão",
+   "description": "Devolva mais de 2.000 de dano em uma única partida",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 2000
+  },
+  {
+   "id": "Genetic_Underdog",
+   "title": "Desfavorecido",
+   "description": "Vença em uma partida de Pressão 10 ou maior com nível 30 ou menos",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_Opportunistic",
+   "title": "Oportunista",
+   "description": "Elimine o Touranguejo fazendo com que ele colida com um obstáculo",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_Bullseye",
+   "title": "Na Mosca",
+   "description": "Desbloqueia ao eliminar um chefe normal com uma pedra",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_Dove",
+   "title": "Pombo",
+   "description": "Vença uma partida sem causar nenhum dano",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_Bonk",
+   "title": "Pancada",
+   "description": "Cause 100 ou mais de dano com um único acerto em uma partida",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 100
+  },
+  {
+   "id": "Genetic_Grandiose",
+   "title": "Grandioso",
+   "description": "Atinja um Tamanho de 160% ou maior",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_Minimalist",
+   "title": "Minimalista",
+   "description": "Atinja um Tamanho de 50% ou menor",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_ThankYou",
+   "title": "Obrigado!",
+   "description": "Abra o Discord e/ou página de Roteiro de dentro do jogo",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 1
+  },
+  {
+   "id": "Genetic_Elitist",
+   "title": "Elitista",
+   "description": "Melhore Evoluções 20 vezes",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 20
+  },
+  {
+   "id": "Genetic_Contrarian",
+   "title": "Do Contra",
+   "description": "Descubra 60 Evoluções diferentes",
+   "requirement": "",
+   "category": "Genetics",
+   "needed": 60
+  },
+  {
+   "id": "Evolution_Carcinised",
+   "title": "Caranguejito",
+   "description": "Atinja a Carcinização 4 em uma partida",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_CarcinisedPlus",
+   "title": "Carcinizado",
+   "description": "Atinja a Carcinização 7 em uma partida",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_Resistant",
+   "title": "Resistente",
+   "description": "Receba mais de 100 de Dano de Veneno em uma única partida",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 100
+  },
+  {
+   "id": "Evolution_Mycologist",
+   "title": "Micologista",
+   "description": "Consuma 5 tipos de cogumelos diferentes na mesma partida",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_Toxic",
+   "title": "Tóxico",
+   "description": "Cause mais de 200 de Dano de Veneno em uma única partida",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 200
+  },
+  {
+   "id": "Evolution_Shifty",
+   "title": "Mutável",
+   "description": "Atinja 30% ou mais de Esquiva em uma única partida",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_Diurnal",
+   "title": "Diurno",
+   "description": "Escolha a opção Verão da Pedra do Calendário",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_Nocturnal",
+   "title": "Noturno",
+   "description": "Escolha a opção Inverno da Pedra do Calendário",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_NotEvenYourself",
+   "title": "Nem Você Mesmo",
+   "description": "Seja seu próprio Predador Principal",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_Pollinator",
+   "title": "Polinizador",
+   "description": "Visite um total de 25 Pontos de Interesse durante partidas",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 25
+  },
+  {
+   "id": "Evolution_BlindingStrike",
+   "title": "Golpe Cegante",
+   "description": "Cegue 3 inimigos ao mesmo tempo",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_Migratory",
+   "title": "Migratório",
+   "description": "Visite todos os biomas em uma única partida",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 4
+  },
+  {
+   "id": "Feats_Challenger_1",
+   "title": "Desafiante 1",
+   "description": "Conclua todos os Desafios de categoria 1",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Challenger_2",
+   "title": "Desafiante 2",
+   "description": "Conclua todos os Desafios de categoria 2",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Challenger_3",
+   "title": "Desafiante 3",
+   "description": "Conclua todos os Desafios de categoria 3",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Challenger_4",
+   "title": "Desafiante 4",
+   "description": "Conclua todos os Desafios de categoria 4",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Challenger_5",
+   "title": "Desafiante 5",
+   "description": "Conclua todos os Desafios de categoria 5",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Challenger_6",
+   "title": "Desafiante 6",
+   "description": "Conclua todos os Desafios de categoria 6",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Challenger_7",
+   "title": "Desafiante 7",
+   "description": "Conclua todos os Desafios de categoria 7",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Evolution_SelectivePressure_2",
+   "title": "Pressão Seletiva 2",
+   "description": "Vença em uma partida de Pressão 2",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 2
+  },
+  {
+   "id": "Evolution_SelectivePressure_3",
+   "title": "Pressão Seletiva 3",
+   "description": "Vença em uma partida de Pressão 3",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 3
+  },
+  {
+   "id": "Evolution_SelectivePressure_4",
+   "title": "Pressão Seletiva 4",
+   "description": "Vença em uma partida de Pressão 4",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 4
+  },
+  {
+   "id": "Evolution_SelectivePressure_6",
+   "title": "Pressão Seletiva 6",
+   "description": "Vença em uma partida de Pressão 6",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 6
+  },
+  {
+   "id": "Evolution_SelectivePressure_7",
+   "title": "Pressão Seletiva 7",
+   "description": "Vença em uma partida de Pressão 7",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 7
+  },
+  {
+   "id": "Evolution_SelectivePressure_8",
+   "title": "Pressão Seletiva 8",
+   "description": "Vença em uma partida de Pressão 8",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 8
+  },
+  {
+   "id": "Evolution_SelectivePressure_9",
+   "title": "Pressão Seletiva 9",
+   "description": "Vença em uma partida de Pressão 9",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 9
+  },
+  {
+   "id": "Evolution_SelectivePressure_11",
+   "title": "Pressão Seletiva 11",
+   "description": "Vença em uma partida de Pressão 11",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 11
+  },
+  {
+   "id": "Evolution_SelectivePressure_12",
+   "title": "Pressão Seletiva 12",
+   "description": "Vença em uma partida de Pressão 12",
+   "requirement": "",
+   "category": "Evolutions",
+   "needed": 12
+  },
+  {
+   "id": "Playstyle_Hoarder",
+   "title": "Acumulador",
+   "description": "Acumule 50 Pontos de Mutágeno na mesma partida (sem contar partidas de Genética Simples)",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 50
+  },
+  {
+   "id": "Playstyle_HoarderPlus",
+   "title": "Acumulador+",
+   "description": "Acumule 100 Pontos de Mutágeno na mesma partida (sem contar partidas de Genética Simples)",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 100
+  },
+  {
+   "id": "Playstyle_HoarderPlusPlus",
+   "title": "Acumulador++",
+   "description": "Acumule 200 Pontos de Mutágeno na mesma partida (sem contar partidas de Genética Simples)",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 200
+  },
+  {
+   "id": "Playstyle_ItWasADinosaur",
+   "title": "Era um Dinossauro",
+   "description": "Elimine o Chefe Final no Evento de Cataclismo",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 1
+  },
+  {
+   "id": "Playstyle_Dodgy",
+   "title": "Esquivador",
+   "description": "Atinja 75% de Esquiva",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 1
+  },
+  {
+   "id": "Playstyle_Chonkers",
+   "title": "Bolota",
+   "description": "Atinja até 200% de Tamanho",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 1
+  },
+  {
+   "id": "Playstyle_Dechonked",
+   "title": "Afinado",
+   "description": "Chegue 40% de Tamanho",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 1
+  },
+  {
+   "id": "Playstyle_MountainMan",
+   "title": "Montanhista",
+   "description": "Cause mais de 200 de dano com uma Pedra",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 1
+  },
+  {
+   "id": "Playstyle_Tourist",
+   "title": "Turista",
+   "description": "Encontre 25 ou mais PIs em uma única partida",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 25
+  },
+  {
+   "id": "Playstyle_Predator",
+   "title": "Predador",
+   "description": "Encontre 40 ou mais de afinidade de Predador em uma única partida",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 40
+  },
+  {
+   "id": "Playstyle_Prey",
+   "title": "Presa",
+   "description": "Encontre 40 ou mais de afinidade de Presa em uma única partida",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 40
+  },
+  {
+   "id": "Playstyle_Trickster",
+   "title": "Ladino",
+   "description": "Encontre 40 ou mais de afinidade de Ladino em uma única partida",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 40
+  },
+  {
+   "id": "Playstyle_Imposing",
+   "title": "Coativo",
+   "description": "Encontre 40 ou mais de afinidade de Coativo em uma única partida",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 40
+  },
+  {
+   "id": "Playstyle_Gregarious",
+   "title": "Sociável",
+   "description": "Encontre 40 ou mais de afinidade de Sociável em uma única partida",
+   "requirement": "",
+   "category": "Playstyle",
+   "needed": 40
+  },
+  {
+   "id": "Feats_Challengednt",
+   "title": "Desdesafiado",
+   "description": "Conclua todos os Desafios",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Gilded",
+   "title": "Dourado",
+   "description": "Finalize um Desafio (conclua com todas as Genéticas)",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Really",
+   "title": "Sério?",
+   "description": "Finalize todos os Desafios concluindo-os com todas as Genéticas (Desafios Bônus não contam)\r\n",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_InARush",
+   "title": "Apressado",
+   "description": "Derrote um Chefe em menos de 15 segundos durante uma partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_InARushPlus",
+   "title": "Apressado+",
+   "description": "Derrote um Chefe em menos de 5 segundos durante uma partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_CarciniseThis",
+   "title": "Carcinize Isso",
+   "description": "Derrote um Chefe Final em menos de 15 segundos durante uma partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Megabonk",
+   "title": "Pancadão",
+   "description": "Cause 200 ou mais de dano com um único acerto em uma partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 200
+  },
+  {
+   "id": "Feats_Ultrabonk",
+   "title": "Pancadazão",
+   "description": "Cause 500 ou mais de dano com um único acerto em uma partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 500
+  },
+  {
+   "id": "Feats_CarcinisedPlusPlus",
+   "title": "Carangoviário",
+   "description": "Atinja a Carcinização 10 em uma partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_YouShowSpeed",
+   "title": "Velocista",
+   "description": "Atinja a Velocidade 12 ou mais durante uma partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Frens",
+   "title": "Amizade",
+   "description": "Encante 12 aliados ao mesmo tempo",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_IWannaBeTheVeryBest",
+   "title": "Esse meu Jeito de Viver",
+   "description": "Derrote um animal Brilhante",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_GottaCatchThemAll",
+   "title": "Pegá-los Eu Tentarei",
+   "description": "Testemunhe 15 inimigos brilhantes diferentes",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 15
+  },
+  {
+   "id": "Feats_MyDestiny",
+   "title": "É o Meu Destino",
+   "description": "Testemunhe 5 inimigos brilhantes diferentes",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 5
+  },
+  {
+   "id": "Feats_CantTouchThis",
+   "title": "Não Toca Não",
+   "description": "Conclua uma partida sem receber dano",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Brute",
+   "title": "Bruto",
+   "description": "Cause 20.000 de dano em uma única partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 20000
+  },
+  {
+   "id": "Feats_Bruter",
+   "title": "Brutão",
+   "description": "Cause 35.000 de dano em uma única partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 35000
+  },
+  {
+   "id": "Feats_Brutest",
+   "title": "Brutalhão",
+   "description": "Cause 50.000 de dano em uma única partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 50000
+  },
+  {
+   "id": "Feats_Win",
+   "title": "Vitorioso",
+   "description": "Vença 10 partidas de Pressão e/ou Desafio",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 10
+  },
+  {
+   "id": "Feats_Winner",
+   "title": "Vitoriozão",
+   "description": "Vença 50 partidas de Pressão e/ou Desafio",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 50
+  },
+  {
+   "id": "Feats_Winnest",
+   "title": "Vitoriozãozão",
+   "description": "Vença 200 partidas de Pressão e/ou Desafio",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 200
+  },
+  {
+   "id": "Feats_Easy",
+   "title": "Facinho.",
+   "description": "Vença 2 partidas seguidas na Pressão 20",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 2
+  },
+  {
+   "id": "Feats_Easier",
+   "title": "Facinho?",
+   "description": "Vença 3 partidas seguidas na Pressão 20",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 3
+  },
+  {
+   "id": "Feats_Easiest",
+   "title": "Facinho!",
+   "description": "Vença 5 partidas seguidas na Pressão 20",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 5
+  },
+  {
+   "id": "Feats_Endless",
+   "title": "Modo Infinito",
+   "description": "Vença em uma partida de Pressão 10",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 10
+  },
+  {
+   "id": "Feats_Extinction_1",
+   "title": "Extinção 1",
+   "description": "Conclua a Extinção 1",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Extinction_2",
+   "title": "Extinção 2",
+   "description": "Conclua a Extinção 2",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Extinction_3",
+   "title": "Extinção 3",
+   "description": "Conclua a Extinção 3",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Extinction_4",
+   "title": "Extinção 4",
+   "description": "Conclua a Extinção 4",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Extinction_5",
+   "title": "Extinção 5",
+   "description": "Conclua a Extinção 5",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_FullCast",
+   "title": "Elenco Completo",
+   "description": "Desbloqueie todas as Genéticas",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Ole",
+   "title": "Olé!",
+   "description": "Acerte um Touranguejo enquanto ele estiver investindo",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_FullHouse",
+   "title": "Casa Cheia",
+   "description": "Descubra todos os animais do Bestiário",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 67
+  },
+  {
+   "id": "Feats_Complete",
+   "title": "Completo",
+   "description": "Conclua a Pressão 20 com todas as Genéticas",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Zen",
+   "title": "Zen",
+   "description": "Conclua uma partida sem causar nem receber dano",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_ThePauseMenu",
+   "title": "Menu de Pausa",
+   "description": "Conclua uma partida com apenas Evoluções Lendárias e/ou Ramificadas desbloqueadas",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_HalfPlated",
+   "title": "Meio Couraçado",
+   "description": "Consiga 50% ou mais do seu PV Máx. como Couraça",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_100Coats",
+   "title": "100 Cascas",
+   "description": "Use Ecdise 10 vezes em uma única partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_ShreddersRevenge",
+   "title": "Vingança do Destruidor",
+   "description": "Derrote 4 Cascoferas Alfas em uma única partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 4
+  },
+  {
+   "id": "Feats_Hardheaded",
+   "title": "Cabeça-dura",
+   "description": "Derrote uma partida de Teimoso fazendo apenas escolhas de Teimoso",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_WeBack",
+   "title": "\"Weeeee back!\"",
+   "description": "Conclua o tutorial",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Yeet",
+   "title": "Toma!",
+   "description": "Elimine um chefe com Pinça-pistola",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_HowDoYouLikeItThen",
+   "title": "Gostou dessa?",
+   "description": "Elimine um Cascofante com um ataque de Tromba",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Rebellious",
+   "title": "Rebelde",
+   "description": "Faça um Rastejinho com Encanto eliminar a Garrilda",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_DarwinsMusicians",
+   "title": "Músicos do Darwin",
+   "description": "Jogue Encanto em uma Carampivara, Furapilha, Pantreva e Chapepio",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Sniped",
+   "title": "Giro letal",
+   "description": "Elimine um inimigo com uma pedra totalmente carregada",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_ILikeTurtles",
+   "title": "Amo tartarugas",
+   "description": "Jogue Encanto em 10 ou mais Cascoferas",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Eviction",
+   "title": "Despejo",
+   "description": "Feche 10 ou mais buracos em uma partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 10
+  },
+  {
+   "id": "Feats_JustParry",
+   "title": "Reflexo puro",
+   "description": "Atordoe com sucesso 20 ou mais inimigos com Golpe Carapaça em uma única partida",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 20
+  },
+  {
+   "id": "Feats_Wahoo",
+   "title": "UHULLL!",
+   "description": "Elimine uma Cascofera com um Salto Pesado",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_IntrovertParty",
+   "title": "Festa dos Introvertidos",
+   "description": "Forme uma festa de só uma Presa com 5 ou mais Aliados",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_PestControl",
+   "title": "Controle de Pragas",
+   "description": "Mate 50 Abeligos com ataque de Mandíbula",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 50
+  },
+  {
+   "id": "Feats_GetTurtled",
+   "title": "Tartarugando",
+   "description": "Mate uma Cascofera ao devolver o dano com Golpe Carapaça Espinhosa",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_BestPilfriends",
+   "title": "Furapilhado",
+   "description": "Consuma uma comida Lendária trazida por um Furapilha com Encanto",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_Disguised",
+   "title": "Disfarçado",
+   "description": "Derrote um Tupeirão enquanto tem uma Barbatana",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_PoisonousPalate",
+   "title": "Paladar Peçonhento",
+   "description": "Consuma 30 cogumelos venenosos",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 30
+  },
+  {
+   "id": "Feats_Shaaark",
+   "title": "Tubarããão!",
+   "description": "Crie uma forma de tubarão evoluindo: Barbatana Dorsal, Mergulho, Mandíbula: Perseguidor e Cauda: Barbatana Caudal",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_TwoBirdsOneStone",
+   "title": "2 Pássaros, 1 Cajadada",
+   "description": "Elimine 2 Stevenzinhos com um único ataque Pedregoso",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Feats_AdventureBuddies",
+   "title": "Colegas de Aventura",
+   "description": "Leve a Carampivararinha até a margem",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 1
+  },
+  {
+   "id": "Cosmetics_EncounterCrabtaur",
+   "title": "Olá, velho amigo!",
+   "description": "Encontre Touranguejos 3 vezes",
+   "requirement": "",
+   "category": "Feats",
+   "needed": 3
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+using CrabTracker.Core;
+using Il2CppUnlockables.Achievements;
+using Il2CppUnlockables.Genetics;
+using Il2CppWorld;
+using Il2CppWorld.Characters;
+using Il2CppWorld.Evolutions;
+using Il2CppWorld.Evolutions.Constraints;
+using Il2CppWorld.Evolutions.Specializations;
+using Il2CppWorld.Evolutions.UI;
+using Il2CppHelpers;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
+using UnityEngine;
+
+namespace CrabTracker.Mod;
+
+record AchievementInfo(string Id, string Title, string Description, bool Unlocked, int Progress, int Needed);
+record CardView(string EvolutionId, string? SpecializationId, Rect Screen, int? Rarity = null);
+
+/// <summary>Único ponto que conversa com as classes do jogo. Só lê.</summary>
+partial class GameReader
+{
+    static readonly EEvolutionAbilityId[] EvoIds = Enum.GetValues<EEvolutionAbilityId>();
+    static readonly ESpecializationAbilityId[] SpecIds = Enum.GetValues<ESpecializationAbilityId>()
+        .Where(s => s != ESpecializationAbilityId.Invalid).ToArray();
+
+    readonly Dictionary<string, EvolutionInfo> _catalog = new();
+    readonly Dictionary<string, string> _specNames = new();
+    readonly Dictionary<string, int> _specLevels = new();
+    readonly Dictionary<string, string> _specOwner = new();
+    SpecializationPickerUI? _specPicker;
+
+    public IReadOnlyDictionary<string, EvolutionInfo> Catalog => _catalog;
+    public string NameOf(string evolutionId) => _catalog.TryGetValue(evolutionId, out var e) ? e.Name : evolutionId;
+    public string SpecName(string id) => _specNames.TryGetValue(id, out var n) ? n : id;
+    /// <summary>A genética Expert adianta a especialização em um nível.</summary>
+    public int SpecLevel(string evolutionId) => _specLevels.TryGetValue(evolutionId, out var l) ? Math.Max(1, l - (_usingExpert ? 1 : 0)) : 0;
+    bool _usingExpert;
+
+    public bool TryLoadCatalog()
+    {
+        var data = EvolutionAbilitiesData.Instance;
+        var specs = SpecializationAbilitiesData.Instance;
+        if (data == null || specs == null) return false;
+        _catalog.Clear();
+        foreach (var id in EvoIds)
+        {
+            if (!data.TryGetEvolutionDataEntry(id, out var e) || e == null) continue;
+            var bans = new List<string>();
+            if (e._banList != null) for (var i = 0; i < e._banList.Count; i++) bans.Add(e._banList[i].ToString());
+            var groups = new List<IReadOnlyList<Prereq>>();
+            if (e._constraintData != null) AddGroups(e._constraintData._constraints, groups);
+            _catalog[id.ToString()] = new(id.ToString(), e.Title ?? id.ToString(), bans, groups)
+                { Affinities = new[] { e._primaryLinkedAffinity1.ToString(), e._primaryLinkedAffinity2.ToString() } };
+            if (e._hasSpecializations) _specLevels[id.ToString()] = e._specializationLevel;
+        }
+        foreach (var id in SpecIds)
+        {
+            if (specs.TryGetSpecializationDataEntry(id, out var s) && s != null) _specNames[id.ToString()] = s.Title ?? id.ToString();
+            _specOwner[id.ToString()] = specs.GetAssociatedEvolutionAbilityId(id).ToString();
+        }
+        return _catalog.Count > 0;
+    }
+
+    /// <summary>Itens de topo são "E"; um Or vira um grupo com as opções que são evoluções.</summary>
+    static void AddGroups(Il2CppSystem.Collections.Generic.List<AConstraint>? list, List<IReadOnlyList<Prereq>> groups)
+    {
+        if (list == null) return;
+        for (var i = 0; i < list.Count; i++)
+        {
+            var c = list[i];
+            if (c == null) continue;
+            if (c.TryCast<And_Constraint>() is { } and) AddGroups(and._constraints, groups);
+            else if (c.TryCast<Or_Constraint>() is { } or)
+            {
+                var options = new List<Prereq>();
+                for (var k = 0; or._constraints != null && k < or._constraints.Count; k++)
+                    if (AsPrereq(or._constraints[k]) is { } p) options.Add(p);
+                if (options.Count > 0) groups.Add(options);
+            }
+            else if (AsPrereq(c) is { } single) groups.Add(new[] { single });
+        }
+    }
+
+    static Prereq? AsPrereq(AConstraint? c)
+    {
+        if (c?.TryCast<AbilityEvolutionLevel_Constraint>() is { } l)
+            return l._operator switch
+            {
+                EOperatorComparison.GreaterThanOrEquals => new(l._evolutionAbilityId.ToString(), Math.Max(1, l._abilityEvolutionLevel)),
+                EOperatorComparison.GreaterThan => new(l._evolutionAbilityId.ToString(), l._abilityEvolutionLevel + 1),
+                _ => null,
+            };
+        if (c?.TryCast<HasSpecialization_Constraint>() is { } s)
+            return new(SpecializationAbilitiesData.Instance.GetAssociatedEvolutionAbilityId(s._specializationAbilityId).ToString(), 1);
+        return null;
+    }
+
+    /// <summary>Lê o estado inteiro a cada chamada, então partida nova ou retomada nunca herda estado antigo.</summary>
+    public RunState? ReadRun()
+    {
+        var player = PlayerCharacter.Instance;
+        if (player == null) return null;
+        var handler = player.PlayerEvolutionHandler;
+        if (handler == null) return null;
+
+        var levels = new Dictionary<string, int>();
+        foreach (var id in EvoIds)
+            if (_catalog.ContainsKey(id.ToString()) && handler.HasEvolution(id, out var level))
+                levels[id.ToString()] = Math.Max(1, level);
+
+        var specs = new Dictionary<string, string>();
+        foreach (var id in SpecIds)
+            if (handler.HasSpecialization(id) && _specOwner.TryGetValue(id.ToString(), out var owner)) specs[owner] = id.ToString();
+
+        var locked = new HashSet<string>();
+        var set = EvolutionChoiceHelper._achievementLockedEvolutions;
+        if (set != null) foreach (var id in EvoIds) if (set.Contains(id)) locked.Add(id.ToString());
+        var genetics = GeneticsRuntimeManager.Instance;
+        _usingExpert = genetics != null && genetics.IsUsingGenetic(EGenetic.Expert);
+        return new(levels, specs, locked) { Banned = CurrentChallenges().SelectMany(c => c.Banned).ToHashSet() };
+    }
+
+    /// <summary>Pontos de afinidade da partida em curso; nulo fora dela.</summary>
+    public int? ReadAffinity(string name)
+    {
+        var points = PlayerCharacter.Instance == null ? null : WorldStats.__currentRunWorldStats?.CurrentAffinityPoints;
+        return points != null && Enum.TryParse<Il2CppWorld.Evolutions.Affinities.EAffinity>(name, out var a) ? points.GetAffinityScore(a) : null;
+    }
+
+    public List<AchievementInfo>? ReadAchievements()
+    {
+        var m = AchievementsRuntimeManager.Instance;
+        if (m == null || m.UnlockRequirementsData == null) return null;
+        var list = new List<AchievementInfo>();
+        foreach (var id in Enum.GetValues<EAchievement>())
+            if (Read(m, id) is { } a) list.Add(a);
+        return list;
+    }
+
+    public AchievementInfo? ReadAchievement(string id)
+    {
+        var m = AchievementsRuntimeManager.Instance;
+        return m != null && m.UnlockRequirementsData != null && Enum.TryParse<EAchievement>(id, out var a) ? Read(m, a) : null;
+    }
+
+    static AchievementInfo? Read(AchievementsRuntimeManager m, EAchievement id)
+    {
+        if (!m.UnlockRequirementsData.TryGetData(id, out var a) || a == null) return null;
+        return new(id.ToString(), a.Title ?? id.ToString(), (a.Description ?? "").Trim(), m.IsUnlocked(id), m.GetProgress(id), m.GetProgressNeeded(id));
+    }
+
+    /// <summary>Falso quando outra tela do jogo ocupa o lugar da caixa (canto superior direito).</summary>
+    public bool BoxFits()
+    {
+        var g = WorldGuiManager.Instance;
+        if (g == null || g.IsPauseOrCharacterScreenOrCodexOpen || g.IsEndScreenOpen || g.IsShowingPoiScreen
+            || g.IsShowingGeneticsScreen || g.IsShowingProgressScreen || g.IsShowingSpecializationPickerUI) return false;
+        if (!g.IsShowingEvolutionPickerScreen) return true;
+        foreach (var p in new[] { g.EvolutionPickerUI, g.EvolutionPickerUI_Touch })
+            if (p != null && p.isActiveAndEnabled && p.IsShowing && IsOn(p._secondaryStatsPopup)) return false;
+        return !TooltipAtRight();
+    }
+
+    /// <summary>As dicas das cartas abrem no mesmo canto; a caixa cede o lugar a elas.</summary>
+    bool TooltipAtRight()
+    {
+        if (_tooltips.Count == 0 || _tooltips[0] == null)
+            _tooltips = UnityEngine.Object.FindObjectsOfType<Il2CppWorld.UI.GenericTooltip>(true).ToList();
+        foreach (var t in _tooltips)
+            if (t != null && t.isActiveAndEnabled && ScreenRect(t) is { } r && r.xMax > Screen.width * 0.76f && r.yMin < Screen.height * 0.4f && r.xMin < Screen.width) return true;
+        return false;
+    }
+    List<Il2CppWorld.UI.GenericTooltip> _tooltips = new();
+
+    static bool IsOn(GameObject? o) => o != null && o.activeInHierarchy;
+
+    /// <summary>Cartas visíveis agora. Não revela cartas ainda viradas nem as escondidas pela Amnésia.</summary>
+    public List<CardView> ReadCards()
+    {
+        var cards = new List<CardView>();
+        var gui = WorldGuiManager.Instance;
+        if (gui == null) return cards;
+
+        if (gui.IsShowingSpecializationPickerUI)
+        {
+            if (_specPicker == null) _specPicker = UnityEngine.Object.FindObjectOfType<SpecializationPickerUI>();
+            if (_specPicker == null) return cards;
+            foreach (var c in new[] { _specPicker.SpecializationChoiceCard_1, _specPicker.SpecializationChoiceCard_2 })
+                if (c != null && c.gameObject.activeInHierarchy && ScreenRect(c) is { } r)
+                    cards.Add(new(c.EvolutionAbilityId.ToString(), c.SpecializationAbilityId.ToString(), r));
+            return cards;
+        }
+
+        if (!gui.IsShowingEvolutionPickerScreen) return cards;
+        foreach (var picker in new[] { gui.EvolutionPickerUI, gui.EvolutionPickerUI_Touch })
+        {
+            if (picker == null || !picker.isActiveAndEnabled || !picker.IsShowing || picker._numCardsStillToReveal > 0 || picker._availableCards == null) continue;
+            // Tela "Continuar": a carta já foi escolhida, não há decisão a avisar.
+            if (IsOn(picker._continueButton)) continue;
+            for (var i = 0; i < picker._availableCards.Count; i++)
+            {
+                var c = picker._availableCards[i];
+                if (c == null || !c.gameObject.activeInHierarchy || c._IsAmnesiac_k__BackingField) continue;
+                if (ScreenRect(c) is { } r) cards.Add(new(c.UpgradeData.EvolutionAbilityId.ToString(), null, r, (int)c.UpgradeData.Rarity));
+            }
+        }
+        return cards;
+    }
+
+    static Rect? ScreenRect(Component c)
+    {
+        var rt = c.transform.TryCast<RectTransform>();
+        if (rt == null) return null;
+        var canvas = c.GetComponentInParent<Canvas>();
+        var root = canvas == null ? null : canvas.rootCanvas;
+        var cam = root == null || root.renderMode == RenderMode.ScreenSpaceOverlay ? null : root.worldCamera;
+        var corners = new Il2CppStructArray<Vector3>(4);
+        rt.GetWorldCorners(corners);
+        Vector3 a = corners[0], b = corners[2];
+        if (cam != null) { a = cam.WorldToScreenPoint(a); b = cam.WorldToScreenPoint(b); }
+        return Rect.MinMaxRect(Math.Min(a.x, b.x), Screen.height - Math.Max(a.y, b.y), Math.Max(a.x, b.x), Screen.height - Math.Min(a.y, b.y));
+    }
+}
