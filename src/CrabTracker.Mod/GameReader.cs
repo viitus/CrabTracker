@@ -36,12 +36,18 @@ partial class GameReader
     public int SpecLevel(string evolutionId) => _specLevels.TryGetValue(evolutionId, out var l) ? Math.Max(1, l - (_usingExpert ? 1 : 0)) : 0;
     bool _usingExpert;
 
+    public static Lang GameLanguage =>
+        Il2CppODD_Localization.Localization.CurrentLocale == Il2CppODD_Localization.ESupportedLocales.pt_BR ? Lang.Pt : Lang.En;
+    /// <summary>Idioma exato do jogo, para saber quando os nomes guardados ficaram velhos.</summary>
+    public static string GameLocale => Il2CppODD_Localization.Localization.CurrentLocale.ToString();
+
     public bool TryLoadCatalog()
     {
         var data = EvolutionAbilitiesData.Instance;
         var specs = SpecializationAbilitiesData.Instance;
         if (data == null || specs == null) return false;
         _catalog.Clear();
+        _challenges.Clear();
         foreach (var id in EvoIds)
         {
             if (!data.TryGetEvolutionDataEntry(id, out var e) || e == null) continue;

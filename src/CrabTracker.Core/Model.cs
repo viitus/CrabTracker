@@ -21,12 +21,13 @@ public record Recipe(string AchievementId, string Title, string Description, IRe
     /// <summary>Só valem evoluções Lendárias ou Ramificadas.</summary>
     public bool LegendaryOnly { get; init; }
     public string? Tip { get; init; }
+    public string? TipEn { get; init; }
     public bool HasGuidance => Parts.Count > 0 || Helps.Count > 0 || Affinity != null || LegendaryOnly;
 }
 
 /// <summary>ChallengeTier: só contam os desafios dessa categoria.</summary>
 public record SetupRule(int? Pressure = null, bool OrHigher = false, string? Genetic = null, string? AvoidGenetic = null,
-    bool ChallengeOnly = false, int? ChallengeTier = null, string? Note = null);
+    bool ChallengeOnly = false, int? ChallengeTier = null, string? Note = null, string? NoteEn = null);
 
 /// <summary>Banned: evoluções e especializações que o desafio não oferece.</summary>
 public record ChallengeInfo(string Id, string Name, IReadOnlySet<string> Banned, string? StartsWith = null, bool RandomEvolutions = false);

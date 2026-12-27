@@ -21,7 +21,7 @@ public class SetupAdvisorTests
     static readonly Recipe Shark = Of(new(Fin, null), new(Dive, null), new(Jaws, "Stalker"), new(Tail, "CaudalFin"));
     static ChallengeInfo Challenge(params string[] banned) => new("C", "Desafio", banned.ToHashSet());
 
-    readonly SetupAdvisor _a = new(Catalog, id => id == "SpawnOfChaos" ? "Cria do Caos" : id);
+    readonly SetupAdvisor _a = new(Catalog, id => id == "SpawnOfChaos" ? "Cria do Caos" : id, Lang.Pt);
 
     [Fact]
     public void ChallengeThatBansPartsIsImpossible() =>

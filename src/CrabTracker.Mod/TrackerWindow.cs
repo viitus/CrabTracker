@@ -31,6 +31,7 @@ class TrackerWindow
     readonly List<GameObject> _badgeObjects = new();
     string _boxKey = "", _badgeKey = "", _listKey = "";
     int _scroll;
+    public Lang Lang { get; set; } = Lang.En;
 
     public TrackerWindow(GameSkin skin) => _skin = skin;
 
@@ -144,7 +145,7 @@ class TrackerWindow
     public void ShowList(IReadOnlyList<ListRow> rows, string? selected, Vector2 mousePx)
     {
         var hover = RowIndexAt(rows.Count, mousePx);
-        var key = $"{_skin.Version}|{_scroll}|{hover}|{selected}|{Screen.width}x{Screen.height}";
+        var key = $"{_skin.Version}|{Lang}|{_scroll}|{hover}|{selected}|{Screen.width}x{Screen.height}";
         if (_panel != null && key == _listKey) return;
         _listKey = key;
         Destroy(ref _panel);
@@ -152,7 +153,7 @@ class TrackerWindow
         var panel = NewImage(ListRoot().transform, "Painel", "settings_main_box", PanelX, PanelY, ListW, ListH);
         _panel = panel.gameObject;
         var p = panel.transform;
-        NewText(p, "Qual conquista acompanhar?", 14, GameSkin.Ink, 10, 8, ListW - 20, 18, bold: true, align: TextAlignmentOptions.Center);
+        NewText(p, Lang.T("Qual conquista acompanhar?", "Track which achievement?"), 14, GameSkin.Ink, 10, 8, ListW - 20, 18, bold: true, align: TextAlignmentOptions.Center);
         for (var i = 0; i < Rows && i + _scroll < rows.Count; i++)
         {
             var index = i + _scroll;
@@ -174,7 +175,7 @@ class TrackerWindow
         }
         var shown = hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected);
         NewText(p, shown?.Description ?? "", 9, GameSkin.Soft, 12, 192, ListW - 24, 30, wrap: true);
-        NewText(p, "Clique escolhe, roda do mouse rola, F8 fecha. Estrela: tem avisos.", 7, GameSkin.Ink, 12, 224, ListW - 24, 10);
+        NewText(p, Lang.T("Clique escolhe, roda do mouse rola, F8 fecha. Estrela: tem avisos.", "Click to pick, mouse wheel scrolls, F8 closes. Star: has advice."), 7, GameSkin.Ink, 12, 224, ListW - 24, 10);
     }
 
     /// <summary>Linha sob o mouse (pixels, origem no topo), ou -1.</summary>

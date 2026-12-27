@@ -171,42 +171,48 @@
     "setup": {
       "pressure": 10,
       "orHigher": true,
-      "note": "Vença com nível 30 ou menos"
+      "note": "Vença com nível 30 ou menos",
+      "noteEn": "Win at level 30 or lower"
     }
   },
   {
     "achievementId": "Feats_Easy",
     "setup": {
       "pressure": 20,
-      "note": "2 vitórias seguidas"
+      "note": "2 vitórias seguidas",
+      "noteEn": "2 wins in a row"
     }
   },
   {
     "achievementId": "Feats_Easier",
     "setup": {
       "pressure": 20,
-      "note": "3 vitórias seguidas"
+      "note": "3 vitórias seguidas",
+      "noteEn": "3 wins in a row"
     }
   },
   {
     "achievementId": "Feats_Easiest",
     "setup": {
       "pressure": 20,
-      "note": "5 vitórias seguidas"
+      "note": "5 vitórias seguidas",
+      "noteEn": "5 wins in a row"
     }
   },
   {
     "achievementId": "Feats_Complete",
     "setup": {
       "pressure": 20,
-      "note": "Vença com todas as genéticas"
+      "note": "Vença com todas as genéticas",
+      "noteEn": "Win with every genetic"
     }
   },
   {
     "achievementId": "Feats_Hardheaded",
     "setup": {
       "genetic": "Stubborn",
-      "note": "Faça só escolhas de Teimoso"
+      "note": "Faça só escolhas de Teimoso",
+      "noteEn": "Pick only Stubborn choices"
     }
   },
   {
@@ -280,21 +286,24 @@
     "achievementId": "Feats_Challengednt",
     "setup": {
       "challengeOnly": true,
-      "note": "Vença todos os desafios"
+      "note": "Vença todos os desafios",
+      "noteEn": "Beat every Challenge"
     }
   },
   {
     "achievementId": "Feats_Gilded",
     "setup": {
       "challengeOnly": true,
-      "note": "Vença um só com todas as genéticas"
+      "note": "Vença um só com todas as genéticas",
+      "noteEn": "Beat a single one with every genetic"
     }
   },
   {
     "achievementId": "Feats_Really",
     "setup": {
       "challengeOnly": true,
-      "note": "Vença todos com todas as genéticas"
+      "note": "Vença todos com todas as genéticas",
+      "noteEn": "Beat them all with every genetic"
     }
   },
   {
@@ -353,7 +362,8 @@
       { "evolutionId": "Passive_Antennae" },
       { "evolutionId": "Passive_Exoskeleton" }
     ],
-    "tip": "Limite de aliados: Social dividido por 3"
+    "tip": "Limite de aliados: Social dividido por 3",
+    "tipEn": "Ally limit: Social divided by 3"
   },
   {
     "achievementId": "Feats_ILikeTurtles",
@@ -370,7 +380,8 @@
       { "evolutionId": "Passive_Antennae" },
       { "evolutionId": "Passive_Exoskeleton" }
     ],
-    "tip": "Limite de aliados: Social dividido por 3"
+    "tip": "Limite de aliados: Social dividido por 3",
+    "tipEn": "Ally limit: Social divided by 3"
   },
   {
     "achievementId": "Feats_IntrovertParty",
@@ -387,7 +398,8 @@
       { "evolutionId": "Passive_Antennae" },
       { "evolutionId": "Passive_Exoskeleton" }
     ],
-    "tip": "Limite de aliados: Social dividido por 3"
+    "tip": "Limite de aliados: Social dividido por 3",
+    "tipEn": "Ally limit: Social divided by 3"
   },
   {
     "achievementId": "Feats_Rebellious",
@@ -404,7 +416,8 @@
       { "evolutionId": "Passive_Antennae" },
       { "evolutionId": "Passive_Exoskeleton" }
     ],
-    "tip": "Limite de aliados: Social dividido por 3"
+    "tip": "Limite de aliados: Social dividido por 3",
+    "tipEn": "Ally limit: Social divided by 3"
   },
   {
     "achievementId": "Feats_DarwinsMusicians",
@@ -421,7 +434,8 @@
       { "evolutionId": "Passive_Antennae" },
       { "evolutionId": "Passive_Exoskeleton" }
     ],
-    "tip": "Limite de aliados: Social dividido por 3"
+    "tip": "Limite de aliados: Social dividido por 3",
+    "tipEn": "Ally limit: Social divided by 3"
   },
   {
     "achievementId": "Feats_BestPilfriends",
@@ -438,7 +452,8 @@
       { "evolutionId": "Passive_Antennae" },
       { "evolutionId": "Passive_Exoskeleton" }
     ],
-    "tip": "Limite de aliados: Social dividido por 3"
+    "tip": "Limite de aliados: Social dividido por 3",
+    "tipEn": "Ally limit: Social divided by 3"
   },
   {
     "achievementId": "Evolution_Carcinised",

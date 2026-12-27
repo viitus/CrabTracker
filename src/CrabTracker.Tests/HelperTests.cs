@@ -67,5 +67,5 @@ public class HelperTests
 
     [Fact]
     public void VeganGeneticHurtsThePredatorGoal() =>
-        Assert.Equal(Fit.Hurts, new SetupAdvisor(Catalog, id => id).ForGenetic(Predator, "Vegan").Fit);
+        Assert.Equal(Fit.Hurts, new SetupAdvisor(Catalog, id => id, Lang.Pt).ForGenetic(Predator, "Vegan").Fit);
 }

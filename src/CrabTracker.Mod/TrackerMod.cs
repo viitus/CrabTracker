@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.5.0", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.6.0", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -25,6 +25,9 @@ public class TrackerMod : MelonMod
     Advisor? _advisor;
     SetupAdvisor? _setupAdvisor;
     SetupView? _setup;
+    Lang _lang = Lang.En;
+    string _locale = "";
+    float _rereadNames = float.MaxValue;
 
     bool _listOpen;
     List<ListRow> _rows = new();
@@ -94,13 +97,13 @@ public class TrackerMod : MelonMod
         {
             var advisor = _setupAdvisor!;
             lines.Add(new(LineKind.Info, advisor.Requirement(r)));
-            if (v.Pressure is { } p) AddFit(lines, $"Pressão {p}", advisor.ForPressure(r, p));
+            if (v.Pressure is { } p) AddFit(lines, _lang.T("Pressão ", "Pressure ") + p, advisor.ForPressure(r, p));
             foreach (var c in v.Challenges) AddFit(lines, c.Name, advisor.ForChallenge(r, c));
             var mouse = MousePosition();
             if (v.ChallengeTiles.FirstOrDefault(t => t.Screen.Contains(mouse)) is { } ct) AddFit(lines, ct.Info.Name, advisor.ForChallenge(r, ct.Info, ct.Tier, ct.Beaten));
             if (v.GeneticTiles.FirstOrDefault(t => t.Screen.Contains(mouse)) is { } gt) AddFit(lines, _game.GeneticName(gt.Id), advisor.ForGenetic(r, gt.Id, v.Splicing));
         }
-        if (a.Unlocked) lines.Add(new(LineKind.Success, "Conquista concluída!"));
+        if (a.Unlocked) lines.Add(new(LineKind.Success, _lang.T("Conquista concluída!", "Achievement completed!")));
         // Entre a borda e os quadros dos desafios só cabe uma linha: vale a mais específica, que é a última.
         if (v.Screen == SetupScreen.Challenges && lines.Count > 1) lines.RemoveRange(0, lines.Count - 1);
         var log = $"{v.Screen}: {string.Join(" | ", lines.Select(l => l.Text))}"
@@ -144,7 +147,7 @@ public class TrackerMod : MelonMod
     {
         if (_listOpen) { _listOpen = false; _ui.CloseList(); return; }
         if (!_skin.Ready() || _game.ReadAchievements() is not { } all) return;
-        _rows = new() { new(null, "Nenhuma", "Não acompanhar nenhuma conquista.", "", false, false) };
+        _rows = new() { new(null, _lang.T("Nenhuma", "None"), _lang.T("Não acompanhar nenhuma conquista.", "Don't track any achievement."), "", false, false) };
         _rows.AddRange(all.OrderBy(a => a.Unlocked).ThenByDescending(a => _recipes.ContainsKey(a.Id))
             .Select(a => new ListRow(a.Id, a.Title, a.Description,
                 a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "", _recipes.ContainsKey(a.Id), a.Unlocked)));
@@ -152,13 +155,29 @@ public class TrackerMod : MelonMod
         _ui.OpenList(_rows.FindIndex(r => r.Id == _settings.SelectedAchievementId));
     }
 
+    /// <summary>Trocar o idioma no menu do jogo troca também os textos do mod e os nomes guardados.</summary>
+    void FollowGameLanguage()
+    {
+        if (GameReader.GameLocale is var locale && locale != _locale)
+        {
+            _locale = locale;
+            _lang = _ui.Lang = GameReader.GameLanguage;
+            _advisor = null;
+            // O jogo pode ainda estar carregando os textos novos: lê os nomes de novo logo depois.
+            _rereadNames = Time.realtimeSinceStartup + 3f;
+            LoggerInstance.Msg("Idioma do jogo: " + locale);
+        }
+        else if (Time.realtimeSinceStartup >= _rereadNames) { _rereadNames = float.MaxValue; _advisor = null; }
+    }
+
     void RefreshState()
     {
+        FollowGameLanguage();
         if (_advisor == null)
         {
             if (!_game.TryLoadCatalog()) return;
             _advisor = new(_game.Catalog);
-            _setupAdvisor = new(_game.Catalog, _game.GeneticName);
+            _setupAdvisor = new(_game.Catalog, _game.GeneticName, _lang);
             LoggerInstance.Msg($"Catálogo: {_game.Catalog.Count} evoluções");
         }
         _run = _game.ReadRun();
@@ -170,7 +189,7 @@ public class TrackerMod : MelonMod
     BoxContent Describe(AchievementInfo a, Advisor advisor)
     {
         var lines = new List<BoxLine>();
-        if (a.Unlocked) lines.Add(new(LineKind.Success, "Conquista concluída!"));
+        if (a.Unlocked) lines.Add(new(LineKind.Success, _lang.T("Conquista concluída!", "Achievement completed!")));
         if (Current is not { } recipe)
         {
             lines.Add(new(LineKind.Info, a.Description));
@@ -180,9 +199,9 @@ public class TrackerMod : MelonMod
         if (recipe.Parts.Count == 0) return DescribeHelpers(a, advisor, recipe, run, lines);
         var status = recipe.Parts.Select(p => (part: p, st: advisor.StatusOf(recipe, run, p))).ToList();
         lines.AddRange(status.Select(x => PartLine(x.part, x.st, run)));
-        if (advisor.IsLost(recipe, run)) lines.Add(new(LineKind.Warning, "Não dá mais nesta partida"));
+        if (advisor.IsLost(recipe, run)) lines.Add(new(LineKind.Warning, _lang.T("Não dá mais nesta partida", "No longer possible this run")));
         else if (advisor.Blockers(recipe, run) is { Count: > 0 } avoid)
-            lines.Add(new(LineKind.Warning, "Evite: " + string.Join(", ", avoid.Select(_game.NameOf).OrderBy(x => x))));
+            lines.Add(new(LineKind.Warning, _lang.T("Evite: ", "Avoid: ") + string.Join(", ", avoid.Select(_game.NameOf).OrderBy(x => x))));
         return new(a.Title, $"{status.Count(x => x.st == PartStatus.Done)}/{status.Count}", lines);
     }
 
@@ -190,9 +209,9 @@ public class TrackerMod : MelonMod
     BoxContent DescribeHelpers(AchievementInfo a, Advisor advisor, Recipe r, RunState run, List<BoxLine> lines)
     {
         lines.Add(new(LineKind.Info, a.Description));
-        if (r.Tip != null) lines.Add(new(LineKind.Info, r.Tip));
-        if (advisor.Owned(r, run, Verdict.Helps) is { Count: > 0 } good) lines.Add(new(LineKind.Success, "Ajudam: " + Short(good)));
-        if (advisor.Owned(r, run, Verdict.Hurts) is { Count: > 0 } bad) lines.Add(new(LineKind.Warning, "Atrapalham: " + Short(bad)));
+        if (_lang.Of(r.Tip, r.TipEn) is { } tip) lines.Add(new(LineKind.Info, tip));
+        if (advisor.Owned(r, run, Verdict.Helps) is { Count: > 0 } good) lines.Add(new(LineKind.Success, _lang.T("Ajudam: ", "Helping: ") + Short(good)));
+        if (advisor.Owned(r, run, Verdict.Hurts) is { Count: > 0 } bad) lines.Add(new(LineKind.Warning, _lang.T("Atrapalham: ", "Hurting: ") + Short(bad)));
         var count = r.Affinity != null && _game.ReadAffinity(r.Affinity) is { } points ? $"{points}/{r.AffinityGoal}"
             : a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "";
         return new(a.Title, count, lines);
@@ -201,7 +220,7 @@ public class TrackerMod : MelonMod
     string Short(IReadOnlyList<string> ids)
     {
         var names = ids.Select(_game.NameOf).OrderBy(x => x).ToList();
-        return names.Count <= 5 ? string.Join(", ", names) : string.Join(", ", names.Take(4)) + $" e mais {names.Count - 4}";
+        return names.Count <= 5 ? string.Join(", ", names) : string.Join(", ", names.Take(4)) + _lang.T(" e mais ", " and ") + (names.Count - 4) + _lang.T("", " more");
     }
 
     BoxLine PartLine(Part p, PartStatus st, RunState run)
@@ -217,7 +236,7 @@ public class TrackerMod : MelonMod
         {
             PartStatus.Done => new(LineKind.Done, name),
             PartStatus.Lost => new(LineKind.Lost, name),
-            PartStatus.Locked => new(LineKind.Locked, name + " (Ainda não desbloqueada)"),
+            PartStatus.Locked => new(LineKind.Locked, name + _lang.T(" (Ainda não desbloqueada)", " (Not unlocked yet)")),
             _ => new(LineKind.Missing, name),
         };
     }
@@ -243,11 +262,11 @@ public class TrackerMod : MelonMod
                 if (advice.Verdict == Verdict.None) continue;
                 var (style, text) = advice.Verdict switch
                 {
-                    Verdict.Needed => (BadgeStyle.Good, "NECESSÁRIA"),
-                    Verdict.Prerequisite => (BadgeStyle.Hint, $"PRÉ-REQUISITO: {target}"),
-                    Verdict.Helps => (BadgeStyle.Help, "AJUDA"),
-                    Verdict.Hurts => (BadgeStyle.Hint, "ATRAPALHA"),
-                    _ => (BadgeStyle.Bad, $"BLOQUEIA {target}"),
+                    Verdict.Needed => (BadgeStyle.Good, _lang.T("NECESSÁRIA", "NEEDED")),
+                    Verdict.Prerequisite => (BadgeStyle.Hint, _lang.T("PRÉ-REQUISITO: ", "PREREQUISITE: ") + target),
+                    Verdict.Helps => (BadgeStyle.Help, _lang.T("AJUDA", "HELPS")),
+                    Verdict.Hurts => (BadgeStyle.Hint, _lang.T("ATRAPALHA", "HURTS")),
+                    _ => (BadgeStyle.Bad, _lang.T("BLOQUEIA ", "BLOCKS ") + target),
                 };
                 badges.Add(new($"{c.EvolutionId}[{c.SpecializationId}]", c.Screen, c.SpecializationId == null ? BadgePlace.CardBottom : BadgePlace.CardTop, style, text));
             }
@@ -257,15 +276,15 @@ public class TrackerMod : MelonMod
         _lastBadgeLog = log;
     }
 
-    static void AddTile(List<Badge> badges, string key, Rect screen, FitAdvice f)
+    void AddTile(List<Badge> badges, string key, Rect screen, FitAdvice f)
     {
         if (f.Fit == Fit.None) return;
         var (style, text) = f.Fit switch
         {
-            Fit.Required => (BadgeStyle.Good, "NECESSÁRIO"),
-            Fit.Helps => (BadgeStyle.Help, "AJUDA"),
-            Fit.Hurts => (BadgeStyle.Hint, "ATRAPALHA"),
-            _ => (BadgeStyle.Bad, "IMPOSSÍVEL"),
+            Fit.Required => (BadgeStyle.Good, _lang.T("NECESSÁRIO", "NEEDED")),
+            Fit.Helps => (BadgeStyle.Help, _lang.T("AJUDA", "HELPS")),
+            Fit.Hurts => (BadgeStyle.Hint, _lang.T("ATRAPALHA", "HURTS")),
+            _ => (BadgeStyle.Bad, _lang.T("IMPOSSÍVEL", "IMPOSSIBLE")),
         };
         badges.Add(new(key, screen, BadgePlace.Tile, style, text));
     }

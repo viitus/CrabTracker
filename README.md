@@ -1,12 +1,12 @@
 # CrabTracker
 
+**Português** · [English](README.en.md)
+
 Mod gratuito para **Everything is Crab** que acompanha a conquista que você escolher e avisa, na hora de evoluir, quais cartas ajudam e quais estragam o plano.
 
 **[⬇ Baixar a versão mais recente](https://github.com/viitus/CrabTracker/releases/latest)** · [Como instalar](#como-instalar) · [Como usar](#como-usar) · [Problemas comuns](#problemas-comuns) · [Como desinstalar](#como-desinstalar)
 
 ![Tela de evolução com a caixa da conquista e um selo de pré-requisito na carta Carapaça](docs/imagens/evolucao.jpg)
-
-> **English:** CrabTracker tracks one achievement and marks which evolutions help or block it. The mod's own labels are in Brazilian Portuguese only for now; evolution and achievement names follow the game's language.
 
 ## Antes de instalar
 
@@ -14,7 +14,7 @@ Mod gratuito para **Everything is Crab** que acompanha a conquista que você esc
 - Ele **só lê** o jogo. Não desbloqueia conquistas, não muda a partida e não dá vantagem além dos avisos.
 - Usar mods é por sua conta e risco. O jogo tem ranking e código contra trapaças, e não sabemos como ele trata partidas com mods.
 - Funciona em **Windows de 64 bits**, com o jogo da **Steam**. Foi testado na versão **1.3.3** do jogo com o MelonLoader **0.7.5**, em um único computador.
-- Os selos e avisos do mod estão em **português**.
+- O mod segue o idioma do jogo: português quando o jogo está em português do Brasil, **inglês em todos os outros**. Os textos em inglês são novos e ainda não foram conferidos na tela.
 - As conquistas de afinidade, Encanto, tamanho, esquiva e carcinização entraram na versão 0.5.0 e ainda foram pouco testadas em partida. Se um selo parecer errado, [avise](https://github.com/viitus/CrabTracker/issues).
 
 ## Como instalar
