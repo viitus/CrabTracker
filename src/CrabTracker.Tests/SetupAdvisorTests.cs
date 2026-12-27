@@ -107,8 +107,8 @@ public class SetupAdvisorTests
         Assert.Equal("Requer: Pressão 10 ou maior e genética Cria do Caos", _a.Requirement(Rule(new(Pressure: 10, OrHigher: true, Genetic: "SpawnOfChaos"))));
         Assert.Equal("Requer: desafios de categoria 3", _a.Requirement(Rule(new(ChallengeOnly: true, ChallengeTier: 3))));
         Assert.Equal("Requer: modo Desafio. Vença com todas as genéticas", _a.Requirement(Rule(new(ChallengeOnly: true, Note: "Vença com todas as genéticas"))));
-        Assert.Equal("Não vale com a genética Simple", _a.Requirement(Rule(new(AvoidGenetic: "Simple"))));
-        Assert.Equal("Não exige pressão, desafio ou genética", _a.Requirement(Shark));
+        Assert.Equal("Vale em Pressão, em Desafios e no Infinito. Não vale com a genética Simple", _a.Requirement(Rule(new(AvoidGenetic: "Simple"))));
+        Assert.Equal("Vale em Pressão, em Desafios e no Infinito", _a.Requirement(Shark));
     }
 
     [Fact]

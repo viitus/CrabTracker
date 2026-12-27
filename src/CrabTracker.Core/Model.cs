@@ -7,9 +7,15 @@ public record EvolutionInfo(string Id, string Name, IReadOnlyList<string> Bans, 
     /// <summary>Afinidades ligadas à evolução (Predator, Prey...). Mudam a chance de ela aparecer.</summary>
     public IReadOnlyList<string> Affinities { get; init; } = Array.Empty<string>();
 }
+/// <summary>Onde a conquista pode ser desbloqueada. Mesmos valores do jogo (EUnlockMode); no códice, "Desbloqueável em".</summary>
+[Flags]
+public enum Modes { None = 0, Pressure = 1, Exploration = 2, Challenges = 4, Endless = 8, All = 15 }
 public record Part(string EvolutionId, string? SpecializationId);
 public record Recipe(string AchievementId, string Title, string Description, IReadOnlyList<Part> Parts)
 {
+    /// <summary>Vem do jogo a cada leitura, não do arquivo de receitas.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public Modes Modes { get; init; } = Modes.All;
     /// <summary>O que a conquista exige antes de a partida começar; nulo se não exige nada.</summary>
     public SetupRule? Setup { get; init; }
     /// <summary>Escolhas que facilitam ou dificultam, sem que nenhuma seja obrigatória.</summary>

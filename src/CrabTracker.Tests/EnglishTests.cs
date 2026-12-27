@@ -15,8 +15,8 @@ public class EnglishTests
         Assert.Equal("Requires: Pressure 10 or higher and genetic Simple", A.Requirement(Rule(new(Pressure: 10, OrHigher: true, Genetic: "Simple"))));
         Assert.Equal("Requires: tier 3 Challenges", A.Requirement(Rule(new(ChallengeOnly: true, ChallengeTier: 3))));
         Assert.Equal("Requires: Challenge mode. Win", A.Requirement(Rule(new(ChallengeOnly: true, Note: "Vença", NoteEn: "Win"))));
-        Assert.Equal("Doesn't count with genetic Simple", A.Requirement(Rule(new(AvoidGenetic: "Simple"))));
-        Assert.Equal("No Pressure, Challenge or genetic required", A.Requirement(Rule(null)));
+        Assert.Equal("Counts in Pressure, Challenges and Endless. Doesn't count with genetic Simple", A.Requirement(Rule(new(AvoidGenetic: "Simple"))));
+        Assert.Equal("Counts in Pressure, Challenges and Endless", A.Requirement(Rule(null)));
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public class EnglishTests
     }
 
     [Fact]
-    public void OldRecipeWithoutEnglishKeepsItsText() => Assert.Equal("Vença", A.Requirement(Rule(new(Note: "Vença"))));
+    public void OldRecipeWithoutEnglishKeepsItsText() => Assert.EndsWith(". Vença", A.Requirement(Rule(new(Note: "Vença"))));
 
     [Fact]
     public void EveryShippedNoteAndTipHasEnglish()

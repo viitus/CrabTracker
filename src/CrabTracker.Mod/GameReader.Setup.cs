@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace CrabTracker.Mod;
 
-enum SetupScreen { Pressure, Challenges, Mix, Genetics }
+enum SetupScreen { MainMenu, Pressure, Challenges, Mix, Genetics }
 record GeneticTile(string Id, Rect Screen);
 record ChallengeTile(ChallengeInfo Info, int? Tier, bool Beaten, Rect Screen);
 /// <summary>O que está na tela antes da partida. Pressure: nulo quando não se aplica. Challenges: os já escolhidos.</summary>
@@ -52,6 +52,8 @@ partial class GameReader
         if (_menu != null)
             return _menu._currentState switch
             {
+                EMainMenuState.MainMenu when MenuIsFree(_menu) =>
+                    new(SetupScreen.MainMenu, null, Array.Empty<ChallengeInfo>(), false, Array.Empty<GeneticTile>(), Array.Empty<ChallengeTile>()),
                 EMainMenuState.DifficultySelector when _menu._difficultySelectorScreenUI is { } d && d != null =>
                     new(SetupScreen.Pressure, (int)d._selectedDifficulty, Array.Empty<ChallengeInfo>(), false, Array.Empty<GeneticTile>(), Array.Empty<ChallengeTile>()),
                 EMainMenuState.Challenges or EMainMenuState.BonusChallenges when _menu._challengesSelectionScreenUI is { } c && c != null =>
@@ -64,6 +66,12 @@ partial class GameReader
             foreach (var b in _mix._availableChallangeBoxes) if (TileOf(b, null) is { } t) tiles.Add(t);
         return new(SetupScreen.Mix, null, Split(_mix._compositeChallengeBuiltSoFar), false, Array.Empty<GeneticTile>(), tiles);
     }
+
+    /// <summary>Falso na tela "aperte qualquer botão" e com os Ajustes ou um aviso por cima do menu.</summary>
+    static bool MenuIsFree(MainMenuScreenUI m) =>
+        m.isActiveAndEnabled && !m._isWaitingOnInitialInteraction && !Il2CppWorld.UI.GenericPopupUI.IsShowing
+        && !(m._settingsPanel is { } s && s != null && s.isActiveAndEnabled && (s._canvas == null || s._canvas.enabled))
+        && !(m._leaveAReviewPopup is { } r && r != null && r.isActiveAndEnabled);
 
     SetupView? ReadGenetics(GeneticsManagerUI? ui)
     {

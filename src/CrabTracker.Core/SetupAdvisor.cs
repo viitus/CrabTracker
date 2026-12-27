@@ -11,6 +11,7 @@ public class SetupAdvisor(IReadOnlyDictionary<string, EvolutionInfo> catalog, Fu
 
     public FitAdvice ForPressure(Recipe r, int pressure)
     {
+        if (WrongMode(r, pressure == 0 ? Modes.Exploration : Modes.Pressure, pressure) is { } wrong) return new(Fit.Impossible, Lower(wrong));
         if (r.Setup is not { } rule) return Nothing;
         if (rule.ChallengeOnly) return new(Fit.Impossible, lang.T("só conta no modo Desafio", "only counts in Challenge mode"));
         if (rule.Pressure is not { } need) return Nothing;
@@ -20,6 +21,7 @@ public class SetupAdvisor(IReadOnlyDictionary<string, EvolutionInfo> catalog, Fu
 
     public FitAdvice ForChallenge(Recipe r, ChallengeInfo c, int? tier = null, bool beaten = false)
     {
+        if (WrongMode(r, Modes.Challenges) is { } wrong) return new(Fit.Impossible, Lower(wrong));
         var levels = new Dictionary<string, int>();
         if (c.StartsWith != null) levels[c.StartsWith] = 1;
         var run = new RunState(levels, new Dictionary<string, string>(), new HashSet<string>()) { Banned = c.Banned };
@@ -58,18 +60,51 @@ public class SetupAdvisor(IReadOnlyDictionary<string, EvolutionInfo> catalog, Fu
 
     public string Requirement(Recipe r)
     {
-        if (r.Setup is not { } s) return lang.T("Não exige pressão, desafio ou genética", "No Pressure, Challenge or genetic required");
+        if (r.Setup is not { } s) return Where(r);
         var needs = new List<string>();
         if (s.Pressure is { } p) needs.Add(lang.T("Pressão ", "Pressure ") + p + (s.OrHigher ? lang.T(" ou maior", " or higher") : ""));
         if (s.ChallengeTier is { } t) needs.Add(lang.T($"desafios de categoria {t}", $"tier {t} Challenges"));
         else if (s.ChallengeOnly) needs.Add(lang.T("modo Desafio", "Challenge mode"));
         if (s.Genetic is { } g) needs.Add(lang.T("genética ", "genetic ") + geneticName(g));
         var parts = new List<string>();
+        // Uma pressão ou o modo Desafio exigidos já dizem onde a conquista vale.
+        if (s.Pressure == null && !s.ChallengeOnly) parts.Add(Where(r));
         if (needs.Count > 0) parts.Add(lang.T("Requer: ", "Requires: ") + string.Join(lang.T(" e ", " and "), needs));
         if (s.AvoidGenetic is { } avoid) parts.Add(lang.T("Não vale com a genética ", "Doesn't count with genetic ") + geneticName(avoid));
         if (lang.Of(s.Note, s.NoteEn) is { } note) parts.Add(note);
         return string.Join(". ", parts);
     }
+
+    /// <summary>Aviso quando a conquista não pode sair na partida; nulo se pode.</summary>
+    public string? WrongMode(Recipe r, Modes current, int pressure = 0)
+    {
+        if ((r.Modes & current) != 0) return null;
+        // O Infinito é a continuação de uma vitória em Pressão alta.
+        if (r.Modes == Modes.Endless && current == Modes.Pressure) return pressure >= EndlessPressure ? null : Where(r);
+        return current switch
+        {
+            Modes.Challenges => lang.T("Não vale em Desafios", "Doesn't count in Challenges"),
+            Modes.Endless => lang.T("Não vale no Infinito", "Doesn't count in Endless"),
+            Modes.Exploration => lang.T("Não vale no modo Exploração", "Doesn't count in Exploration mode"),
+            _ => lang.T("Não vale em Partidas de Pressão", "Doesn't count in Pressure runs"),
+        };
+    }
+
+    const int EndlessPressure = 10;
+
+    /// <summary>Exploração fica de fora do texto: só valem nela o tutorial, abrir o Discord e juntar todas as genéticas.</summary>
+    public string Where(Recipe r) => (r.Modes & ~Modes.Exploration) switch
+    {
+        Modes.Pressure => lang.T("Só vale em Partidas de Pressão", "Only counts in Pressure runs"),
+        Modes.Challenges => lang.T("Só vale em Desafios", "Only counts in Challenges"),
+        Modes.Endless => lang.T("Só vale no Infinito (Pressão 10 ou maior)", "Only counts in Endless (Pressure 10 or higher)"),
+        Modes.Pressure | Modes.Challenges => lang.T("Só vale em Partidas de Pressão e em Desafios", "Only counts in Pressure runs and Challenges"),
+        Modes.Pressure | Modes.Endless => lang.T("Só vale em Partidas de Pressão e no Infinito", "Only counts in Pressure runs and Endless"),
+        Modes.Challenges | Modes.Endless => lang.T("Só vale em Desafios e no Infinito", "Only counts in Challenges and Endless"),
+        _ => lang.T("Vale em Pressão, em Desafios e no Infinito", "Counts in Pressure, Challenges and Endless"),
+    };
+
+    static string Lower(string s) => char.ToLowerInvariant(s[0]) + s[1..];
 
     string Names(IReadOnlyList<Part> parts)
     {

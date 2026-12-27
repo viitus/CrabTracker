@@ -9,7 +9,7 @@ namespace CrabTracker.Mod;
 enum LineKind { Done, Missing, Lost, Locked, Info, Warning, Success }
 record BoxLine(LineKind Kind, string Text);
 record BoxContent(string Title, string Count, IReadOnlyList<BoxLine> Lines);
-record ListRow(string? Id, string Title, string Description, string Count, bool Star, bool Unlocked);
+record ListRow(string? Id, string Title, string Description, string Where, string Count, bool Star, bool Unlocked);
 enum BadgeStyle { Good, Hint, Help, Bad }
 /// <summary>Onde o selo encosta: borda de baixo da carta, borda de cima da especialização ou topo de um quadro pequeno.</summary>
 enum BadgePlace { CardBottom, CardTop, Tile }
@@ -174,8 +174,9 @@ class TrackerWindow
             NewImage(p, "Alca", "slider_bar", 194, 30 + (track - h) * _scroll / (rows.Count - Rows), 8, h);
         }
         var shown = hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected);
-        NewText(p, shown?.Description ?? "", 9, GameSkin.Soft, 12, 192, ListW - 24, 30, wrap: true);
-        NewText(p, Lang.T("Clique escolhe, roda do mouse rola, F8 fecha. Estrela: tem avisos.", "Click to pick, mouse wheel scrolls, F8 closes. Star: has advice."), 7, GameSkin.Ink, 12, 224, ListW - 24, 10);
+        NewText(p, shown?.Description ?? "", 9, GameSkin.Soft, 12, 189, ListW - 24, 28, wrap: true);
+        NewText(p, shown?.Where ?? "", 8, GameSkin.Value, 12, 217, ListW - 24, 9);
+        NewText(p, Lang.T("Clique escolhe, roda do mouse rola, F8 fecha. Estrela: tem avisos.", "Click to pick, mouse wheel scrolls, F8 closes. Star: has advice."), 7, GameSkin.Ink, 12, 226, ListW - 24, 9);
     }
 
     /// <summary>Linha sob o mouse (pixels, origem no topo), ou -1.</summary>

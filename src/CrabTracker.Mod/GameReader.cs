@@ -1,4 +1,5 @@
 using CrabTracker.Core;
+using Il2Cpp;
 using Il2CppUnlockables.Achievements;
 using Il2CppUnlockables.Genetics;
 using Il2CppWorld;
@@ -13,7 +14,7 @@ using UnityEngine;
 
 namespace CrabTracker.Mod;
 
-record AchievementInfo(string Id, string Title, string Description, bool Unlocked, int Progress, int Needed);
+record AchievementInfo(string Id, string Title, string Description, bool Unlocked, int Progress, int Needed, Modes Modes);
 record CardView(string EvolutionId, string? SpecializationId, Rect Screen, int? Rarity = null);
 
 /// <summary>Único ponto que conversa com as classes do jogo. Só lê.</summary>
@@ -149,10 +150,17 @@ partial class GameReader
         return m != null && m.UnlockRequirementsData != null && Enum.TryParse<EAchievement>(id, out var a) ? Read(m, a) : null;
     }
 
+    /// <summary>Modo da partida em curso. O Infinito vem primeiro: ele continua uma partida de Pressão.</summary>
+    public static Modes CurrentMode =>
+        RuntimeDataManager.IsInEndlessMode ? Modes.Endless
+        : RuntimeDataManager.IsInChallengeRun ? Modes.Challenges
+        : RuntimeDataManager.IsInExplorationModeRun ? Modes.Exploration : Modes.Pressure;
+    public static int CurrentPressure => RuntimeDataManager.RunData is { } run ? (int)run.Difficulty : 0;
+
     static AchievementInfo? Read(AchievementsRuntimeManager m, EAchievement id)
     {
         if (!m.UnlockRequirementsData.TryGetData(id, out var a) || a == null) return null;
-        return new(id.ToString(), a.Title ?? id.ToString(), (a.Description ?? "").Trim(), m.IsUnlocked(id), m.GetProgress(id), m.GetProgressNeeded(id));
+        return new(id.ToString(), a.Title ?? id.ToString(), (a.Description ?? "").Trim(), m.IsUnlocked(id), m.GetProgress(id), m.GetProgressNeeded(id), (Modes)(int)a._unlockMode);
     }
 
     /// <summary>Falso quando outra tela do jogo ocupa o lugar da caixa (canto superior direito).</summary>

@@ -1243,7 +1243,8 @@
    "description": "Vença em uma partida de Pressão 1",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Genetic_SelectivePressure_5",
@@ -1251,7 +1252,8 @@
    "description": "Vença em uma partida de Pressão 5",
    "requirement": "",
    "category": "Genetics",
-   "needed": 5
+   "needed": 5,
+   "modes": 1
   },
   {
    "id": "Genetic_SelectivePressure_10",
@@ -1259,7 +1261,8 @@
    "description": "Vença em uma partida de Pressão 10",
    "requirement": "",
    "category": "Genetics",
-   "needed": 10
+   "needed": 10,
+   "modes": 1
   },
   {
    "id": "Genetic_SelectivePressure_15",
@@ -1267,7 +1270,8 @@
    "description": "Vença em uma partida de Pressão 15",
    "requirement": "",
    "category": "Genetics",
-   "needed": 15
+   "needed": 15,
+   "modes": 1
   },
   {
    "id": "Genetic_SelectivePressure_20",
@@ -1275,7 +1279,8 @@
    "description": "Vença em uma partida de Pressão 20",
    "requirement": "",
    "category": "Genetics",
-   "needed": 20
+   "needed": 20,
+   "modes": 1
   },
   {
    "id": "Genetic_Explorer",
@@ -1283,7 +1288,8 @@
    "description": "Encontre 7 Pontos de Interesse diferentes",
    "requirement": "",
    "category": "Genetics",
-   "needed": 7
+   "needed": 7,
+   "modes": 9
   },
   {
    "id": "Genetic_Alphaest",
@@ -1291,7 +1297,8 @@
    "description": "Derrote 50 Alfas",
    "requirement": "",
    "category": "Genetics",
-   "needed": 50
+   "needed": 50,
+   "modes": 9
   },
   {
    "id": "Genetic_Expert",
@@ -1299,7 +1306,8 @@
    "description": "Escolha 5 Especializações diferentes",
    "requirement": "",
    "category": "Genetics",
-   "needed": 5
+   "needed": 5,
+   "modes": 9
   },
   {
    "id": "Genetic_Independent",
@@ -1307,7 +1315,8 @@
    "description": "Escolha 7 Evoluções Ramificadas diferentes",
    "requirement": "",
    "category": "Genetics",
-   "needed": 7
+   "needed": 7,
+   "modes": 9
   },
   {
    "id": "Genetic_Picky",
@@ -1315,7 +1324,8 @@
    "description": "Rerrole 100 vezes",
    "requirement": "",
    "category": "Genetics",
-   "needed": 100
+   "needed": 100,
+   "modes": 9
   },
   {
    "id": "Genetic_EnvoyOfChaos",
@@ -1323,7 +1333,8 @@
    "description": "Vença em uma partida de Pressão 10 ou maior com Cria do Caos",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Genetic_Spiky",
@@ -1331,7 +1342,8 @@
    "description": "Devolva mais de 2.000 de dano em uma única partida",
    "requirement": "",
    "category": "Genetics",
-   "needed": 2000
+   "needed": 2000,
+   "modes": 1
   },
   {
    "id": "Genetic_Underdog",
@@ -1339,7 +1351,8 @@
    "description": "Vença em uma partida de Pressão 10 ou maior com nível 30 ou menos",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Genetic_Opportunistic",
@@ -1347,7 +1360,8 @@
    "description": "Elimine o Touranguejo fazendo com que ele colida com um obstáculo",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Genetic_Bullseye",
@@ -1355,7 +1369,8 @@
    "description": "Desbloqueia ao eliminar um chefe normal com uma pedra",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Genetic_Dove",
@@ -1363,7 +1378,8 @@
    "description": "Vença uma partida sem causar nenhum dano",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Genetic_Bonk",
@@ -1371,7 +1387,8 @@
    "description": "Cause 100 ou mais de dano com um único acerto em uma partida",
    "requirement": "",
    "category": "Genetics",
-   "needed": 100
+   "needed": 100,
+   "modes": 1
   },
   {
    "id": "Genetic_Grandiose",
@@ -1379,7 +1396,8 @@
    "description": "Atinja um Tamanho de 160% ou maior",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Genetic_Minimalist",
@@ -1387,7 +1405,8 @@
    "description": "Atinja um Tamanho de 50% ou menor",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Genetic_ThankYou",
@@ -1395,7 +1414,8 @@
    "description": "Abra o Discord e/ou página de Roteiro de dentro do jogo",
    "requirement": "",
    "category": "Genetics",
-   "needed": 1
+   "needed": 1,
+   "modes": 7
   },
   {
    "id": "Genetic_Elitist",
@@ -1403,7 +1423,8 @@
    "description": "Melhore Evoluções 20 vezes",
    "requirement": "",
    "category": "Genetics",
-   "needed": 20
+   "needed": 20,
+   "modes": 9
   },
   {
    "id": "Genetic_Contrarian",
@@ -1411,7 +1432,8 @@
    "description": "Descubra 60 Evoluções diferentes",
    "requirement": "",
    "category": "Genetics",
-   "needed": 60
+   "needed": 60,
+   "modes": 9
   },
   {
    "id": "Evolution_Carcinised",
@@ -1419,7 +1441,8 @@
    "description": "Atinja a Carcinização 4 em uma partida",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Evolution_CarcinisedPlus",
@@ -1427,7 +1450,8 @@
    "description": "Atinja a Carcinização 7 em uma partida",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Evolution_Resistant",
@@ -1435,7 +1459,8 @@
    "description": "Receba mais de 100 de Dano de Veneno em uma única partida",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 100
+   "needed": 100,
+   "modes": 1
   },
   {
    "id": "Evolution_Mycologist",
@@ -1443,7 +1468,8 @@
    "description": "Consuma 5 tipos de cogumelos diferentes na mesma partida",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Evolution_Toxic",
@@ -1451,7 +1477,8 @@
    "description": "Cause mais de 200 de Dano de Veneno em uma única partida",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 200
+   "needed": 200,
+   "modes": 1
   },
   {
    "id": "Evolution_Shifty",
@@ -1459,7 +1486,8 @@
    "description": "Atinja 30% ou mais de Esquiva em uma única partida",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Evolution_Diurnal",
@@ -1467,7 +1495,8 @@
    "description": "Escolha a opção Verão da Pedra do Calendário",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Evolution_Nocturnal",
@@ -1475,7 +1504,8 @@
    "description": "Escolha a opção Inverno da Pedra do Calendário",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Evolution_NotEvenYourself",
@@ -1483,7 +1513,8 @@
    "description": "Seja seu próprio Predador Principal",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Evolution_Pollinator",
@@ -1491,7 +1522,8 @@
    "description": "Visite um total de 25 Pontos de Interesse durante partidas",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 25
+   "needed": 25,
+   "modes": 1
   },
   {
    "id": "Evolution_BlindingStrike",
@@ -1499,7 +1531,8 @@
    "description": "Cegue 3 inimigos ao mesmo tempo",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Evolution_Migratory",
@@ -1507,7 +1540,8 @@
    "description": "Visite todos os biomas em uma única partida",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 4
+   "needed": 4,
+   "modes": 1
   },
   {
    "id": "Feats_Challenger_1",
@@ -1515,7 +1549,8 @@
    "description": "Conclua todos os Desafios de categoria 1",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_Challenger_2",
@@ -1523,7 +1558,8 @@
    "description": "Conclua todos os Desafios de categoria 2",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_Challenger_3",
@@ -1531,7 +1567,8 @@
    "description": "Conclua todos os Desafios de categoria 3",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_Challenger_4",
@@ -1539,7 +1576,8 @@
    "description": "Conclua todos os Desafios de categoria 4",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_Challenger_5",
@@ -1547,7 +1585,8 @@
    "description": "Conclua todos os Desafios de categoria 5",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_Challenger_6",
@@ -1555,7 +1594,8 @@
    "description": "Conclua todos os Desafios de categoria 6",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_Challenger_7",
@@ -1563,7 +1603,8 @@
    "description": "Conclua todos os Desafios de categoria 7",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Evolution_SelectivePressure_2",
@@ -1571,7 +1612,8 @@
    "description": "Vença em uma partida de Pressão 2",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 2
+   "needed": 2,
+   "modes": 1
   },
   {
    "id": "Evolution_SelectivePressure_3",
@@ -1579,7 +1621,8 @@
    "description": "Vença em uma partida de Pressão 3",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 3
+   "needed": 3,
+   "modes": 1
   },
   {
    "id": "Evolution_SelectivePressure_4",
@@ -1587,7 +1630,8 @@
    "description": "Vença em uma partida de Pressão 4",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 4
+   "needed": 4,
+   "modes": 1
   },
   {
    "id": "Evolution_SelectivePressure_6",
@@ -1595,7 +1639,8 @@
    "description": "Vença em uma partida de Pressão 6",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 6
+   "needed": 6,
+   "modes": 1
   },
   {
    "id": "Evolution_SelectivePressure_7",
@@ -1603,7 +1648,8 @@
    "description": "Vença em uma partida de Pressão 7",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 7
+   "needed": 7,
+   "modes": 1
   },
   {
    "id": "Evolution_SelectivePressure_8",
@@ -1611,7 +1657,8 @@
    "description": "Vença em uma partida de Pressão 8",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 8
+   "needed": 8,
+   "modes": 1
   },
   {
    "id": "Evolution_SelectivePressure_9",
@@ -1619,7 +1666,8 @@
    "description": "Vença em uma partida de Pressão 9",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 9
+   "needed": 9,
+   "modes": 1
   },
   {
    "id": "Evolution_SelectivePressure_11",
@@ -1627,7 +1675,8 @@
    "description": "Vença em uma partida de Pressão 11",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 11
+   "needed": 11,
+   "modes": 1
   },
   {
    "id": "Evolution_SelectivePressure_12",
@@ -1635,7 +1684,8 @@
    "description": "Vença em uma partida de Pressão 12",
    "requirement": "",
    "category": "Evolutions",
-   "needed": 12
+   "needed": 12,
+   "modes": 1
   },
   {
    "id": "Playstyle_Hoarder",
@@ -1643,7 +1693,8 @@
    "description": "Acumule 50 Pontos de Mutágeno na mesma partida (sem contar partidas de Genética Simples)",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 50
+   "needed": 50,
+   "modes": 1
   },
   {
    "id": "Playstyle_HoarderPlus",
@@ -1651,7 +1702,8 @@
    "description": "Acumule 100 Pontos de Mutágeno na mesma partida (sem contar partidas de Genética Simples)",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 100
+   "needed": 100,
+   "modes": 1
   },
   {
    "id": "Playstyle_HoarderPlusPlus",
@@ -1659,7 +1711,8 @@
    "description": "Acumule 200 Pontos de Mutágeno na mesma partida (sem contar partidas de Genética Simples)",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 200
+   "needed": 200,
+   "modes": 1
   },
   {
    "id": "Playstyle_ItWasADinosaur",
@@ -1667,7 +1720,8 @@
    "description": "Elimine o Chefe Final no Evento de Cataclismo",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Playstyle_Dodgy",
@@ -1675,7 +1729,8 @@
    "description": "Atinja 75% de Esquiva",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Playstyle_Chonkers",
@@ -1683,7 +1738,8 @@
    "description": "Atinja até 200% de Tamanho",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Playstyle_Dechonked",
@@ -1691,7 +1747,8 @@
    "description": "Chegue 40% de Tamanho",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Playstyle_MountainMan",
@@ -1699,7 +1756,8 @@
    "description": "Cause mais de 200 de dano com uma Pedra",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Playstyle_Tourist",
@@ -1707,7 +1765,8 @@
    "description": "Encontre 25 ou mais PIs em uma única partida",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 25
+   "needed": 25,
+   "modes": 1
   },
   {
    "id": "Playstyle_Predator",
@@ -1715,7 +1774,8 @@
    "description": "Encontre 40 ou mais de afinidade de Predador em uma única partida",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 40
+   "needed": 40,
+   "modes": 1
   },
   {
    "id": "Playstyle_Prey",
@@ -1723,7 +1783,8 @@
    "description": "Encontre 40 ou mais de afinidade de Presa em uma única partida",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 40
+   "needed": 40,
+   "modes": 1
   },
   {
    "id": "Playstyle_Trickster",
@@ -1731,7 +1792,8 @@
    "description": "Encontre 40 ou mais de afinidade de Ladino em uma única partida",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 40
+   "needed": 40,
+   "modes": 1
   },
   {
    "id": "Playstyle_Imposing",
@@ -1739,7 +1801,8 @@
    "description": "Encontre 40 ou mais de afinidade de Coativo em uma única partida",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 40
+   "needed": 40,
+   "modes": 1
   },
   {
    "id": "Playstyle_Gregarious",
@@ -1747,7 +1810,8 @@
    "description": "Encontre 40 ou mais de afinidade de Sociável em uma única partida",
    "requirement": "",
    "category": "Playstyle",
-   "needed": 40
+   "needed": 40,
+   "modes": 1
   },
   {
    "id": "Feats_Challengednt",
@@ -1755,7 +1819,8 @@
    "description": "Conclua todos os Desafios",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_Gilded",
@@ -1763,7 +1828,8 @@
    "description": "Finalize um Desafio (conclua com todas as Genéticas)",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_Really",
@@ -1771,7 +1837,8 @@
    "description": "Finalize todos os Desafios concluindo-os com todas as Genéticas (Desafios Bônus não contam)\r\n",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 4
   },
   {
    "id": "Feats_InARush",
@@ -1779,7 +1846,8 @@
    "description": "Derrote um Chefe em menos de 15 segundos durante uma partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_InARushPlus",
@@ -1787,7 +1855,8 @@
    "description": "Derrote um Chefe em menos de 5 segundos durante uma partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_CarciniseThis",
@@ -1795,7 +1864,8 @@
    "description": "Derrote um Chefe Final em menos de 15 segundos durante uma partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_Megabonk",
@@ -1803,7 +1873,8 @@
    "description": "Cause 200 ou mais de dano com um único acerto em uma partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 200
+   "needed": 200,
+   "modes": 1
   },
   {
    "id": "Feats_Ultrabonk",
@@ -1811,7 +1882,8 @@
    "description": "Cause 500 ou mais de dano com um único acerto em uma partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 500
+   "needed": 500,
+   "modes": 1
   },
   {
    "id": "Feats_CarcinisedPlusPlus",
@@ -1819,7 +1891,8 @@
    "description": "Atinja a Carcinização 10 em uma partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_YouShowSpeed",
@@ -1827,7 +1900,8 @@
    "description": "Atinja a Velocidade 12 ou mais durante uma partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_Frens",
@@ -1835,7 +1909,8 @@
    "description": "Encante 12 aliados ao mesmo tempo",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Feats_IWannaBeTheVeryBest",
@@ -1843,7 +1918,8 @@
    "description": "Derrote um animal Brilhante",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_GottaCatchThemAll",
@@ -1851,7 +1927,8 @@
    "description": "Testemunhe 15 inimigos brilhantes diferentes",
    "requirement": "",
    "category": "Feats",
-   "needed": 15
+   "needed": 15,
+   "modes": 13
   },
   {
    "id": "Feats_MyDestiny",
@@ -1859,7 +1936,8 @@
    "description": "Testemunhe 5 inimigos brilhantes diferentes",
    "requirement": "",
    "category": "Feats",
-   "needed": 5
+   "needed": 5,
+   "modes": 13
   },
   {
    "id": "Feats_CantTouchThis",
@@ -1867,7 +1945,8 @@
    "description": "Conclua uma partida sem receber dano",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_Brute",
@@ -1875,7 +1954,8 @@
    "description": "Cause 20.000 de dano em uma única partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 20000
+   "needed": 20000,
+   "modes": 1
   },
   {
    "id": "Feats_Bruter",
@@ -1883,7 +1963,8 @@
    "description": "Cause 35.000 de dano em uma única partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 35000
+   "needed": 35000,
+   "modes": 1
   },
   {
    "id": "Feats_Brutest",
@@ -1891,7 +1972,8 @@
    "description": "Cause 50.000 de dano em uma única partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 50000
+   "needed": 50000,
+   "modes": 1
   },
   {
    "id": "Feats_Win",
@@ -1899,7 +1981,8 @@
    "description": "Vença 10 partidas de Pressão e/ou Desafio",
    "requirement": "",
    "category": "Feats",
-   "needed": 10
+   "needed": 10,
+   "modes": 5
   },
   {
    "id": "Feats_Winner",
@@ -1907,7 +1990,8 @@
    "description": "Vença 50 partidas de Pressão e/ou Desafio",
    "requirement": "",
    "category": "Feats",
-   "needed": 50
+   "needed": 50,
+   "modes": 5
   },
   {
    "id": "Feats_Winnest",
@@ -1915,7 +1999,8 @@
    "description": "Vença 200 partidas de Pressão e/ou Desafio",
    "requirement": "",
    "category": "Feats",
-   "needed": 200
+   "needed": 200,
+   "modes": 5
   },
   {
    "id": "Feats_Easy",
@@ -1923,7 +2008,8 @@
    "description": "Vença 2 partidas seguidas na Pressão 20",
    "requirement": "",
    "category": "Feats",
-   "needed": 2
+   "needed": 2,
+   "modes": 1
   },
   {
    "id": "Feats_Easier",
@@ -1931,7 +2017,8 @@
    "description": "Vença 3 partidas seguidas na Pressão 20",
    "requirement": "",
    "category": "Feats",
-   "needed": 3
+   "needed": 3,
+   "modes": 1
   },
   {
    "id": "Feats_Easiest",
@@ -1939,7 +2026,8 @@
    "description": "Vença 5 partidas seguidas na Pressão 20",
    "requirement": "",
    "category": "Feats",
-   "needed": 5
+   "needed": 5,
+   "modes": 1
   },
   {
    "id": "Feats_Endless",
@@ -1947,7 +2035,8 @@
    "description": "Vença em uma partida de Pressão 10",
    "requirement": "",
    "category": "Feats",
-   "needed": 10
+   "needed": 10,
+   "modes": 1
   },
   {
    "id": "Feats_Extinction_1",
@@ -1955,7 +2044,8 @@
    "description": "Conclua a Extinção 1",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 8
   },
   {
    "id": "Feats_Extinction_2",
@@ -1963,7 +2053,8 @@
    "description": "Conclua a Extinção 2",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 8
   },
   {
    "id": "Feats_Extinction_3",
@@ -1971,7 +2062,8 @@
    "description": "Conclua a Extinção 3",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 8
   },
   {
    "id": "Feats_Extinction_4",
@@ -1979,7 +2071,8 @@
    "description": "Conclua a Extinção 4",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 8
   },
   {
    "id": "Feats_Extinction_5",
@@ -1987,7 +2080,8 @@
    "description": "Conclua a Extinção 5",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 8
   },
   {
    "id": "Feats_FullCast",
@@ -1995,7 +2089,8 @@
    "description": "Desbloqueie todas as Genéticas",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 15
   },
   {
    "id": "Feats_Ole",
@@ -2003,7 +2098,8 @@
    "description": "Acerte um Touranguejo enquanto ele estiver investindo",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Feats_FullHouse",
@@ -2011,7 +2107,8 @@
    "description": "Descubra todos os animais do Bestiário",
    "requirement": "",
    "category": "Feats",
-   "needed": 67
+   "needed": 67,
+   "modes": 1
   },
   {
    "id": "Feats_Complete",
@@ -2019,7 +2116,8 @@
    "description": "Conclua a Pressão 20 com todas as Genéticas",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_Zen",
@@ -2027,7 +2125,8 @@
    "description": "Conclua uma partida sem causar nem receber dano",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 5
   },
   {
    "id": "Feats_ThePauseMenu",
@@ -2035,7 +2134,8 @@
    "description": "Conclua uma partida com apenas Evoluções Lendárias e/ou Ramificadas desbloqueadas",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_HalfPlated",
@@ -2043,7 +2143,8 @@
    "description": "Consiga 50% ou mais do seu PV Máx. como Couraça",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Feats_100Coats",
@@ -2051,7 +2152,8 @@
    "description": "Use Ecdise 10 vezes em uma única partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_ShreddersRevenge",
@@ -2059,7 +2161,8 @@
    "description": "Derrote 4 Cascoferas Alfas em uma única partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 4
+   "needed": 4,
+   "modes": 1
   },
   {
    "id": "Feats_Hardheaded",
@@ -2067,7 +2170,8 @@
    "description": "Derrote uma partida de Teimoso fazendo apenas escolhas de Teimoso",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_WeBack",
@@ -2075,7 +2179,8 @@
    "description": "Conclua o tutorial",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 3
   },
   {
    "id": "Feats_Yeet",
@@ -2083,7 +2188,8 @@
    "description": "Elimine um chefe com Pinça-pistola",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Feats_HowDoYouLikeItThen",
@@ -2091,7 +2197,8 @@
    "description": "Elimine um Cascofante com um ataque de Tromba",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Feats_Rebellious",
@@ -2099,7 +2206,8 @@
    "description": "Faça um Rastejinho com Encanto eliminar a Garrilda",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_DarwinsMusicians",
@@ -2107,7 +2215,8 @@
    "description": "Jogue Encanto em uma Carampivara, Furapilha, Pantreva e Chapepio",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_Sniped",
@@ -2115,7 +2224,8 @@
    "description": "Elimine um inimigo com uma pedra totalmente carregada",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 9
   },
   {
    "id": "Feats_ILikeTurtles",
@@ -2123,7 +2233,8 @@
    "description": "Jogue Encanto em 10 ou mais Cascoferas",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_Eviction",
@@ -2131,7 +2242,8 @@
    "description": "Feche 10 ou mais buracos em uma partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 10
+   "needed": 10,
+   "modes": 1
   },
   {
    "id": "Feats_JustParry",
@@ -2139,7 +2251,8 @@
    "description": "Atordoe com sucesso 20 ou mais inimigos com Golpe Carapaça em uma única partida",
    "requirement": "",
    "category": "Feats",
-   "needed": 20
+   "needed": 20,
+   "modes": 1
   },
   {
    "id": "Feats_Wahoo",
@@ -2147,7 +2260,8 @@
    "description": "Elimine uma Cascofera com um Salto Pesado",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_IntrovertParty",
@@ -2155,7 +2269,8 @@
    "description": "Forme uma festa de só uma Presa com 5 ou mais Aliados",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_PestControl",
@@ -2163,7 +2278,8 @@
    "description": "Mate 50 Abeligos com ataque de Mandíbula",
    "requirement": "",
    "category": "Feats",
-   "needed": 50
+   "needed": 50,
+   "modes": 1
   },
   {
    "id": "Feats_GetTurtled",
@@ -2171,7 +2287,8 @@
    "description": "Mate uma Cascofera ao devolver o dano com Golpe Carapaça Espinhosa",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_BestPilfriends",
@@ -2179,7 +2296,8 @@
    "description": "Consuma uma comida Lendária trazida por um Furapilha com Encanto",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_Disguised",
@@ -2187,7 +2305,8 @@
    "description": "Derrote um Tupeirão enquanto tem uma Barbatana",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_PoisonousPalate",
@@ -2195,7 +2314,8 @@
    "description": "Consuma 30 cogumelos venenosos",
    "requirement": "",
    "category": "Feats",
-   "needed": 30
+   "needed": 30,
+   "modes": 1
   },
   {
    "id": "Feats_Shaaark",
@@ -2203,7 +2323,8 @@
    "description": "Crie uma forma de tubarão evoluindo: Barbatana Dorsal, Mergulho, Mandíbula: Perseguidor e Cauda: Barbatana Caudal",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_TwoBirdsOneStone",
@@ -2211,7 +2332,8 @@
    "description": "Elimine 2 Stevenzinhos com um único ataque Pedregoso",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 1
   },
   {
    "id": "Feats_AdventureBuddies",
@@ -2219,7 +2341,8 @@
    "description": "Leve a Carampivararinha até a margem",
    "requirement": "",
    "category": "Feats",
-   "needed": 1
+   "needed": 1,
+   "modes": 5
   },
   {
    "id": "Cosmetics_EncounterCrabtaur",
@@ -2227,7 +2350,8 @@
    "description": "Encontre Touranguejos 3 vezes",
    "requirement": "",
    "category": "Feats",
-   "needed": 3
+   "needed": 3,
+   "modes": 1
   }
  ]
 }

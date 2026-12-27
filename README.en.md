@@ -76,7 +76,7 @@ In Steam, right-click **Everything is Crab** > **Manage** > **Browse local files
 
 1. Press **F8** and click the achievement you want to track. The mouse wheel scrolls the list, and F8 closes it.
 2. A star marks achievements that have advice. For the others, the box shows the description and progress.
-3. Play as usual. The advice appears by itself.
+3. Play as usual. The advice appears by itself. The chosen achievement also shows in the corner of the main menu.
 4. To stop, press F8 and choose **None**.
 
 ![Achievement list opened with F8](docs/imagens/list-en.jpg)
@@ -99,9 +99,11 @@ The box in the top-right corner shows what you have and what's missing. It hides
 
 On the Pressure, Challenge and genetic screens, the mod tells you what the achievement requires. The badges are **NEEDED**, **HELPS**, **HURTS** and **IMPOSSIBLE**. Hover over an option to see why.
 
+**Check the mode.** Each achievement can only be unlocked in certain modes: most count in Pressure runs and don't count in Challenges. The mod reads this from the game and shows it in the F8 list, on the setup screens and, if you're already in the wrong mode, in the box during the run. In the game's codex, it's the line at the bottom of each achievement.
+
 ![Genetics screen: Vegan hurts and Expert helps the shark achievement](docs/imagens/genetics-en.jpg)
 
-![Challenge screen: Ice Age is impossible for the shark achievement because it bans Dorsal Fin and Dive](docs/imagens/challenges-en.jpg)
+![Challenge screen, game in Portuguese: every Challenge is marked impossible, because the shark achievement doesn't count in Challenges](docs/imagens/desafios.jpg)
 
 ## Common problems
 

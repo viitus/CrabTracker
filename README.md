@@ -76,7 +76,7 @@ Na Steam, clique com o botão direito em **Everything is Crab** > **Gerenciar** 
 
 1. Aperte **F8** e clique na conquista que quer acompanhar. A roda do mouse rola a lista, e F8 fecha.
 2. A estrela marca as conquistas que têm avisos. Nas outras, a caixa mostra a descrição e o progresso.
-3. Jogue normalmente. Os avisos aparecem sozinhos.
+3. Jogue normalmente. Os avisos aparecem sozinhos. A conquista escolhida também aparece no canto do menu principal.
 4. Para parar, aperte F8 e escolha **Nenhuma**.
 
 ![Lista de conquistas aberta com a tecla F8](docs/imagens/lista.jpg)
@@ -101,7 +101,11 @@ A caixa no canto superior direito mostra o que você já tem e o que falta. Ela 
 
 Nas telas de pressão, desafio e genética, o mod avisa o que a conquista exige. Os selos são **NECESSÁRIO**, **AJUDA**, **ATRAPALHA** e **IMPOSSÍVEL**. Passe o mouse sobre a opção para ver o motivo.
 
+**Confira o modo.** Cada conquista só pode ser desbloqueada em certos modos: a maioria vale em partidas de Pressão e não vale em Desafios. O mod lê isso do jogo e mostra na lista do F8, nas telas de preparo e, se você já estiver no modo errado, na caixa durante a partida. No códice do jogo, é a linha "Desbloqueável em".
+
 ![Tela de genéticas: Vegano atrapalha e Expert ajuda a conquista do tubarão](docs/imagens/geneticas.jpg)
+
+![Tela de Desafios: todos aparecem como impossíveis, porque a conquista do tubarão não vale em Desafios](docs/imagens/desafios.jpg)
 
 ## Problemas comuns
 

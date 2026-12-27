@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.6.1", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.7.0", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -46,8 +46,22 @@ public class TrackerMod : MelonMod
         LoggerInstance.Msg($"CrabTracker carregado: {_recipes.Count} receitas, acompanhando {_settings.SelectedAchievementId ?? "nada"}");
     }
 
-    /// <summary>Receita da conquista acompanhada. Pode ter peças, exigências antes da partida ou as duas.</summary>
-    Recipe? Tracked => _settings.SelectedAchievementId is { } id && _recipes.TryGetValue(id, out var r) ? r : null;
+    /// <summary>
+    /// Receita da conquista acompanhada, com os modos em que o jogo diz que ela vale. Pode ter peças, exigências antes
+    /// da partida ou as duas; conquista sem receita ganha uma vazia, porque o modo importa para todas.
+    /// </summary>
+    Recipe? Tracked
+    {
+        get
+        {
+            if (_settings.SelectedAchievementId is not { } id) return null;
+            if (_tracked?.AchievementId == id) return _tracked;
+            if (_game.ReadAchievement(id) is not { } a) return null;
+            LoggerInstance.Msg($"Acompanhando {id}: vale em {a.Modes}");
+            return _tracked = (_recipes.TryGetValue(id, out var r) ? r : new(id, a.Title, a.Description, Array.Empty<Part>())) with { Modes = a.Modes };
+        }
+    }
+    Recipe? _tracked;
     Recipe? Current => Tracked is { HasGuidance: true } r ? r : null;
 
     public override void OnSceneWasLoaded(int buildIndex, string sceneName)
@@ -80,6 +94,8 @@ public class TrackerMod : MelonMod
         // Áreas livres de cada tela, em unidades da interface do jogo.
         var place = _setup.Screen switch
         {
+            // Acima dos botões, mesmo com "Continuar" na tela, e à esquerda do logotipo.
+            SetupScreen.MainMenu => new BoxPlace(4, 4, 150),
             SetupScreen.Pressure => new BoxPlace(-12, 46, 104),
             SetupScreen.Challenges => new BoxPlace(3, 2, 164),
             SetupScreen.Mix => new BoxPlace(149, 98, 182),
@@ -92,8 +108,9 @@ public class TrackerMod : MelonMod
     {
         if (_settings.SelectedAchievementId is not { } id || _game.ReadAchievement(id) is not { } a) return null;
         var lines = new List<BoxLine>();
-        if (Tracked is not { } r) lines.Add(new(LineKind.Info, a.Description));
-        else
+        var menu = v.Screen == SetupScreen.MainMenu;
+        if (menu || !_recipes.ContainsKey(id)) lines.Add(new(LineKind.Info, a.Description));
+        if (Tracked is { } r)
         {
             var advisor = _setupAdvisor!;
             lines.Add(new(LineKind.Info, advisor.Requirement(r)));
@@ -110,7 +127,7 @@ public class TrackerMod : MelonMod
             + (v.GeneticTiles.Count > 0 ? $" (opções: {string.Join(", ", v.GeneticTiles.Select(t => t.Id))})" : "");
         if (log != _lastSetupLog) LoggerInstance.Msg("Preparo " + log);
         _lastSetupLog = log;
-        return new(a.Title, "", lines);
+        return new(a.Title, menu && a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "", lines);
     }
 
     static void AddFit(List<BoxLine> lines, string what, FitAdvice f)
@@ -147,9 +164,9 @@ public class TrackerMod : MelonMod
     {
         if (_listOpen) { _listOpen = false; _ui.CloseList(); return; }
         if (!_skin.Ready() || _game.ReadAchievements() is not { } all) return;
-        _rows = new() { new(null, _lang.T("Nenhuma", "None"), _lang.T("Não acompanhar nenhuma conquista.", "Don't track any achievement."), "", false, false) };
+        _rows = new() { new(null, _lang.T("Nenhuma", "None"), _lang.T("Não acompanhar nenhuma conquista.", "Don't track any achievement."), "", "", false, false) };
         _rows.AddRange(all.OrderBy(a => a.Unlocked).ThenByDescending(a => _recipes.ContainsKey(a.Id))
-            .Select(a => new ListRow(a.Id, a.Title, a.Description,
+            .Select(a => new ListRow(a.Id, a.Title, a.Description, _setupAdvisor?.Where(new(a.Id, "", "", Array.Empty<Part>()) { Modes = a.Modes }) ?? "",
                 a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "", _recipes.ContainsKey(a.Id), a.Unlocked)));
         _listOpen = true;
         _ui.OpenList(_rows.FindIndex(r => r.Id == _settings.SelectedAchievementId));
@@ -190,6 +207,8 @@ public class TrackerMod : MelonMod
     {
         var lines = new List<BoxLine>();
         if (a.Unlocked) lines.Add(new(LineKind.Success, _lang.T("Conquista concluída!", "Achievement completed!")));
+        else if (_run != null && Tracked is { } t && _setupAdvisor?.WrongMode(t, GameReader.CurrentMode, GameReader.CurrentPressure) is { } wrong)
+            lines.Add(new(LineKind.Warning, wrong));
         if (Current is not { } recipe)
         {
             lines.Add(new(LineKind.Info, a.Description));
