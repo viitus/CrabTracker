@@ -185,7 +185,8 @@ partial class GameReader
     {
         var cards = new List<CardView>();
         var gui = WorldGuiManager.Instance;
-        if (gui == null) return cards;
+        // Pausa, personagem e códex abrem por cima das cartas.
+        if (gui == null || gui.IsPauseOrCharacterScreenOrCodexOpen) return cards;
 
         if (gui.IsShowingSpecializationPickerUI)
         {

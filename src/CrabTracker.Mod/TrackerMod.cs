@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.6.0", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.6.1", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;

@@ -6,9 +6,7 @@ Free mod for **Everything is Crab** that tracks the achievement you choose and t
 
 **[⬇ Download the latest version](https://github.com/viitus/CrabTracker/releases/latest)** · [How to install](#how-to-install) · [How to use](#how-to-use) · [Common problems](#common-problems) · [How to uninstall](#how-to-uninstall)
 
-![Evolution screen with the achievement box and a prerequisite badge on a card](docs/imagens/evolucao.jpg)
-
-*The screenshots were taken with the game in Portuguese. With the game in English, the mod's text is in English too.*
+![Evolution screen with the shark achievement box and a badge saying Carapace blocks Dorsal Fin](docs/imagens/evolution-en.jpg)
 
 ## Before you install
 
@@ -16,7 +14,7 @@ Free mod for **Everything is Crab** that tracks the achievement you choose and t
 - It **only reads** the game. It doesn't unlock achievements, change your run or give any advantage beyond the advice.
 - Use mods at your own risk. The game has leaderboards and anti-cheat code, and we don't know how it treats modded runs.
 - It works on **64-bit Windows** with the **Steam** version. It was tested on game version **1.3.3** with MelonLoader **0.7.5**, on a single computer.
-- The mod follows the game's language: Portuguese when the game is in Brazilian Portuguese, **English in every other language**. The English text is new and hasn't been checked on screen yet.
+- The mod follows the game's language: Portuguese when the game is in Brazilian Portuguese, **English in every other language**.
 - Advice for affinity, Charm, size, dodge and carcinisation achievements has had little testing in real runs. If a badge looks wrong, [let me know](https://github.com/viitus/CrabTracker/issues).
 
 ## How to install
@@ -81,7 +79,7 @@ In Steam, right-click **Everything is Crab** > **Manage** > **Browse local files
 3. Play as usual. The advice appears by itself.
 4. To stop, press F8 and choose **None**.
 
-![Achievement list opened with F8](docs/imagens/lista.jpg)
+![Achievement list opened with F8](docs/imagens/list-en.jpg)
 
 ### During a run
 
@@ -95,15 +93,15 @@ In Steam, right-click **Everything is Crab** > **Manage** > **Browse local files
 
 A card with no badge doesn't affect the achievement, as far as the mod knows.
 
-![Specialisation screen: one option blocks the achievement and another is needed](docs/imagens/especializacao.jpg)
-
 The box in the top-right corner shows what you have and what's missing. It hides when a game tooltip uses the same spot.
 
 ### Before a run
 
 On the Pressure, Challenge and genetic screens, the mod tells you what the achievement requires. The badges are **NEEDED**, **HELPS**, **HURTS** and **IMPOSSIBLE**. Hover over an option to see why.
 
-![Genetics screen: Vegan hurts and Expert helps the shark achievement](docs/imagens/geneticas.jpg)
+![Genetics screen: Vegan hurts and Expert helps the shark achievement](docs/imagens/genetics-en.jpg)
+
+![Challenge screen: Ice Age is impossible for the shark achievement because it bans Dorsal Fin and Dive](docs/imagens/challenges-en.jpg)
 
 ## Common problems
 

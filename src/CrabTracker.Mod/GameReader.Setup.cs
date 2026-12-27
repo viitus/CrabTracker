@@ -40,7 +40,7 @@ partial class GameReader
     public SetupView? ReadSetup()
     {
         var gui = WorldGuiManager.Instance;
-        if (gui != null) return gui.IsShowingGeneticsScreen ? ReadGenetics(gui._geneticsManagerUI) : null;
+        if (gui != null) return gui.IsShowingGeneticsScreen && !gui.IsPauseOrCharacterScreenOrCodexOpen ? ReadGenetics(gui._geneticsManagerUI) : null;
 
         if (_menu == null && _mix == null)
         {
