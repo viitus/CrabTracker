@@ -15,6 +15,7 @@ Mod gratuito para **Everything is Crab** que acompanha a conquista que você esc
 - Usar mods é por sua conta e risco. O jogo tem ranking e código contra trapaças, e não sabemos como ele trata partidas com mods.
 - Funciona em **Windows de 64 bits**, com o jogo da **Steam**. Foi testado na versão **1.3.3** do jogo com o MelonLoader **0.7.5**, em um único computador.
 - Os selos e avisos do mod estão em **português**.
+- As conquistas de afinidade, Encanto, tamanho, esquiva e carcinização entraram na versão 0.5.0 e ainda foram pouco testadas em partida. Se um selo parecer errado, [avise](https://github.com/viitus/CrabTracker/issues).
 
 ## Como instalar
 
