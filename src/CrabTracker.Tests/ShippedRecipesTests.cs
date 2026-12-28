@@ -59,4 +59,23 @@ public class ShippedRecipesTests
         }
         Assert.Equal(5, checkedGoals);
     }
+
+    /// <summary>O Golpe Carapaça Espinhoso só dobra o dano das Espinhas: sem elas não devolve nada.</summary>
+    [Theory]
+    [InlineData("Feats_GetTurtled")]
+    [InlineData("Genetic_Spiky")]
+    public void ReturningDamageNeedsSpines(string id) =>
+        Assert.Contains(new Part("Passive_Spines", null), RecipeStore.Load(Path.Combine(AppContext.BaseDirectory, "recipes.json"), m => Assert.Fail(m)).Single(r => r.AchievementId == id).Parts);
+
+    /// <summary>Nada pode ajudar e atrapalhar ao mesmo tempo, nem se repetir; toda dica existe nos dois idiomas.</summary>
+    [Fact]
+    public void HelpListsAreConsistent()
+    {
+        foreach (var r in RecipeStore.Load(Path.Combine(AppContext.BaseDirectory, "recipes.json"), m => Assert.Fail(m)))
+        {
+            Assert.Empty(r.Helps.Intersect(r.Hurts));
+            Assert.Equal(r.Helps.Count, r.Helps.Distinct().Count());
+            Assert.Equal(r.Tip == null, r.TipEn == null);
+        }
+    }
 }

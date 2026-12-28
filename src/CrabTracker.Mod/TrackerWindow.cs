@@ -6,7 +6,7 @@ using Object = UnityEngine.Object;
 
 namespace CrabTracker.Mod;
 
-enum LineKind { Done, Missing, Lost, Locked, Info, Warning, Success }
+enum LineKind { Done, Missing, Lost, Locked, Info, Warning, Success, Option }
 record BoxLine(LineKind Kind, string Text);
 record BoxContent(string Title, string Count, IReadOnlyList<BoxLine> Lines);
 record ListRow(string? Id, string Title, string Description, string Where, string Count, bool Star, bool Unlocked);
@@ -14,8 +14,8 @@ enum BadgeStyle { Good, Hint, Help, Bad }
 /// <summary>Onde o selo encosta: borda de baixo da carta, borda de cima da especialização ou topo de um quadro pequeno.</summary>
 enum BadgePlace { CardBottom, CardTop, Tile }
 record Badge(string Key, Rect Screen, BadgePlace Place, BadgeStyle Style, string Text);
-/// <summary>Left negativo conta a partir da borda direita da tela.</summary>
-record BoxPlace(float Left, float Top, float Width);
+/// <summary>Left negativo conta a partir da borda direita da tela. Bottom: até onde a lista opcional pode descer.</summary>
+record BoxPlace(float Left, float Top, float Width, float Bottom = 270);
 
 /// <summary>
 /// Desenha a caixa, a lista e os selos com os recursos do jogo. Não decide nada sobre a partida.
@@ -57,14 +57,16 @@ class TrackerWindow
         if (countW > 0) NewText(root, c.Count, 8, GameSkin.Soft, Pad + inner - countW, Pad - 1, countW, 10, align: TextAlignmentOptions.TopRight);
 
         float y = Pad + 10;
-        foreach (var l in c.Lines)
+        for (var i = 0; i < c.Lines.Count; i++)
         {
+            var l = c.Lines[i];
             var (icon, color) = l.Kind switch
             {
                 LineKind.Done => ("check_icon", GameSkin.Good),
                 LineKind.Missing => ("locked_box", GameSkin.Ink),
                 LineKind.Lost => ("x_on_top_box", GameSkin.Bad),
                 LineKind.Locked => ("mini_lock_icon", GameSkin.Soft),
+                LineKind.Option => ("star_icon_big", GameSkin.Ink),
                 LineKind.Warning => (null, GameSkin.Bad),
                 LineKind.Success => (null, GameSkin.Good),
                 _ => ((string?)null, GameSkin.Ink),
@@ -74,6 +76,16 @@ class TrackerWindow
             if (l.Kind == LineKind.Lost) t.fontStyle = FontStyles.Strikethrough;
             var h = Math.Max(8, (float)Math.Ceiling(t.GetPreferredValues(t.text, place.Width - Pad - x, 0).y));
             t.rectTransform.sizeDelta = new(place.Width - Pad - x, h);
+            // A lista opcional vem por último: o que não cabe vira "e mais N".
+            var reserve = i < c.Lines.Count - 1 ? 8 : 0;
+            if (l.Kind == LineKind.Option && place.Top + y + h + reserve + Pad + 1 > place.Bottom)
+            {
+                t.text = Lang.T($"e mais {c.Lines.Count - i}", $"and {c.Lines.Count - i} more");
+                t.color = GameSkin.Soft;
+                t.rectTransform.sizeDelta = new(place.Width - Pad - x, 8);
+                y += 8;
+                break;
+            }
             if (icon != null) NewIcon(root, icon, Pad, y + 1, 6);
             y += h;
         }

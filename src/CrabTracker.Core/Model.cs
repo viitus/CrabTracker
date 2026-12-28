@@ -6,6 +6,8 @@ public record EvolutionInfo(string Id, string Name, IReadOnlyList<string> Bans, 
 {
     /// <summary>Afinidades ligadas à evolução (Predator, Prey...). Mudam a chance de ela aparecer.</summary>
     public IReadOnlyList<string> Affinities { get; init; } = Array.Empty<string>();
+    /// <summary>Só aparece no Infinito ou na luta contra o Chefe Final.</summary>
+    public bool Late { get; init; }
 }
 /// <summary>Onde a conquista pode ser desbloqueada. Mesmos valores do jogo (EUnlockMode); no códice, "Desbloqueável em".</summary>
 [Flags]
@@ -28,7 +30,7 @@ public record Recipe(string AchievementId, string Title, string Description, IRe
     public bool LegendaryOnly { get; init; }
     public string? Tip { get; init; }
     public string? TipEn { get; init; }
-    public bool HasGuidance => Parts.Count > 0 || Helps.Count > 0 || Affinity != null || LegendaryOnly;
+    public bool HasGuidance => Parts.Count > 0 || Helps.Count > 0 || Hurts.Count > 0 || Affinity != null || LegendaryOnly;
 }
 
 /// <summary>ChallengeTier: só contam os desafios dessa categoria.</summary>

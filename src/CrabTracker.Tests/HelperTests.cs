@@ -68,4 +68,36 @@ public class HelperTests
     [Fact]
     public void VeganGeneticHurtsThePredatorGoal() =>
         Assert.Equal(Fit.Hurts, new SetupAdvisor(Catalog, id => id, Lang.Pt).ForGenetic(Predator, "Vegan").Fit);
+
+    static readonly EvolutionInfo Thrower = new("Thrower", "", Array.Empty<string>(), new[] { new[] { new Prereq("Tail", 1) } });
+    static readonly Advisor Stones = new(new[] { Evo("Stoner"), Evo("Arms"), Evo("Tail"), Thrower, Evo("Rival") with { Bans = new[] { "Stoner" } } }.ToDictionary(e => e.Id));
+    static readonly Recipe Stone = new("s", "", "", new Part[] { new("Stoner", null) })
+        { Helps = new Part[] { new("Stoner", null), new("Thrower", "Far"), new("Rival", null), new("Arms", null), new("Tail", null) } };
+
+    static string[] Names(IEnumerable<Part> parts) => parts.Select(p => p.EvolutionId).ToArray();
+
+    /// <summary>Fora da lista: a peça obrigatória e o que a bloquearia. A ordem é a da receita, mesmo se a mais forte ainda depende de outra evolução.</summary>
+    [Fact]
+    public void SuggestsOnlyOptionalChoices() => Assert.Equal(new[] { "Thrower", "Arms", "Tail" }, Names(Stones.Suggestions(Stone, Run())));
+
+    [Fact]
+    public void OwnedAndImpossibleChoicesLeaveTheList()
+    {
+        Assert.Equal(new[] { "Thrower", "Arms" }, Names(Stones.Suggestions(Stone, Run(new() { ["Tail"] = 1 }))));
+        Assert.Equal(new[] { "Arms" }, Names(Stones.Suggestions(Stone, Run(new() { ["Tail"] = 1, ["Thrower"] = 3 }, new() { ["Thrower"] = "Near" }))));
+        var run = new RunState(new Dictionary<string, int>(), new Dictionary<string, string>(), new HashSet<string> { "Arms" }) { Banned = new HashSet<string> { "Tail" } };
+        Assert.Empty(Stones.Suggestions(Stone, run));
+    }
+
+    /// <summary>A obrigatória já aparece com o próprio item no card.</summary>
+    [Fact]
+    public void RequiredEvolutionIsNotListedAgainAsHelping() =>
+        Assert.Equal(new[] { "Arms" }, Stones.Owned(Stone, Run(new() { ["Stoner"] = 1, ["Arms"] = 1 }), Verdict.Helps));
+
+    [Fact]
+    public void AffinityGoalSuggestsItsEvolutionsButNotTheLateOnes()
+    {
+        var a = new Advisor(new[] { Evo("Jaws", "Predator"), Evo("Herbivore", "Predator"), Evo("Aggressive", "Predator") with { Late = true }, Evo("Other") }.ToDictionary(e => e.Id));
+        Assert.Equal(new[] { "Jaws" }, Names(a.Suggestions(Predator, Run())));
+    }
 }

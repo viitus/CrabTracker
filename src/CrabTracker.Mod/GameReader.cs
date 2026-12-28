@@ -57,7 +57,7 @@ partial class GameReader
             var groups = new List<IReadOnlyList<Prereq>>();
             if (e._constraintData != null) AddGroups(e._constraintData._constraints, groups);
             _catalog[id.ToString()] = new(id.ToString(), e.Title ?? id.ToString(), bans, groups)
-                { Affinities = new[] { e._primaryLinkedAffinity1.ToString(), e._primaryLinkedAffinity2.ToString() } };
+                { Affinities = new[] { e._primaryLinkedAffinity1.ToString(), e._primaryLinkedAffinity2.ToString() }, Late = OnlyLate(e._constraintData?._constraints) };
             if (e._hasSpecializations) _specLevels[id.ToString()] = e._specializationLevel;
         }
         foreach (var id in SpecIds)
@@ -66,6 +66,13 @@ partial class GameReader
             _specOwner[id.ToString()] = specs.GetAssociatedEvolutionAbilityId(id).ToString();
         }
         return _catalog.Count > 0;
+    }
+
+    static bool OnlyLate(Il2CppSystem.Collections.Generic.List<AConstraint>? list)
+    {
+        for (var i = 0; list != null && i < list.Count; i++)
+            if (list[i]?.TryCast<IsInEndlessMode_Constraint>() != null || list[i]?.TryCast<IsInFinalBossFight_Constraint>() != null) return true;
+        return false;
     }
 
     /// <summary>Itens de topo são "E"; um Or vira um grupo com as opções que são evoluções.</summary>
@@ -162,6 +169,9 @@ partial class GameReader
         if (!m.UnlockRequirementsData.TryGetData(id, out var a) || a == null) return null;
         return new(id.ToString(), a.Title ?? id.ToString(), (a.Description ?? "").Trim(), m.IsUnlocked(id), m.GetProgress(id), m.GetProgressNeeded(id), (Modes)(int)a._unlockMode);
     }
+
+    /// <summary>A tela de escolher evolução está aberta.</summary>
+    public static bool IsChoosingEvolution => WorldGuiManager.Instance is { } g && g != null && g.IsShowingEvolutionPickerScreen;
 
     /// <summary>Falso quando outra tela do jogo ocupa o lugar da caixa (canto superior direito).</summary>
     public bool BoxFits()

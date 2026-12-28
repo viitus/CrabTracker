@@ -12,305 +12,370 @@
     "achievementId": "Feats_Yeet",
     "parts": [
       { "evolutionId": "Attack_PistolPincer" }
-    ]
+    ],
+    "helps": [
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ],
+    "tip": "Causa o dobro de dano com Carcinização 10",
+    "tipEn": "Deals double damage at Carcinisation 10"
   },
   {
     "achievementId": "Feats_HowDoYouLikeItThen",
     "parts": [
       { "evolutionId": "Attack_Trunk" }
-    ]
+    ],
+    "helps": [
+      { "evolutionId": "Attack_Trunk" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Tentacles" }
+    ],
+    "tip": "O dano usa o menor valor entre Físico e Habilidade: suba os dois",
+    "tipEn": "Damage uses the lower of Physical and Ability: raise both"
   },
   {
     "achievementId": "Feats_Wahoo",
     "parts": [
       { "evolutionId": "Dash_Leap", "specializationId": "Leap_Heavy" }
-    ]
+    ],
+    "helps": [
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Alpha" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Arms" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Smol" },
+      { "evolutionId": "Passive_Elusive" }
+    ],
+    "tip": "O dano da queda cresce com Tamanho e Físico",
+    "tipEn": "Landing damage scales with Size and Physical"
   },
   {
     "achievementId": "Feats_GetTurtled",
     "parts": [
-      { "evolutionId": "Dash_Hide", "specializationId": "Hide_Spiked" }
+      { "evolutionId": "Dash_Hide", "specializationId": "Hide_Spiked" },
+      { "evolutionId": "Passive_Spines" }
     ]
   },
   {
     "achievementId": "Feats_JustParry",
     "parts": [
       { "evolutionId": "Dash_Hide" }
+    ],
+    "helps": [
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Synapse" }
     ]
   },
   {
     "achievementId": "Feats_PestControl",
     "parts": [
       { "evolutionId": "Attack_Jaws" }
+    ],
+    "helps": [
+      { "evolutionId": "Attack_Jaws" },
+      { "evolutionId": "Attack_Sharpen" },
+      { "evolutionId": "Attack_Jaws", "specializationId": "Jaws_Stalker" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" }
     ]
   },
   {
     "achievementId": "Feats_100Coats",
     "parts": [
       { "evolutionId": "Attack_Moulting" }
+    ],
+    "helps": [
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Synapse" }
     ]
   },
   {
     "achievementId": "Feats_TwoBirdsOneStone",
     "parts": [
       { "evolutionId": "Attack_Stoner" }
-    ]
+    ],
+    "helps": [
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Storage" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Passive_PrehensileTail", "specializationId": "PrehensileTail_Thrower" },
+      { "evolutionId": "Attack_Stoner", "specializationId": "Stoner_Training" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Tentacles" }
+    ],
+    "tip": "Segure o ataque para carregar a pedra",
+    "tipEn": "Hold the attack to charge the stone"
   },
   {
     "achievementId": "Playstyle_MountainMan",
     "parts": [
       { "evolutionId": "Attack_Stoner" }
-    ]
+    ],
+    "helps": [
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Passive_PrehensileTail", "specializationId": "PrehensileTail_Thrower" },
+      { "evolutionId": "Attack_Stoner", "specializationId": "Stoner_Training" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Tentacles" }
+    ],
+    "tip": "Segure para carregar. O dano usa o menor valor entre Físico e Habilidade: suba os dois",
+    "tipEn": "Hold to charge. Damage uses the lower of Physical and Ability: raise both"
   },
   {
     "achievementId": "Genetic_Bullseye",
     "parts": [
       { "evolutionId": "Attack_Stoner" }
-    ]
+    ],
+    "helps": [
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Storage" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Passive_PrehensileTail", "specializationId": "PrehensileTail_Thrower" },
+      { "evolutionId": "Attack_Stoner", "specializationId": "Stoner_Training" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Tentacles" }
+    ],
+    "tip": "Segure o ataque para carregar a pedra",
+    "tipEn": "Hold the attack to charge the stone"
   },
   {
     "achievementId": "Genetic_SelectivePressure_1",
-    "setup": {
-      "pressure": 1
-    }
+    "setup": { "pressure": 1 }
   },
   {
     "achievementId": "Genetic_SelectivePressure_5",
-    "setup": {
-      "pressure": 5
-    }
+    "setup": { "pressure": 5 }
   },
   {
     "achievementId": "Genetic_SelectivePressure_10",
-    "setup": {
-      "pressure": 10
-    }
+    "setup": { "pressure": 10 }
   },
   {
     "achievementId": "Genetic_SelectivePressure_15",
-    "setup": {
-      "pressure": 15
-    }
+    "setup": { "pressure": 15 }
   },
   {
     "achievementId": "Genetic_SelectivePressure_20",
-    "setup": {
-      "pressure": 20
-    }
+    "setup": { "pressure": 20 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_2",
-    "setup": {
-      "pressure": 2
-    }
+    "setup": { "pressure": 2 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_3",
-    "setup": {
-      "pressure": 3
-    }
+    "setup": { "pressure": 3 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_4",
-    "setup": {
-      "pressure": 4
-    }
+    "setup": { "pressure": 4 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_6",
-    "setup": {
-      "pressure": 6
-    }
+    "setup": { "pressure": 6 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_7",
-    "setup": {
-      "pressure": 7
-    }
+    "setup": { "pressure": 7 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_8",
-    "setup": {
-      "pressure": 8
-    }
+    "setup": { "pressure": 8 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_9",
-    "setup": {
-      "pressure": 9
-    }
+    "setup": { "pressure": 9 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_11",
-    "setup": {
-      "pressure": 11
-    }
+    "setup": { "pressure": 11 }
   },
   {
     "achievementId": "Evolution_SelectivePressure_12",
-    "setup": {
-      "pressure": 12
-    }
+    "setup": { "pressure": 12 }
   },
   {
     "achievementId": "Feats_Endless",
-    "setup": {
-      "pressure": 10
-    }
+    "setup": { "pressure": 10 }
   },
   {
     "achievementId": "Genetic_EnvoyOfChaos",
-    "setup": {
-      "pressure": 10,
-      "orHigher": true,
-      "genetic": "SpawnOfChaos"
-    }
+    "setup": { "pressure": 10, "orHigher": true, "genetic": "SpawnOfChaos" }
   },
   {
     "achievementId": "Genetic_Underdog",
-    "setup": {
-      "pressure": 10,
-      "orHigher": true,
-      "note": "Vença com nível 30 ou menos",
-      "noteEn": "Win at level 30 or lower"
-    }
+    "setup": { "pressure": 10, "orHigher": true, "note": "Vença com nível 30 ou menos", "noteEn": "Win at level 30 or lower" },
+    "hurts": [
+      { "evolutionId": "Passive_SlowMetabolism" },
+      { "evolutionId": "Passive_Herbivore" },
+      { "evolutionId": "Passive_Carnivore" },
+      { "evolutionId": "Passive_Piscivore" },
+      { "evolutionId": "Passive_Omnivore" },
+      { "evolutionId": "Passive_Vegan" },
+      { "evolutionId": "Passive_Carrion" },
+      { "evolutionId": "Passive_Ruminant" },
+      { "evolutionId": "Passive_Nomadic" },
+      { "evolutionId": "Passive_Hibernation" }
+    ],
+    "tip": "Quanto mais Progresso, mais rápido passa do nível 30",
+    "tipEn": "The more Progress you gain, the sooner you pass level 30"
   },
   {
     "achievementId": "Feats_Easy",
-    "setup": {
-      "pressure": 20,
-      "note": "2 vitórias seguidas",
-      "noteEn": "2 wins in a row"
-    }
+    "setup": { "pressure": 20, "note": "2 vitórias seguidas", "noteEn": "2 wins in a row" }
   },
   {
     "achievementId": "Feats_Easier",
-    "setup": {
-      "pressure": 20,
-      "note": "3 vitórias seguidas",
-      "noteEn": "3 wins in a row"
-    }
+    "setup": { "pressure": 20, "note": "3 vitórias seguidas", "noteEn": "3 wins in a row" }
   },
   {
     "achievementId": "Feats_Easiest",
-    "setup": {
-      "pressure": 20,
-      "note": "5 vitórias seguidas",
-      "noteEn": "5 wins in a row"
-    }
+    "setup": { "pressure": 20, "note": "5 vitórias seguidas", "noteEn": "5 wins in a row" }
   },
   {
     "achievementId": "Feats_Complete",
-    "setup": {
-      "pressure": 20,
-      "note": "Vença com todas as genéticas",
-      "noteEn": "Win with every genetic"
-    }
+    "setup": { "pressure": 20, "note": "Vença com todas as genéticas", "noteEn": "Win with every genetic" }
   },
   {
     "achievementId": "Feats_Hardheaded",
-    "setup": {
-      "genetic": "Stubborn",
-      "note": "Faça só escolhas de Teimoso",
-      "noteEn": "Pick only Stubborn choices"
-    }
+    "setup": { "genetic": "Stubborn", "note": "Faça só escolhas de Teimoso", "noteEn": "Pick only Stubborn choices" }
   },
   {
     "achievementId": "Playstyle_Hoarder",
-    "setup": {
-      "avoidGenetic": "Simple"
-    }
+    "setup": { "avoidGenetic": "Simple" },
+    "helps": [
+      { "evolutionId": "Attack_Beak", "specializationId": "Beak_Long" }
+    ]
   },
   {
     "achievementId": "Playstyle_HoarderPlus",
-    "setup": {
-      "avoidGenetic": "Simple"
-    }
+    "setup": { "avoidGenetic": "Simple" },
+    "helps": [
+      { "evolutionId": "Attack_Beak", "specializationId": "Beak_Long" }
+    ]
   },
   {
     "achievementId": "Playstyle_HoarderPlusPlus",
-    "setup": {
-      "avoidGenetic": "Simple"
-    }
+    "setup": { "avoidGenetic": "Simple" },
+    "helps": [
+      { "evolutionId": "Attack_Beak", "specializationId": "Beak_Long" }
+    ]
   },
   {
     "achievementId": "Feats_Challenger_1",
-    "setup": {
-      "challengeOnly": true,
-      "challengeTier": 1
-    }
+    "setup": { "challengeOnly": true, "challengeTier": 1 }
   },
   {
     "achievementId": "Feats_Challenger_2",
-    "setup": {
-      "challengeOnly": true,
-      "challengeTier": 2
-    }
+    "setup": { "challengeOnly": true, "challengeTier": 2 }
   },
   {
     "achievementId": "Feats_Challenger_3",
-    "setup": {
-      "challengeOnly": true,
-      "challengeTier": 3
-    }
+    "setup": { "challengeOnly": true, "challengeTier": 3 }
   },
   {
     "achievementId": "Feats_Challenger_4",
-    "setup": {
-      "challengeOnly": true,
-      "challengeTier": 4
-    }
+    "setup": { "challengeOnly": true, "challengeTier": 4 }
   },
   {
     "achievementId": "Feats_Challenger_5",
-    "setup": {
-      "challengeOnly": true,
-      "challengeTier": 5
-    }
+    "setup": { "challengeOnly": true, "challengeTier": 5 }
   },
   {
     "achievementId": "Feats_Challenger_6",
-    "setup": {
-      "challengeOnly": true,
-      "challengeTier": 6
-    }
+    "setup": { "challengeOnly": true, "challengeTier": 6 }
   },
   {
     "achievementId": "Feats_Challenger_7",
-    "setup": {
-      "challengeOnly": true,
-      "challengeTier": 7
-    }
+    "setup": { "challengeOnly": true, "challengeTier": 7 }
   },
   {
     "achievementId": "Feats_Challengednt",
-    "setup": {
-      "challengeOnly": true,
-      "note": "Vença todos os desafios",
-      "noteEn": "Beat every Challenge"
-    }
+    "setup": { "challengeOnly": true, "note": "Vença todos os desafios", "noteEn": "Beat every Challenge" }
   },
   {
     "achievementId": "Feats_Gilded",
-    "setup": {
-      "challengeOnly": true,
-      "note": "Vença um só com todas as genéticas",
-      "noteEn": "Beat a single one with every genetic"
-    }
+    "setup": { "challengeOnly": true, "note": "Vença um só com todas as genéticas", "noteEn": "Beat a single one with every genetic" }
   },
   {
     "achievementId": "Feats_Really",
-    "setup": {
-      "challengeOnly": true,
-      "note": "Vença todos com todas as genéticas",
-      "noteEn": "Beat them all with every genetic"
-    }
+    "setup": { "challengeOnly": true, "note": "Vença todos com todas as genéticas", "noteEn": "Beat them all with every genetic" }
   },
   {
     "achievementId": "Feats_Sniped",
     "parts": [
       { "evolutionId": "Attack_Stoner" }
-    ]
+    ],
+    "helps": [
+      { "evolutionId": "Passive_CheekPouch", "specializationId": "CheekPouch_Storage" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Passive_PrehensileTail", "specializationId": "PrehensileTail_Thrower" },
+      { "evolutionId": "Attack_Stoner", "specializationId": "Stoner_Training" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Tail" },
+      { "evolutionId": "Passive_Tentacles" }
+    ],
+    "tip": "Segure o ataque para carregar a pedra",
+    "tipEn": "Hold the attack to charge the stone"
   },
   {
     "achievementId": "Playstyle_Predator",
@@ -319,6 +384,9 @@
     "hurts": [
       { "evolutionId": "Passive_Herbivore" },
       { "evolutionId": "Passive_Vegan" }
+    ],
+    "helps": [
+      { "evolutionId": "Passive_ConvergentEvolution" }
     ]
   },
   {
@@ -327,12 +395,18 @@
     "affinityGoal": 40,
     "hurts": [
       { "evolutionId": "Passive_Carnivore" }
+    ],
+    "helps": [
+      { "evolutionId": "Passive_ConvergentEvolution" }
     ]
   },
   {
     "achievementId": "Playstyle_Trickster",
     "affinity": "Trickster",
-    "affinityGoal": 40
+    "affinityGoal": 40,
+    "helps": [
+      { "evolutionId": "Passive_ConvergentEvolution" }
+    ]
   },
   {
     "achievementId": "Playstyle_Imposing",
@@ -340,12 +414,18 @@
     "affinityGoal": 40,
     "hurts": [
       { "evolutionId": "Passive_Smol" }
+    ],
+    "helps": [
+      { "evolutionId": "Passive_ConvergentEvolution" }
     ]
   },
   {
     "achievementId": "Playstyle_Gregarious",
     "affinity": "Gregarious",
-    "affinityGoal": 40
+    "affinityGoal": 40,
+    "helps": [
+      { "evolutionId": "Passive_ConvergentEvolution" }
+    ]
   },
   {
     "achievementId": "Feats_Frens",
@@ -637,8 +717,10 @@
   },
   {
     "achievementId": "Genetic_Spiky",
+    "parts": [
+      { "evolutionId": "Passive_Spines" }
+    ],
     "helps": [
-      { "evolutionId": "Passive_Spines" },
       { "evolutionId": "Dash_Hide", "specializationId": "Hide_Spiked" }
     ]
   },
@@ -659,8 +741,20 @@
   },
   {
     "achievementId": "Feats_Disguised",
-    "helps": [
+    "parts": [
       { "evolutionId": "Passive_DorsalFin" }
+    ],
+    "helps": [
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
     ]
   },
   {
@@ -672,5 +766,374 @@
   {
     "achievementId": "Feats_ThePauseMenu",
     "legendaryOnly": true
+  },
+  {
+    "achievementId": "Genetic_Bonk",
+    "helps": [
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Attack_BodySlam" },
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Attack_Sharpen" },
+      { "evolutionId": "Passive_MoreEyes", "specializationId": "MoreEyes_Spotting" },
+      { "evolutionId": "Passive_Ambush" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Megabonk",
+    "helps": [
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Attack_BodySlam" },
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Attack_Sharpen" },
+      { "evolutionId": "Passive_MoreEyes", "specializationId": "MoreEyes_Spotting" },
+      { "evolutionId": "Passive_Ambush" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Ultrabonk",
+    "helps": [
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Attack_BodySlam" },
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Attack_Sharpen" },
+      { "evolutionId": "Passive_MoreEyes", "specializationId": "MoreEyes_Spotting" },
+      { "evolutionId": "Passive_Ambush" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_InARush",
+    "helps": [
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Attack_Sharpen" },
+      { "evolutionId": "Passive_Synapse" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_InARushPlus",
+    "helps": [
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Attack_Sharpen" },
+      { "evolutionId": "Passive_Synapse" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_CarciniseThis",
+    "helps": [
+      { "evolutionId": "Attack_PistolPincer" },
+      { "evolutionId": "Attack_Stoner" },
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Attack_Sharpen" },
+      { "evolutionId": "Passive_Synapse" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Brute",
+    "helps": [
+      { "evolutionId": "Passive_Reach" },
+      { "evolutionId": "Passive_Synapse" },
+      { "evolutionId": "Attack_Spur" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Bruter",
+    "helps": [
+      { "evolutionId": "Passive_Reach" },
+      { "evolutionId": "Passive_Synapse" },
+      { "evolutionId": "Attack_Spur" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Brutest",
+    "helps": [
+      { "evolutionId": "Passive_Reach" },
+      { "evolutionId": "Passive_Synapse" },
+      { "evolutionId": "Attack_Spur" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_ItWasADinosaur",
+    "helps": [
+      { "evolutionId": "Passive_Extremophile" },
+      { "evolutionId": "Passive_StrengthInNumbers" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Genetic_Alphaest",
+    "helps": [
+      { "evolutionId": "Passive_Tracker" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Feats_ShreddersRevenge",
+    "helps": [
+      { "evolutionId": "Passive_Tracker" },
+      { "evolutionId": "Passive_Arms" },
+      { "evolutionId": "Passive_MuscularTissue" },
+      { "evolutionId": "Passive_Cortex" },
+      { "evolutionId": "Passive_MoreMass" },
+      { "evolutionId": "Passive_Chonky" },
+      { "evolutionId": "Passive_Dexterous" },
+      { "evolutionId": "Passive_Revenge" },
+      { "evolutionId": "Passive_Diurnal" },
+      { "evolutionId": "Passive_Nocturnal" },
+      { "evolutionId": "Passive_Pack" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_Resistant",
+    "helps": [
+      { "evolutionId": "Passive_Fungoid" },
+      { "evolutionId": "Passive_Snout" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Resistant" },
+      { "evolutionId": "Passive_Forager" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_Mycologist",
+    "helps": [
+      { "evolutionId": "Passive_Fungoid" },
+      { "evolutionId": "Passive_Snout" }
+    ]
+  },
+  {
+    "achievementId": "Feats_PoisonousPalate",
+    "helps": [
+      { "evolutionId": "Passive_Fungoid" },
+      { "evolutionId": "Passive_Snout" }
+    ]
+  },
+  {
+    "achievementId": "Genetic_Explorer",
+    "helps": [
+      { "evolutionId": "Passive_Legs" },
+      { "evolutionId": "Passive_Wings" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Passive_Tentacles" },
+      { "evolutionId": "Passive_HollowBones" },
+      { "evolutionId": "Passive_Smol" },
+      { "evolutionId": "Passive_MoreLegs" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_Pollinator",
+    "helps": [
+      { "evolutionId": "Passive_Legs" },
+      { "evolutionId": "Passive_Wings" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Passive_Tentacles" },
+      { "evolutionId": "Passive_HollowBones" },
+      { "evolutionId": "Passive_Smol" },
+      { "evolutionId": "Passive_MoreLegs" }
+    ]
+  },
+  {
+    "achievementId": "Playstyle_Tourist",
+    "helps": [
+      { "evolutionId": "Passive_Legs" },
+      { "evolutionId": "Passive_Wings" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Passive_Tentacles" },
+      { "evolutionId": "Passive_HollowBones" },
+      { "evolutionId": "Passive_Smol" },
+      { "evolutionId": "Passive_MoreLegs" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_Migratory",
+    "helps": [
+      { "evolutionId": "Passive_Migratory" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Passive_Wings" },
+      { "evolutionId": "Passive_Legs" },
+      { "evolutionId": "Passive_HollowBones" },
+      { "evolutionId": "Passive_Tentacles" },
+      { "evolutionId": "Passive_Smol" },
+      { "evolutionId": "Passive_MoreLegs" }
+    ]
+  },
+  {
+    "achievementId": "Genetic_Dove",
+    "helps": [
+      { "evolutionId": "Passive_Agile" },
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_MoreEyes" },
+      { "evolutionId": "Passive_Shifty" },
+      { "evolutionId": "Passive_Legs" },
+      { "evolutionId": "Passive_Wings" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Passive_HollowBones" },
+      { "evolutionId": "Passive_Smol" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Spines" },
+      { "evolutionId": "Passive_PoisonousSpores" }
+    ]
+  },
+  {
+    "achievementId": "Feats_CantTouchThis",
+    "helps": [
+      { "evolutionId": "Dash_Dive" },
+      { "evolutionId": "Dash_Leap" },
+      { "evolutionId": "Passive_Agile" },
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_MoreEyes" },
+      { "evolutionId": "Passive_Shifty" },
+      { "evolutionId": "Passive_Legs" },
+      { "evolutionId": "Passive_Wings" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Passive_HollowBones" },
+      { "evolutionId": "Passive_Smol" }
+    ],
+    "hurts": [
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Passive_Impervious" }
+    ]
+  },
+  {
+    "achievementId": "Feats_Zen",
+    "helps": [
+      { "evolutionId": "Dash_Dive" },
+      { "evolutionId": "Passive_Agile" },
+      { "evolutionId": "Passive_Elusive" },
+      { "evolutionId": "Passive_MoreEyes" },
+      { "evolutionId": "Passive_Shifty" },
+      { "evolutionId": "Passive_Legs" },
+      { "evolutionId": "Passive_Wings" },
+      { "evolutionId": "Passive_Slithery" },
+      { "evolutionId": "Passive_HollowBones" },
+      { "evolutionId": "Passive_Smol" }
+    ],
+    "hurts": [
+      { "evolutionId": "Passive_Spines" },
+      { "evolutionId": "Passive_PoisonousSpores" },
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Passive_Impervious" }
+    ]
+  },
+  {
+    "achievementId": "Evolution_NotEvenYourself",
+    "helps": [
+      { "evolutionId": "Attack_Antlers" },
+      { "evolutionId": "Passive_Impervious" }
+    ]
   }
 ]

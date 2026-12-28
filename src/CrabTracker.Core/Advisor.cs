@@ -32,14 +32,28 @@ public class Advisor(IReadOnlyDictionary<string, EvolutionInfo> catalog)
         return helps ? Verdict.Helps : Verdict.None;
     }
 
-    /// <summary>Evoluções da partida que já ajudam (ou atrapalham) a conquista.</summary>
+    /// <summary>Evoluções da partida que já ajudam (ou atrapalham) a conquista, fora as obrigatórias, que têm linha própria.</summary>
     public IReadOnlyList<string> Owned(Recipe r, RunState s, Verdict effect) => s.Levels.Keys.Where(id =>
     {
+        if (r.Parts.Any(p => p.EvolutionId == id)) return false;
         var specialized = (effect == Verdict.Helps ? r.Helps : r.Hurts).Where(p => p.EvolutionId == id && p.SpecializationId != null).ToList();
         if (specialized.Count == 0) return Effect(r, s, id) == effect;
         return s.Specializations.TryGetValue(id, out var chosen) && specialized.Any(p => p.SpecializationId == chosen)
             || (effect == Verdict.Helps ? r.Helps : r.Hurts).Any(p => p.EvolutionId == id && p.SpecializationId == null);
     }).ToList();
+
+    /// <summary>Escolhas opcionais que ainda podem aparecer nesta partida; na ordem da receita (da mais forte para a mais fraca); nas de afinidade, primeiro as que não dependem de outra evolução.</summary>
+    public IReadOnlyList<Part> Suggestions(Recipe r, RunState s)
+    {
+        var affinity = r.Affinity == null ? Enumerable.Empty<Part>()
+            : catalog.Values.Where(e => !e.Late && Effect(r, s, e.Id) == Verdict.Helps).Select(e => new Part(e.Id, null));
+        var open = r.Helps.Concat(affinity).Distinct()
+            .Where(p => StatusOf(r, s, p) == PartStatus.Missing && !r.Parts.Any(q => q.EvolutionId == p.EvolutionId && (p.SpecializationId == null || q.SpecializationId != null)))
+            .Where(p => ForEvolution(r, s, p.EvolutionId).Verdict != Verdict.Blocks
+                        && (p.SpecializationId == null || ForSpecialization(r, s, p.EvolutionId, p.SpecializationId).Verdict != Verdict.Blocks)).ToList();
+        return open.Where(p => p.SpecializationId == null || !open.Any(q => q.EvolutionId == p.EvolutionId && q.SpecializationId == null))
+            .OrderBy(p => !r.Helps.Contains(p) && Level(s, p.EvolutionId) == 0 && OpenGroups(s, p.EvolutionId).Count > 0).ToList();
+    }
 
     public Advice ForSpecialization(Recipe r, RunState s, string evolutionId, string specializationId)
     {
