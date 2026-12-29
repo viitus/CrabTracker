@@ -170,18 +170,19 @@ partial class GameReader
         return new(id.ToString(), a.Title ?? id.ToString(), (a.Description ?? "").Trim(), m.IsUnlocked(id), m.GetProgress(id), m.GetProgressNeeded(id), (Modes)(int)a._unlockMode);
     }
 
-    /// <summary>A tela de escolher evolução está aberta.</summary>
-    public static bool IsChoosingEvolution => WorldGuiManager.Instance is { } g && g != null && g.IsShowingEvolutionPickerScreen;
+    /// <summary>A tela de escolher evolução ou especialização está aberta.</summary>
+    public static bool IsChoosing => IsChoosingSpecialization || WorldGuiManager.Instance is { } g && g != null && g.IsShowingEvolutionPickerScreen;
+    public static bool IsChoosingSpecialization => WorldGuiManager.Instance is { } g && g != null && g.IsShowingSpecializationPickerUI;
 
     /// <summary>Falso quando outra tela do jogo ocupa o lugar da caixa (canto superior direito).</summary>
     public bool BoxFits()
     {
         var g = WorldGuiManager.Instance;
         if (g == null || g.IsPauseOrCharacterScreenOrCodexOpen || g.IsEndScreenOpen || g.IsShowingPoiScreen
-            || g.IsShowingGeneticsScreen || g.IsShowingProgressScreen || g.IsShowingSpecializationPickerUI) return false;
-        if (!g.IsShowingEvolutionPickerScreen) return true;
+            || g.IsShowingGeneticsScreen || g.IsShowingProgressScreen) return false;
+        if (!IsChoosing) return true;
         foreach (var p in new[] { g.EvolutionPickerUI, g.EvolutionPickerUI_Touch })
-            if (p != null && p.isActiveAndEnabled && p.IsShowing && IsOn(p._secondaryStatsPopup)) return false;
+            if (p != null && IsOn(p._secondaryStatsPopup)) return false;
         return !TooltipAtRight();
     }
 

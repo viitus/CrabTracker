@@ -85,7 +85,9 @@
     "helps": [
       { "evolutionId": "Passive_Dexterous" },
       { "evolutionId": "Passive_Synapse" }
-    ]
+    ],
+    "tip": "Aperte um pouco antes do golpe: só conta golpe de Contato que acerta você de 0,2 a 0,4 s depois de ativar",
+    "tipEn": "Press just before the hit: only Contact hits landing 0.2 to 0.4 s after activating count"
   },
   {
     "achievementId": "Feats_PestControl",

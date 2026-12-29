@@ -89,15 +89,17 @@ public class TrackerMod : MelonMod
     BoxPlace RunBox => new(-_settings.BoxRight, _settings.BoxTop, 96);
     /// <summary>Entre as cartas e a borda da tela, acima dos botões de melhorar e rerrolar.</summary>
     BoxPlace ChoiceBox => RunBox with { Width = 112, Bottom = 173 };
+    /// <summary>Na especialização não há esses botões: o limite é o de pular.</summary>
+    BoxPlace SpecializationBox => ChoiceBox with { Bottom = 220 };
 
     void DrawBox()
     {
         if (_listOpen || !_skin.Ready()) { _ui.ShowBox(null, RunBox); return; }
         if (_setup == null)
         {
-            var choosing = GameReader.IsChoosingEvolution;
+            var choosing = GameReader.IsChoosing;
             var content = _run != null && _game.BoxFits() ? choosing ? _fullContent : _content : null;
-            _ui.ShowBox(content, choosing ? ChoiceBox : RunBox);
+            _ui.ShowBox(content, !choosing ? RunBox : GameReader.IsChoosingSpecialization ? SpecializationBox : ChoiceBox);
             return;
         }
         // Áreas livres de cada tela, em unidades da interface do jogo.

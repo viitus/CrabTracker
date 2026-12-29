@@ -76,7 +76,7 @@ In Steam, right-click **Everything is Crab** > **Manage** > **Browse local files
 
 1. Press **F8** and click the achievement you want to track. The mouse wheel scrolls the list, and F8 closes it.
 2. A star marks achievements that have advice. For the others, the box shows the description and progress.
-3. Play as usual. The advice appears by itself. The chosen achievement also shows in the corner of the main menu. While you play, the box only shows the goals. On the evolution screen it grows to also show the conditions (for example, whether you need to win the run) and a list of optional evolutions that help.
+3. Play as usual. The advice appears by itself. The chosen achievement also shows in the corner of the main menu. While you play, the box only shows the goals. On the evolution and specialization screens it grows to also show the conditions (for example, whether you need to win the run) and a list of optional evolutions that help.
 4. To stop, press F8 and choose **None**.
 
 ![Achievement list opened with F8](docs/imagens/list-en.jpg)
