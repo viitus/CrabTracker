@@ -91,7 +91,7 @@ Na Steam, clique com o botão direito em **Everything is Crab** > **Gerenciar** 
 | **AJUDA** | Facilita, mas não é obrigatória. |
 | **ATRAPALHA** | Joga contra, sem impedir. |
 
-Carta sem selo não interfere na conquista, até onde o mod sabe.
+Carta sem selo não interfere na conquista, até onde o mod sabe. Os selos também somem quando a conquista já saiu ou não dá mais nesta partida.
 
 ![Tela de especialização: Dominante bloqueia e Barbatana Caudal é necessária](docs/imagens/especializacao.jpg)
 

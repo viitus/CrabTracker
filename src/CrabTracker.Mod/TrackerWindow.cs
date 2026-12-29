@@ -10,12 +10,12 @@ enum LineKind { Done, Missing, Lost, Locked, Info, Warning, Success, Option }
 record BoxLine(LineKind Kind, string Text);
 record BoxContent(string Title, string Count, IReadOnlyList<BoxLine> Lines);
 record ListRow(string? Id, string Title, string Description, string Where, string Count, bool Star, bool Unlocked, bool OnSteam);
-enum BadgeStyle { Good, Hint, Help, Bad }
+enum BadgeStyle { Good, Hint, Help, Hurt, Bad }
 /// <summary>Onde o selo encosta: borda de baixo da carta, borda de cima da especialização ou topo de um quadro pequeno.</summary>
 enum BadgePlace { CardBottom, CardTop, Tile }
 record Badge(string Key, Rect Screen, BadgePlace Place, BadgeStyle Style, string Text);
-/// <summary>Left negativo conta a partir da borda direita da tela. Bottom: até onde a lista opcional pode descer.</summary>
-record BoxPlace(float Left, float Top, float Width, float Bottom = 270);
+/// <summary>Left negativo conta a partir da borda direita da tela. Bottom: até onde a lista opcional pode descer. Tight: sem folga entre as linhas e a borda.</summary>
+record BoxPlace(float Left, float Top, float Width, float Bottom = 270, bool Tight = false);
 
 /// <summary>
 /// Desenha a caixa, a lista e os selos com os recursos do jogo. Não decide nada sobre a partida.
@@ -52,11 +52,18 @@ class TrackerWindow
         _box = img.gameObject;
         var root = _box.transform;
         var inner = place.Width - 2 * Pad;
-        var countW = c.Count == "" ? 0 : 20;
+        var countW = 0f;
+        if (c.Count != "")
+        {
+            // Largura medida: "1/3" e "48862/50000" ocupam espaços bem diferentes.
+            var n = NewText(root, c.Count, 8, GameSkin.Soft, Pad, Pad - 1, inner, 10, align: TextAlignmentOptions.TopRight);
+            countW = Math.Min(inner / 2, (float)Math.Ceiling(n.GetPreferredValues(n.text).x) + 1);
+            Place(n.rectTransform, root, Pad + inner - countW, Pad - 1, countW, 10);
+            countW += 2;
+        }
         NewText(root, c.Title, 8, GameSkin.Ink, Pad, Pad - 1, inner - countW, 10, bold: true);
-        if (countW > 0) NewText(root, c.Count, 8, GameSkin.Soft, Pad + inner - countW, Pad - 1, countW, 10, align: TextAlignmentOptions.TopRight);
 
-        float y = Pad + 10;
+        float y = Pad + (place.Tight ? 8 : 10);
         for (var i = 0; i < c.Lines.Count; i++)
         {
             var l = c.Lines[i];
@@ -89,7 +96,7 @@ class TrackerWindow
             if (icon != null) NewIcon(root, icon, Pad, y + 1, 6);
             y += h;
         }
-        img.rectTransform.sizeDelta = new(place.Width, y + Pad + 1);
+        img.rectTransform.sizeDelta = new(place.Width, y + Pad + (place.Tight ? 0 : 1));
     }
 
     // ---------- selos ----------
@@ -121,20 +128,23 @@ class TrackerWindow
     {
         var (sprite, icon) = b.Style switch
         {
-            BadgeStyle.Good => ("etiquette_rarity_box_common", "check_icon"),
+            BadgeStyle.Good => ("etiquette_rarity_box_common", (string?)"check_icon"),
             BadgeStyle.Hint => ("etiquette_rarity_box_legendary", "star_icon_big"),
-            BadgeStyle.Help => ("etiquette_rarity_box_rare", "star_icon_big"),
+            BadgeStyle.Help => ("etiquette_rarity_box_rare", null),
+            BadgeStyle.Hurt => ("etiquette_rarity_box_legendary", null),
             _ => ("etiquette_rarity_box_boss", "x_on_top_box"),
         };
         // Nos quadros pequenos não cabe ícone: só a palavra.
         var tile = b.Place == BadgePlace.Tile;
-        float size = tile ? 6 : 8, h = tile ? 8 : 10, x = tile ? 3 : 12;
+        float size = tile ? 6 : 8, h = tile ? 8 : 10, x = tile ? 3 : icon == null ? 4 : 12;
         var img = NewImage(HudRoot(), "Selo", sprite, 0, 0, 40, h);
+        // Laranja claro: a etiqueta laranja do jogo já é a de BLOQUEIA e IMPOSSÍVEL.
+        if (b.Style == BadgeStyle.Hurt) img.color *= GameSkin.HurtTint;
         var t = NewText(img.transform, b.Text, size, GameSkin.Ink, x, 0, 100, h, align: TextAlignmentOptions.Left);
         var w = Math.Min(120, (float)Math.Ceiling(t.GetPreferredValues(t.text).x));
         t.rectTransform.sizeDelta = new(w + 1, h);
         img.rectTransform.sizeDelta = new(x + w + 4, h);
-        if (!tile) NewIcon(img.transform, icon, 2, 1, 8);
+        if (!tile && icon != null) NewIcon(img.transform, icon, 2, 1, 8);
         return img.gameObject;
     }
 

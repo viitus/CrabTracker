@@ -91,7 +91,7 @@ In Steam, right-click **Everything is Crab** > **Manage** > **Browse local files
 | **HELPS** | It makes things easier, but isn't required. |
 | **HURTS** | It works against you, without ruling anything out. |
 
-A card with no badge doesn't affect the achievement, as far as the mod knows.
+A card with no badge doesn't affect the achievement, as far as the mod knows. Badges also disappear once the achievement is unlocked or no longer possible this run.
 
 The box in the top-right corner shows what you have and what's missing. It hides when a game tooltip uses the same spot.
 

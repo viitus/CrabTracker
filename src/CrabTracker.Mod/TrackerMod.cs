@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.8.1", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.8.2", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -35,6 +35,9 @@ public class TrackerMod : MelonMod
     /// <summary>Durante o jogo, só os objetivos; na escolha de evolução, também as condições e o que ajuda.</summary>
     BoxContent? _content, _fullContent;
     RunState? _run;
+    /// <summary>A conquista ainda pode sair (nesta partida, se houver uma). Sem isso, os selos só confundem.</summary>
+    bool _open;
+    bool _drawn;
     string _lastRunLog = "", _lastBadgeLog = "", _lastSetupLog = "", _lastBoxLog = "";
 
     public override void OnInitializeMelon()
@@ -81,7 +84,10 @@ public class TrackerMod : MelonMod
             Guard("estado", RefreshState, () => { _content = _fullContent = null; _run = null; });
         }
         Guard("preparo", () => _setup = _advisor != null && _settings.SelectedAchievementId != null && !_listOpen ? _game.ReadSetup() : null, () => _setup = null);
-        if (_run == null && _content == null && _setup == null && !_listOpen) return;
+        // Sem nada a mostrar, desenha mais uma vez: é o que tira da tela o que estava lá.
+        var active = _run != null || _content != null || _setup != null || _listOpen;
+        if (!active && !_drawn) return;
+        _drawn = active;
         Guard("caixa", DrawBox, () => _ui.ShowBox(null, RunBox));
         Guard("cartas", RefreshBadges, () => _ui.ShowBadges(Array.Empty<Badge>()));
     }
@@ -108,7 +114,8 @@ public class TrackerMod : MelonMod
             // Acima dos botões, mesmo com "Continuar" na tela, e à esquerda do logotipo.
             SetupScreen.MainMenu => new BoxPlace(4, 4, 150),
             SetupScreen.Pressure => new BoxPlace(-12, 46, 104),
-            SetupScreen.Challenges => new BoxPlace(3, 2, 164),
+            // Os vistos dos quadros de cima começam logo abaixo.
+            SetupScreen.Challenges => new BoxPlace(3, 1, 164, Tight: true),
             SetupScreen.Mix => new BoxPlace(149, 98, 182),
             _ => new BoxPlace(-4, 4, 84),
         };
@@ -120,6 +127,8 @@ public class TrackerMod : MelonMod
         if (_settings.SelectedAchievementId is not { } id || _game.ReadAchievement(id) is not { } a) return null;
         var lines = new List<BoxLine>();
         var menu = v.Screen == SetupScreen.MainMenu;
+        // Já concluída: as exigências de antes da partida não interessam mais.
+        if (a.Unlocked && !menu) return new(a.Title, "", new BoxLine[] { new(LineKind.Success, _lang.T("Conquista concluída!", "Achievement completed!")) });
         if (menu || !_recipes.TryGetValue(id, out var known) || known is { Parts.Count: 0, Setup: null }) lines.Add(new(LineKind.Info, a.Description));
         if (Tracked is { } r)
         {
@@ -213,6 +222,8 @@ public class TrackerMod : MelonMod
         LogRun();
 
         var a = _settings.SelectedAchievementId is { } id ? _game.ReadAchievement(id) : null;
+        _open = a is { Unlocked: false } && !(_run != null && Tracked is { } t
+            && (_setupAdvisor?.WrongMode(t, GameReader.CurrentMode, GameReader.CurrentPressure) != null || _advisor.IsLost(t, _run)));
         _content = a == null ? null : Describe(a, _advisor, false);
         _fullContent = a == null ? null : Describe(a, _advisor, true);
         var log = _run == null || _fullContent == null ? "" : string.Join(" | ", _fullContent.Lines.Where(l => l.Kind != LineKind.Option).Select(l => l.Text));
@@ -308,7 +319,8 @@ public class TrackerMod : MelonMod
     void RefreshBadges()
     {
         var badges = new List<Badge>();
-        if (!_listOpen && _setup != null && _setupAdvisor is { } setup && Tracked is { } goal && _skin.Ready())
+        if (!_open) { }
+        else if (!_listOpen && _setup != null && _setupAdvisor is { } setup && Tracked is { } goal && _skin.Ready())
         {
             foreach (var t in _setup.ChallengeTiles) AddTile(badges, t.Info.Id, t.Screen, setup.ForChallenge(goal, t.Info, t.Tier, t.Beaten));
             foreach (var t in _setup.GeneticTiles) AddTile(badges, t.Id, t.Screen, setup.ForGenetic(goal, t.Id, _setup.Splicing));
@@ -329,7 +341,7 @@ public class TrackerMod : MelonMod
                     Verdict.Needed => (BadgeStyle.Good, _lang.T("NECESSÁRIA", "NEEDED")),
                     Verdict.Prerequisite => (BadgeStyle.Hint, _lang.T("PRÉ-REQUISITO: ", "PREREQUISITE: ") + target),
                     Verdict.Helps => (BadgeStyle.Help, _lang.T("AJUDA", "HELPS")),
-                    Verdict.Hurts => (BadgeStyle.Hint, _lang.T("ATRAPALHA", "HURTS")),
+                    Verdict.Hurts => (BadgeStyle.Hurt, _lang.T("ATRAPALHA", "HURTS")),
                     _ => (BadgeStyle.Bad, _lang.T("BLOQUEIA ", "BLOCKS ") + target),
                 };
                 badges.Add(new($"{c.EvolutionId}[{c.SpecializationId}]", c.Screen, c.SpecializationId == null ? BadgePlace.CardBottom : BadgePlace.CardTop, style, text));
@@ -347,7 +359,7 @@ public class TrackerMod : MelonMod
         {
             Fit.Required => (BadgeStyle.Good, _lang.T("NECESSÁRIO", "NEEDED")),
             Fit.Helps => (BadgeStyle.Help, _lang.T("AJUDA", "HELPS")),
-            Fit.Hurts => (BadgeStyle.Hint, _lang.T("ATRAPALHA", "HURTS")),
+            Fit.Hurts => (BadgeStyle.Hurt, _lang.T("ATRAPALHA", "HURTS")),
             _ => (BadgeStyle.Bad, _lang.T("IMPOSSÍVEL", "IMPOSSIBLE")),
         };
         badges.Add(new(key, screen, BadgePlace.Tile, style, text));
