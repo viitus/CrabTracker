@@ -6,10 +6,14 @@ using Object = UnityEngine.Object;
 
 namespace CrabTracker.Mod;
 
-enum LineKind { Done, Missing, Lost, Locked, Info, Warning, Success, Option }
-record BoxLine(LineKind Kind, string Text);
-record BoxContent(string Title, string Count, IReadOnlyList<BoxLine> Lines);
-record ListRow(string? Id, string Title, string Description, string Where, string Count, bool Star, bool Unlocked, bool OnSteam);
+/// <summary>Head: nome de uma conquista, com o contador à direita. HeadDone e HeadLost: já concluída ou perdida nesta partida.</summary>
+enum LineKind { Head, HeadDone, HeadLost, Done, Missing, Lost, Locked, Info, Warning, Success, Option }
+record BoxLine(LineKind Kind, string Text, string Count = "");
+/// <summary>Smaller: versão mais curta, usada quando esta não cabe no lugar.</summary>
+record BoxContent(IReadOnlyList<BoxLine> Lines, BoxContent? Smaller = null);
+/// <summary>Clash e Reason: se a conquista cabe na mesma partida das que já estão marcadas.</summary>
+record ListRow(string? Id, string Title, string Description, string Where, string Count, bool Star, bool Unlocked, bool OnSteam,
+    Clash Clash = Clash.None, string Reason = "");
 enum BadgeStyle { Good, Hint, Help, Hurt, Bad }
 /// <summary>Onde o selo encosta: borda de baixo da carta, borda de cima da especialização ou topo de um quadro pequeno.</summary>
 enum BadgePlace { CardBottom, CardTop, Tile }
@@ -43,30 +47,33 @@ class TrackerWindow
     public void ShowBox(BoxContent? c, BoxPlace place)
     {
         if (c == null) { if (_box != null) _box.SetActive(false); return; }
-        var key = $"{_skin.Version}|{place}|{W}|{c.Title}|{c.Count}|{string.Join("|", c.Lines)}";
+        var key = $"{_skin.Version}|{place}|{W}|{string.Join("|", c.Lines)}";
         if (_box != null && key == _boxKey) { _box.SetActive(true); return; }
         _boxKey = key;
-        Destroy(ref _box);
+        while (!DrawBox(c, place) && c.Smaller != null) c = c.Smaller;
+    }
 
+    /// <summary>Falso se o conteúdo passou do limite do lugar.</summary>
+    bool DrawBox(BoxContent c, BoxPlace place)
+    {
+        Destroy(ref _box);
         var img = NewImage(HudRoot(), "Caixa", "tooltip_box_taller", place.Left < 0 ? W + place.Left - place.Width : place.Left, place.Top, place.Width, 20);
         _box = img.gameObject;
         var root = _box.transform;
         var inner = place.Width - 2 * Pad;
-        var countW = 0f;
-        if (c.Count != "")
-        {
-            // Largura medida: "1/3" e "48862/50000" ocupam espaços bem diferentes.
-            var n = NewText(root, c.Count, 8, GameSkin.Soft, Pad, Pad - 1, inner, 10, align: TextAlignmentOptions.TopRight);
-            countW = Math.Min(inner / 2, (float)Math.Ceiling(n.GetPreferredValues(n.text).x) + 1);
-            Place(n.rectTransform, root, Pad + inner - countW, Pad - 1, countW, 10);
-            countW += 2;
-        }
-        NewText(root, c.Title, 8, GameSkin.Ink, Pad, Pad - 1, inner - countW, 10, bold: true);
-
-        float y = Pad + (place.Tight ? 8 : 10);
+        float y = Pad;
+        bool fits = true, anyOption = false;
         for (var i = 0; i < c.Lines.Count; i++)
         {
             var l = c.Lines[i];
+            if (l.Kind is LineKind.Head or LineKind.HeadDone or LineKind.HeadLost)
+            {
+                // Uma folga separa os objetivos de uma conquista do nome da seguinte.
+                if (i > 0 && c.Lines[i - 1].Kind > LineKind.HeadLost) y += 2;
+                DrawHead(root, l, y - 1, inner);
+                y += place.Tight ? 8 : 10;
+                continue;
+            }
             var (icon, color) = l.Kind switch
             {
                 LineKind.Done => ("check_icon", GameSkin.Good),
@@ -87,6 +94,7 @@ class TrackerWindow
             var reserve = i < c.Lines.Count - 1 ? 8 : 0;
             if (l.Kind == LineKind.Option && place.Top + y + h + reserve + Pad + 1 > place.Bottom)
             {
+                fits = anyOption;
                 t.text = Lang.T($"e mais {c.Lines.Count - i}", $"and {c.Lines.Count - i} more");
                 t.color = GameSkin.Soft;
                 t.rectTransform.sizeDelta = new(place.Width - Pad - x, 8);
@@ -94,9 +102,27 @@ class TrackerWindow
                 break;
             }
             if (icon != null) NewIcon(root, icon, Pad, y + 1, 6);
+            anyOption |= l.Kind == LineKind.Option;
             y += h;
         }
-        img.rectTransform.sizeDelta = new(place.Width, y + Pad + (place.Tight ? 0 : 1));
+        var height = y + Pad + (place.Tight ? 0 : 1);
+        img.rectTransform.sizeDelta = new(place.Width, height);
+        return fits && place.Top + height <= place.Bottom;
+    }
+
+    void DrawHead(Transform root, BoxLine l, float y, float inner)
+    {
+        var state = l.Kind switch { LineKind.HeadDone => GameSkin.Good, LineKind.HeadLost => GameSkin.Bad, _ => (Color?)null };
+        var countW = 0f;
+        if (l.Count != "")
+        {
+            // Largura medida: "1/3" e "48862/50000" ocupam espaços bem diferentes.
+            var n = NewText(root, l.Count, 8, state ?? GameSkin.Soft, Pad, y, inner, 10, align: TextAlignmentOptions.TopRight);
+            countW = Math.Min(inner / 2, (float)Math.Ceiling(n.GetPreferredValues(n.text).x) + 1);
+            Place(n.rectTransform, root, Pad + inner - countW, y, countW, 10);
+            countW += 2;
+        }
+        NewText(root, l.Text, 8, state ?? GameSkin.Ink, Pad, y, inner - countW, 10, bold: true);
     }
 
     // ---------- selos ----------
@@ -164,10 +190,10 @@ class TrackerWindow
         _scroll = Math.Clamp(_scroll, 0, Math.Max(0, count - Rows));
     }
 
-    public void ShowList(IReadOnlyList<ListRow> rows, string? selected, Vector2 mousePx)
+    public void ShowList(IReadOnlyList<ListRow> rows, IReadOnlyList<string> selected, Vector2 mousePx)
     {
         var hover = RowIndexAt(rows.Count, mousePx);
-        var key = $"{_skin.Version}|{Lang}|{_scroll}|{hover}|{selected}|{Screen.width}x{Screen.height}";
+        var key = $"{_skin.Version}|{Lang}|{_scroll}|{hover}|{string.Join(",", selected)}|{Screen.width}x{Screen.height}";
         if (_panel != null && key == _listKey) return;
         _listKey = key;
         Destroy(ref _panel);
@@ -175,17 +201,21 @@ class TrackerWindow
         var panel = NewImage(ListRoot().transform, "Painel", "settings_main_box", PanelX, PanelY, ListW, ListH);
         _panel = panel.gameObject;
         var p = panel.transform;
-        NewText(p, Lang.T("Qual conquista acompanhar?", "Track which achievement?"), 14, GameSkin.Ink, 10, 8, ListW - 20, 18, bold: true, align: TextAlignmentOptions.Center);
+        NewText(p, Lang.T($"Conquistas acompanhadas: {selected.Count}/{Several.Limit}", $"Tracked achievements: {selected.Count}/{Several.Limit}"), 14, GameSkin.Ink, 10, 8, ListW - 20, 18, bold: true, align: TextAlignmentOptions.Center);
         for (var i = 0; i < Rows && i + _scroll < rows.Count; i++)
         {
             var index = i + _scroll;
             var row = rows[index];
             var y = 30 + i * RowStep;
-            var bg = row.Id == selected ? "boxes" : index == hover ? "boxes_hovered" : "boxes_empty";
-            NewImage(p, "Linha", bg, 10, y, 180, 18);
+            var chosen = row.Id == null ? selected.Count == 0 : selected.Contains(row.Id);
+            var bg = chosen ? "boxes" : index == hover ? "boxes_hovered" : "boxes_empty";
+            var line = NewImage(p, "Linha", bg, 10, y, 180, 18);
+            // Não cabe na mesma partida das marcadas: fica apagada.
+            var blocked = !chosen && row.Clash == Clash.Conflict;
+            if (blocked) line.color *= GameSkin.BlockedTint;
             if (row.Unlocked) NewIcon(p, "check_icon", 13, y + 4, 10);
             else if (row.Star) NewIcon(p, "star_icon_big", 13, y + 4, 10);
-            NewText(p, row.Title, 12, row.Unlocked ? GameSkin.Value : GameSkin.Ink, 27, y, row.OnSteam ? 93 : 110, 18, align: TextAlignmentOptions.Left);
+            NewText(p, row.Title, 12, blocked ? GameSkin.Faded : row.Unlocked ? GameSkin.Value : GameSkin.Ink, 27, y, row.OnSteam ? 93 : 110, 18, align: TextAlignmentOptions.Left);
             if (row.OnSteam) NewIcon(p, GameSkin.Trophy, 122, y + 4, 11);
             NewText(p, row.Count, 12, GameSkin.Value, 138, y, 48, 18, align: TextAlignmentOptions.Right);
         }
@@ -196,10 +226,15 @@ class TrackerWindow
             var h = Math.Max(16, track * Rows / rows.Count);
             NewImage(p, "Alca", "slider_bar", 194, 30 + (track - h) * _scroll / (rows.Count - Rows), 8, h);
         }
-        var shown = hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected);
+        var shown = hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected.FirstOrDefault());
         NewText(p, shown?.Description ?? "", 9, GameSkin.Soft, 12, 189, ListW - 24, 28, wrap: true);
+        if (shown is { Clash: not Clash.None })
+        {
+            NewText(p, shown.Reason, 8, GameSkin.Bad, 12, 217, ListW - 24, 18, wrap: true);
+            return;
+        }
         NewText(p, shown?.Where ?? "", 8, GameSkin.Value, 12, 217, ListW - 24, 9);
-        NewText(p, Lang.T("Clique escolhe, F8 fecha. Estrela: tem avisos. Troféu: também na Steam.", "Click to pick, F8 closes. Star: has advice. Trophy: also on Steam."), 7, GameSkin.Ink, 12, 226, ListW - 24, 9);
+        NewText(p, Lang.T("Clique marca ou desmarca, F8 fecha. Estrela: tem avisos. Troféu: na Steam.", "Click to add or remove, F8 closes. Star: has advice. Trophy: on Steam."), 7, GameSkin.Ink, 12, 226, ListW - 24, 9);
     }
 
     /// <summary>Linha sob o mouse (pixels, origem no topo), ou -1.</summary>

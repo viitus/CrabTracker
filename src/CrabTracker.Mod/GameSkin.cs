@@ -8,7 +8,7 @@ class GameSkin
 {
     public static readonly Color Ink = Hex(0x3F201D), Soft = Hex(0x7C4B46), Value = Hex(0x905751),
         Good = Hex(0x296126), Bad = Hex(0xB90D0D), Paper = Hex(0xDECEA2),
-        HurtTint = Hex(0xFFBF99);
+        HurtTint = Hex(0xFFBF99), BlockedTint = Hex(0xD6CEC6), Faded = Hex(0x8A6A5C);
 
     /// <summary>Sprite e a cor lisa usada se ele não estiver carregado.</summary>
     static readonly Dictionary<string, Color> Wanted = new()

@@ -39,10 +39,26 @@ public class RecipeStoreTests : IDisposable
     [Fact]
     public void SettingsRoundTrip()
     {
-        new Settings { SelectedAchievementId = "Feats_Shaaark" }.Save(P("sub/s.json"));
-        Assert.Equal("Feats_Shaaark", Settings.Load(P("sub/s.json")).SelectedAchievementId);
-        Assert.Null(Settings.Load(P("nada.json")).SelectedAchievementId);
-        File.WriteAllText(P("ruim.json"), "{");
-        Assert.Null(Settings.Load(P("ruim.json")).SelectedAchievementId);
+        new Settings { SelectedAchievementIds = { "Feats_Shaaark", "Feats_Zen" } }.Save(P("sub/s.json"));
+        Assert.Equal(new[] { "Feats_Shaaark", "Feats_Zen" }, Settings.Load(P("sub/s.json")).SelectedAchievementIds);
+        Assert.Empty(Settings.Load(P("nada.json")).SelectedAchievementIds);
+        File.WriteAllText(P("ruim.json"), "{ quebrado");
+        Assert.Empty(Settings.Load(P("ruim.json")).SelectedAchievementIds);
+    }
+
+    /// <summary>Quem atualiza da 0.8.2 não perde a conquista escolhida nem a posição da caixa.</summary>
+    [Theory]
+    [InlineData("""{"SelectedAchievementId":"Feats_Zen","BoxRight":40,"BoxTop":27}""", "Feats_Zen")]
+    [InlineData("""{"SelectedAchievementId":null,"BoxRight":40}""", "")]
+    [InlineData("""{"SelectedAchievementIds":null,"BoxRight":40}""", "")]
+    [InlineData("""{"SelectedAchievementIds":["a","a","b","c","d"],"BoxRight":40}""", "a b c")]
+    public void OldOrStrangeSettings(string json, string expected)
+    {
+        File.WriteAllText(P("velho.json"), json);
+        var s = Settings.Load(P("velho.json"));
+        Assert.Equal(expected, string.Join(" ", s.SelectedAchievementIds));
+        Assert.Equal(40, s.BoxRight);
+        s.Save(P("velho.json"));
+        Assert.DoesNotContain("\"SelectedAchievementId\"", File.ReadAllText(P("velho.json")));
     }
 }

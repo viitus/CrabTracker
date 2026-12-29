@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.8.2", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.0", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -24,6 +24,7 @@ public class TrackerMod : MelonMod
     Settings _settings = new();
     Advisor? _advisor;
     SetupAdvisor? _setupAdvisor;
+    PairAdvisor? _pairAdvisor;
     SetupView? _setup;
     Lang _lang = Lang.En;
     string _locale = "";
@@ -35,10 +36,10 @@ public class TrackerMod : MelonMod
     /// <summary>Durante o jogo, só os objetivos; na escolha de evolução, também as condições e o que ajuda.</summary>
     BoxContent? _content, _fullContent;
     RunState? _run;
-    /// <summary>A conquista ainda pode sair (nesta partida, se houver uma). Sem isso, os selos só confundem.</summary>
-    bool _open;
+    /// <summary>As conquistas marcadas, na ordem em que foram escolhidas.</summary>
+    List<Track> _tracks = new();
     bool _drawn;
-    string _lastRunLog = "", _lastBadgeLog = "", _lastSetupLog = "", _lastBoxLog = "";
+    string _lastRunLog = "", _lastBadgeLog = "", _lastSetupLog = "", _lastBoxLog = "", _lastTrackLog = "";
 
     public override void OnInitializeMelon()
     {
@@ -47,26 +48,35 @@ public class TrackerMod : MelonMod
         _settings = Settings.Load(SettingsPath);
         _recipes = RecipeStore.Load(Path.Combine(Dir, "recipes.json"), LoggerInstance.Warning)
             .GroupBy(r => r.AchievementId).ToDictionary(g => g.Key, g => g.First());
-        LoggerInstance.Msg($"CrabTracker carregado: {_recipes.Count} receitas, acompanhando {_settings.SelectedAchievementId ?? "nada"}");
+        LoggerInstance.Msg($"CrabTracker carregado: {_recipes.Count} receitas, acompanhando {(Selected.Count == 0 ? "nada" : string.Join(", ", Selected))}");
     }
 
+    List<string> Selected => _settings.SelectedAchievementIds;
+
+    /// <summary>Open: ainda pode sair (nesta partida, se houver uma). Sem isso, os selos só confundem. Wrong: por que o modo em curso não serve.</summary>
+    record Track(AchievementInfo A, Recipe R, bool Open, string? Wrong);
+
     /// <summary>
-    /// Receita da conquista acompanhada, com os modos em que o jogo diz que ela vale. Pode ter peças, exigências antes
+    /// Receita da conquista, com os modos em que o jogo diz que ela vale. Pode ter peças, exigências antes
     /// da partida ou as duas; conquista sem receita ganha uma vazia, porque o modo importa para todas.
     /// </summary>
-    Recipe? Tracked
+    Recipe RecipeOf(AchievementInfo a) =>
+        (_recipes.TryGetValue(a.Id, out var r) ? r : new(a.Id, a.Title, a.Description, Array.Empty<Part>())) with { Modes = a.Modes };
+
+    void ReadTracks()
     {
-        get
+        _tracks = new();
+        foreach (var id in Selected)
         {
-            if (_settings.SelectedAchievementId is not { } id) return null;
-            if (_tracked?.AchievementId == id) return _tracked;
-            if (_game.ReadAchievement(id) is not { } a) return null;
-            LoggerInstance.Msg($"Acompanhando {id}: vale em {a.Modes}");
-            return _tracked = (_recipes.TryGetValue(id, out var r) ? r : new(id, a.Title, a.Description, Array.Empty<Part>())) with { Modes = a.Modes };
+            if (_game.ReadAchievement(id) is not { } a) continue;
+            var r = RecipeOf(a);
+            var wrong = _run == null ? null : _setupAdvisor!.WrongMode(r, GameReader.CurrentMode, GameReader.CurrentPressure);
+            _tracks.Add(new(a, r, !a.Unlocked && wrong == null && !(_run != null && _advisor!.IsLost(r, _run)), wrong));
         }
+        var log = string.Join(", ", _tracks.Select(t => $"{t.A.Id} (vale em {t.A.Modes})"));
+        if (log != _lastTrackLog) LoggerInstance.Msg("Acompanhando: " + (log == "" ? "nada" : log));
+        _lastTrackLog = log;
     }
-    Recipe? _tracked;
-    Recipe? Current => Tracked is { HasGuidance: true } r ? r : null;
 
     public override void OnSceneWasLoaded(int buildIndex, string sceneName)
     {
@@ -81,9 +91,9 @@ public class TrackerMod : MelonMod
         if (Time.realtimeSinceStartup >= _nextRefresh)
         {
             _nextRefresh = Time.realtimeSinceStartup + 0.5f;
-            Guard("estado", RefreshState, () => { _content = _fullContent = null; _run = null; });
+            Guard("estado", RefreshState, () => { _content = _fullContent = null; _run = null; _tracks = new(); });
         }
-        Guard("preparo", () => _setup = _advisor != null && _settings.SelectedAchievementId != null && !_listOpen ? _game.ReadSetup() : null, () => _setup = null);
+        Guard("preparo", () => _setup = _advisor != null && Selected.Count > 0 && !_listOpen ? _game.ReadSetup() : null, () => _setup = null);
         // Sem nada a mostrar, desenha mais uma vez: é o que tira da tela o que estava lá.
         var active = _run != null || _content != null || _setup != null || _listOpen;
         if (!active && !_drawn) return;
@@ -112,44 +122,92 @@ public class TrackerMod : MelonMod
         var place = _setup.Screen switch
         {
             // Acima dos botões, mesmo com "Continuar" na tela, e à esquerda do logotipo.
-            SetupScreen.MainMenu => new BoxPlace(4, 4, 150),
-            SetupScreen.Pressure => new BoxPlace(-12, 46, 104),
+            SetupScreen.MainMenu => new BoxPlace(4, 4, 150, 105),
+            SetupScreen.Pressure => new BoxPlace(-12, 46, 104, 230),
             // Os vistos dos quadros de cima começam logo abaixo.
             SetupScreen.Challenges => new BoxPlace(3, 1, 164, Tight: true),
-            SetupScreen.Mix => new BoxPlace(149, 98, 182),
-            _ => new BoxPlace(-4, 4, 84),
+            SetupScreen.Mix => new BoxPlace(149, 98, 182, 190),
+            _ => new BoxPlace(-4, 4, 84, 200),
         };
         _ui.ShowBox(DescribeSetup(_setup), place);
     }
 
     BoxContent? DescribeSetup(SetupView v)
     {
-        if (_settings.SelectedAchievementId is not { } id || _game.ReadAchievement(id) is not { } a) return null;
-        var lines = new List<BoxLine>();
-        var menu = v.Screen == SetupScreen.MainMenu;
-        // Já concluída: as exigências de antes da partida não interessam mais.
-        if (a.Unlocked && !menu) return new(a.Title, "", new BoxLine[] { new(LineKind.Success, _lang.T("Conquista concluída!", "Achievement completed!")) });
-        if (menu || !_recipes.TryGetValue(id, out var known) || known is { Parts.Count: 0, Setup: null }) lines.Add(new(LineKind.Info, a.Description));
-        if (Tracked is { } r)
-        {
-            var advisor = _setupAdvisor!;
-            lines.Add(new(LineKind.Info, advisor.Requirement(r)));
-            if (v.Pressure is { } p) AddFit(lines, _lang.T("Pressão ", "Pressure ") + p, advisor.ForPressure(r, p));
-            foreach (var c in v.Challenges) AddFit(lines, c.Name, advisor.ForChallenge(r, c));
-            var mouse = MousePosition();
-            if (v.ChallengeTiles.FirstOrDefault(t => t.Screen.Contains(mouse)) is { } ct) AddFit(lines, ct.Info.Name, advisor.ForChallenge(r, ct.Info, ct.Tier, ct.Beaten));
-            if (v.GeneticTiles.FirstOrDefault(t => t.Screen.Contains(mouse)) is { } gt) AddFit(lines, _game.GeneticName(gt.Id), advisor.ForGenetic(r, gt.Id, v.Splicing));
-        }
-        if (a.Unlocked) lines.Add(new(LineKind.Success, _lang.T("Conquista concluída!", "Achievement completed!")));
-        else if (menu) AddCompletion(lines, id);
-        // Entre a borda e os quadros dos desafios só cabe uma linha: vale a mais específica, que é a última.
-        if (v.Screen == SetupScreen.Challenges && lines.Count > 1) lines.RemoveRange(0, lines.Count - 1);
-        var log = $"{v.Screen}: {string.Join(" | ", lines.Select(l => l.Text))}"
+        if (_tracks.Count == 0) return null;
+        var several = _tracks.Count > 1;
+        BoxContent content;
+        // Entre a borda e os quadros dos desafios só cabe uma linha além do nome.
+        if (several && v.Screen == SetupScreen.Challenges) content = SetupInOneLine(v);
+        else if (!several) content = new(SetupLines(_tracks[0], v, true));
+        else content = new(_tracks.SelectMany(t => SetupLines(t, v, true)).ToList(),
+            new(_tracks.SelectMany(t => SetupLines(t, v, false)).ToList(), new(_tracks.Select(Summary).Concat(WorstFit(v) is { } w ? new[] { w.Line with { Text = $"{w.Title}: {w.Line.Text}" } } : Array.Empty<BoxLine>()).ToList())));
+        var log = $"{v.Screen}: {string.Join(" | ", content.Lines.Select(l => l.Text))}"
             + (v.GeneticTiles.Count > 0 ? $" (opções: {string.Join(", ", v.GeneticTiles.Select(t => t.Id))})" : "");
         if (log != _lastSetupLog) LoggerInstance.Msg("Preparo " + log);
         _lastSetupLog = log;
-        return new(a.Title, menu && a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "", lines);
+        return content;
     }
+
+    string Completed => _lang.T("Conquista concluída!", "Achievement completed!");
+    static string Progress(AchievementInfo a) => a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "";
+
+    /// <param name="full">Falso: só a exigência e os avisos sobre a opção na tela.</param>
+    List<BoxLine> SetupLines(Track t, SetupView v, bool full)
+    {
+        var (a, r, _, _) = t;
+        var several = _tracks.Count > 1;
+        var menu = v.Screen == SetupScreen.MainMenu;
+        var lines = new List<BoxLine> { new(LineKind.Head, a.Title, menu ? Progress(a) : "") };
+        // Já concluída: as exigências de antes da partida não interessam mais.
+        if (a.Unlocked && several) return new() { Summary(t) };
+        if (a.Unlocked && !menu) return new() { lines[0], new(LineKind.Success, Completed) };
+        if (!several && (menu || r is { Parts.Count: 0, Setup: null })) lines.Add(new(LineKind.Info, a.Description));
+        var fits = Fits(r, v).Where(f => f.Advice.Fit != Fit.None).ToList();
+        // Com várias, a exigência dá lugar ao aviso sobre a opção que está na tela.
+        if (!several || full || fits.Count == 0) lines.Add(new(LineKind.Info, _setupAdvisor!.Requirement(r)));
+        foreach (var f in fits) AddFit(lines, f.Name, f.Advice);
+        if (a.Unlocked) lines.Add(new(LineKind.Success, Completed));
+        else if (menu && full) AddCompletion(lines, a.Id);
+        if (v.Screen == SetupScreen.Challenges && lines.Count > 2) lines.RemoveRange(1, lines.Count - 2);
+        return lines;
+    }
+
+    /// <summary>O que está escolhido ou sob o mouse, e se serve para a conquista.</summary>
+    IEnumerable<(string Name, FitAdvice Advice)> Fits(Recipe r, SetupView v)
+    {
+        var advisor = _setupAdvisor!;
+        if (v.Pressure is { } p) yield return (_lang.T("Pressão ", "Pressure ") + p, advisor.ForPressure(r, p));
+        foreach (var c in v.Challenges) yield return (c.Name, advisor.ForChallenge(r, c));
+        var mouse = MousePosition();
+        if (v.ChallengeTiles.FirstOrDefault(t => t.Screen.Contains(mouse)) is { } ct) yield return (ct.Info.Name, advisor.ForChallenge(r, ct.Info, ct.Tier, ct.Beaten));
+        if (v.GeneticTiles.FirstOrDefault(t => t.Screen.Contains(mouse)) is { } gt) yield return (_game.GeneticName(gt.Id), advisor.ForGenetic(r, gt.Id, v.Splicing));
+    }
+
+    /// <summary>Com várias na tela de desafios: o aviso mais grave sobre o quadro sob o mouse ou, sem aviso, os nomes.</summary>
+    BoxContent SetupInOneLine(SetupView v)
+    {
+        if (WorstFit(v) is { } w) return new(new[] { new(LineKind.Head, w.Title), w.Line });
+        var head = new BoxLine(LineKind.Head, _lang.T($"{_tracks.Count} conquistas", $"{_tracks.Count} achievements"));
+        return new(new[] { head, new(LineKind.Info, string.Join(", ", _tracks.Select(t => t.A.Title))) }, new(new[] { head }));
+    }
+
+    /// <summary>O aviso mais grave entre as conquistas que ainda podem sair, e de qual delas ele é.</summary>
+    (string Title, BoxLine Line)? WorstFit(SetupView v)
+    {
+        var open = _tracks.Where(t => t.Open).Select(t =>
+        {
+            var fits = Fits(t.R, v).ToList();
+            return (t.A.Title, Fit: Several.Worst(fits.Select(f => f.Advice.Fit).ToList()) is { } w ? fits[w.Index] : ("", new FitAdvice(Fit.None, "")));
+        }).ToList();
+        if (Several.Worst(open.Select(x => x.Fit.Item2.Fit).ToList()) is not { } worst) return null;
+        var (title, (name, advice)) = open[worst.Index];
+        var line = new List<BoxLine>();
+        AddFit(line, name, advice);
+        return (title + Plus(worst.Others), line[0]);
+    }
+
+    static string Plus(int others) => others > 0 ? $" +{others}" : "";
 
     static void AddFit(List<BoxLine> lines, string what, FitAdvice f)
     {
@@ -170,15 +228,18 @@ public class TrackerMod : MelonMod
         if (!_listOpen || Mouse.current is not { } m) return;
         var mouse = MousePosition();
         _ui.Scroll(m.scroll.ReadValue().y, _rows.Count);
-        if (m.leftButton.wasPressedThisFrame && _ui.RowIndexAt(_rows.Count, mouse) is >= 0 and var i)
-        {
-            _settings.SelectedAchievementId = _rows[i].Id;
-            _settings.Save(SettingsPath);
-            _nextRefresh = 0;
-            ToggleList();
-            return;
-        }
-        _ui.ShowList(_rows, _settings.SelectedAchievementId, mouse);
+        if (m.leftButton.wasPressedThisFrame && _ui.RowIndexAt(_rows.Count, mouse) is >= 0 and var i) Toggle(_rows[i]);
+        _ui.ShowList(_rows, Selected, mouse);
+    }
+
+    /// <summary>Marca ou desmarca; "Nenhuma" desmarca tudo. O que não cabe junto não entra.</summary>
+    void Toggle(ListRow row)
+    {
+        if (row.Id == null) Selected.Clear();
+        else if (!Selected.Remove(row.Id) && row.Clash != Clash.Conflict) Selected.Add(row.Id);
+        _settings.Save(SettingsPath);
+        _nextRefresh = 0;
+        MarkClashes();
     }
 
     void ToggleList()
@@ -189,8 +250,29 @@ public class TrackerMod : MelonMod
         _rows.AddRange(all.OrderBy(a => a.Unlocked).ThenByDescending(a => _recipes.ContainsKey(a.Id))
             .Select(a => new ListRow(a.Id, a.Title, a.Description, _setupAdvisor?.Where(new(a.Id, "", "", Array.Empty<Part>()) { Modes = a.Modes }) ?? "",
                 a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "", _recipes.ContainsKey(a.Id), a.Unlocked, a.OnSteam)));
+        MarkClashes();
         _listOpen = true;
-        _ui.OpenList(_rows.FindIndex(r => r.Id == _settings.SelectedAchievementId));
+        _ui.OpenList(_rows.FindIndex(r => r.Id == Selected.FirstOrDefault()));
+    }
+
+    /// <summary>Marca na lista o que não cabe na mesma partida das escolhidas. Uma já concluída não disputa a partida.</summary>
+    void MarkClashes()
+    {
+        var chosen = Selected.Select(_game.ReadAchievement).Where(a => a is { Unlocked: false }).Select(a => (a!.Title, Recipe: RecipeOf(a))).ToList();
+        for (var i = 0; i < _rows.Count; i++)
+        {
+            var row = _rows[i] with { Clash = Clash.None, Reason = "" };
+            if (row.Id is { } id)
+            {
+                if (!row.Unlocked && _pairAdvisor is { } pairs && _game.ReadAchievement(id) is { } a)
+                    foreach (var (title, other) in chosen)
+                        if (pairs.Between(RecipeOf(a), other) is var c && c.Level > row.Clash)
+                            row = row with { Clash = c.Level, Reason = (c.Level == Clash.Conflict ? _lang.T("Conflita com ", "Conflicts with ") : _lang.T("Atenção com ", "Watch out with ")) + $"{title}: {c.Reason}" };
+                if (row.Clash != Clash.Conflict && Selected.Count >= Several.Limit && !Selected.Contains(id))
+                    row = row with { Clash = Clash.Conflict, Reason = _lang.T($"Já há {Several.Limit} marcadas: desmarque uma para trocar.", $"{Several.Limit} already tracked: remove one to swap.") };
+            }
+            _rows[i] = row;
+        }
     }
 
     /// <summary>Trocar o idioma no menu do jogo troca também os textos do mod e os nomes guardados.</summary>
@@ -216,39 +298,77 @@ public class TrackerMod : MelonMod
             if (!_game.TryLoadCatalog()) return;
             _advisor = new(_game.Catalog);
             _setupAdvisor = new(_game.Catalog, _game.GeneticName, _lang);
+            _pairAdvisor = new(_game.Catalog, _lang);
             LoggerInstance.Msg($"Catálogo: {_game.Catalog.Count} evoluções");
         }
         _run = _game.ReadRun();
         LogRun();
 
-        var a = _settings.SelectedAchievementId is { } id ? _game.ReadAchievement(id) : null;
-        _open = a is { Unlocked: false } && !(_run != null && Tracked is { } t
-            && (_setupAdvisor?.WrongMode(t, GameReader.CurrentMode, GameReader.CurrentPressure) != null || _advisor.IsLost(t, _run)));
-        _content = a == null ? null : Describe(a, _advisor, false);
-        _fullContent = a == null ? null : Describe(a, _advisor, true);
+        ReadTracks();
+        _content = _tracks.Count switch
+        {
+            0 => null,
+            1 => new(Describe(_tracks[0], _advisor, false)),
+            _ => new(_tracks.Select(Summary).ToList()),
+        };
+        _fullContent = _tracks.Count switch
+        {
+            0 => null,
+            1 => new(Describe(_tracks[0], _advisor, true)),
+            _ => DescribeSeveral(_advisor),
+        };
         var log = _run == null || _fullContent == null ? "" : string.Join(" | ", _fullContent.Lines.Where(l => l.Kind != LineKind.Option).Select(l => l.Text));
         if (log != _lastBoxLog && log != "") LoggerInstance.Msg("Card completo: " + log);
         _lastBoxLog = log;
     }
 
-    /// <param name="full">Falso: só os objetivos e avisos urgentes. Verdadeiro: também condições, dicas e o que ajuda.</param>
-    BoxContent Describe(AchievementInfo a, Advisor advisor, bool full)
+    /// <summary>Uma linha: o nome e o contador, ou o que aconteceu com a conquista.</summary>
+    BoxLine Summary(Track t) =>
+        t.A.Unlocked ? new(LineKind.HeadDone, t.A.Title, _lang.T("concluída", "done"))
+        : t.Wrong != null ? new(LineKind.HeadLost, t.A.Title, _lang.T("não vale", "wrong mode"))
+        : !t.Open ? new(LineKind.HeadLost, t.A.Title, _lang.T("perdida", "lost"))
+        : new(LineKind.Head, t.A.Title, _run == null ? Progress(t.A) : Objectives(t, _advisor!)[0].Count);
+
+    /// <summary>Várias na escolha de evolução: os objetivos de cada uma e, no fim, o que ajuda sem atrapalhar as outras.</summary>
+    BoxContent DescribeSeveral(Advisor advisor)
     {
-        var lines = new List<BoxLine>();
-        if (a.Unlocked && !full) return new(a.Title, "", new BoxLine[] { new(LineKind.Success, _lang.T("Conquista concluída!", "Achievement completed!")) });
         var run = _run ?? EmptyRun;
-        var recipe = Current ?? new Recipe(a.Id, a.Title, a.Description, Array.Empty<Part>());
-        // As condições só interessam enquanto a conquista ainda pode sair nesta partida.
-        var open = !a.Unlocked;
-        if (a.Unlocked) lines.Add(new(LineKind.Success, _lang.T("Conquista concluída!", "Achievement completed!")));
-        else if (_run != null && Tracked is { } t && _setupAdvisor?.WrongMode(t, GameReader.CurrentMode, GameReader.CurrentPressure) is { } wrong)
+        var open = _tracks.Where(t => t.Open).ToList();
+        var options = new List<BoxLine>();
+        AddOptions(options, Several.Suggestions(advisor, open.Select(t => t.R).ToList(), run));
+        BoxContent Join(Func<Track, IEnumerable<BoxLine>> describe, BoxContent? smaller) => new(_tracks.SelectMany(describe).Concat(options).ToList(), smaller);
+        IEnumerable<BoxLine> Goals(Track t, bool notes)
         {
-            lines.Add(new(LineKind.Warning, wrong));
-            open = false;
+            if (!t.Open) return new[] { Summary(t) };
+            var lines = Objectives(t, advisor);
+            if (notes) AddNotes(lines, t);
+            AddHarm(lines, advisor, t.R, run);
+            return lines;
         }
+        return Join(t => Goals(t, true), Join(t => Goals(t, false), Join(t => t.Open ? Objectives(t, advisor) : new() { Summary(t) }, Join(t => new[] { Summary(t) }, null))));
+    }
+
+    /// <param name="full">Falso: só os objetivos e avisos urgentes. Verdadeiro: também condições, dicas e o que ajuda.</param>
+    List<BoxLine> Describe(Track t, Advisor advisor, bool full)
+    {
+        if (t.A.Unlocked && !full) return new() { new(LineKind.Head, t.A.Title), new(LineKind.Success, Completed) };
+        var lines = Objectives(t, advisor);
+        // As condições só interessam enquanto a conquista ainda pode sair nesta partida.
+        if (full && t.Open) AddDetails(lines, t, advisor, _run ?? EmptyRun);
+        return lines;
+    }
+
+    /// <summary>Nome, contador e o que falta cumprir.</summary>
+    List<BoxLine> Objectives(Track t, Advisor advisor)
+    {
+        var (a, recipe, _, wrong) = t;
+        var lines = new List<BoxLine>();
+        var run = _run ?? EmptyRun;
+        if (a.Unlocked) lines.Add(new(LineKind.Success, Completed));
+        else if (wrong != null) lines.Add(new(LineKind.Warning, wrong));
 
         string count;
-        var progress = a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "";
+        var progress = Progress(a);
         if (recipe.Parts.Count == 0)
         {
             lines.Add(new(LineKind.Info, a.Description));
@@ -261,25 +381,36 @@ public class TrackerMod : MelonMod
             // Ter a evolução raramente basta: o objetivo entra na lista como mais um item a cumprir.
             var goal = Completion.Of(a.Id) is not { PartsAreAll: true };
             if (goal) lines.Add(new(a.Unlocked ? LineKind.Done : LineKind.Missing, a.Description + (progress == "" ? "" : $" ({progress})")));
-            if (advisor.IsLost(recipe, run))
-            {
-                lines.Add(new(LineKind.Warning, _lang.T("Não dá mais nesta partida", "No longer possible this run")));
-                open = false;
-            }
+            if (advisor.IsLost(recipe, run)) lines.Add(new(LineKind.Warning, _lang.T("Não dá mais nesta partida", "No longer possible this run")));
             count = $"{status.Count(x => x.st == PartStatus.Done) + (goal && a.Unlocked ? 1 : 0)}/{status.Count + (goal ? 1 : 0)}";
         }
-        if (full && open) AddDetails(lines, a.Id, advisor, recipe, run);
-        return new(a.Title, count, lines);
+        lines.Insert(0, new(LineKind.Head, a.Title, count));
+        return lines;
     }
 
-    void AddDetails(List<BoxLine> lines, string id, Advisor advisor, Recipe r, RunState run)
+    void AddDetails(List<BoxLine> lines, Track t, Advisor advisor, RunState run)
     {
-        AddCompletion(lines, id);
-        if (_lang.Of(r.Tip, r.TipEn) is { } tip) lines.Add(new(LineKind.Info, tip));
+        AddNotes(lines, t);
+        AddHarm(lines, advisor, t.R, run);
+        if (advisor.Owned(t.R, run, Verdict.Helps) is { Count: > 0 } good) lines.Add(new(LineKind.Success, _lang.T("Já ajudam: ", "Already helping: ") + Short(good)));
+        AddOptions(lines, advisor.Suggestions(t.R, run));
+    }
+
+    void AddNotes(List<BoxLine> lines, Track t)
+    {
+        AddCompletion(lines, t.A.Id);
+        if (_lang.Of(t.R.Tip, t.R.TipEn) is { } tip) lines.Add(new(LineKind.Info, tip));
+    }
+
+    void AddHarm(List<BoxLine> lines, Advisor advisor, Recipe r, RunState run)
+    {
         if (r.Parts.Count > 0 && advisor.Blockers(r, run) is { Count: > 0 } avoid) lines.Add(new(LineKind.Warning, _lang.T("Evite: ", "Avoid: ") + Short(avoid)));
         if (advisor.Owned(r, run, Verdict.Hurts) is { Count: > 0 } bad) lines.Add(new(LineKind.Warning, _lang.T("Atrapalham: ", "Hurting: ") + Short(bad)));
-        if (advisor.Owned(r, run, Verdict.Helps) is { Count: > 0 } good) lines.Add(new(LineKind.Success, _lang.T("Já ajudam: ", "Already helping: ") + Short(good)));
-        if (advisor.Suggestions(r, run) is not { Count: > 0 } more) return;
+    }
+
+    void AddOptions(List<BoxLine> lines, IReadOnlyList<Part> more)
+    {
+        if (more.Count == 0) return;
         lines.Add(new(LineKind.Info, _lang.T("Também ajudam (opcional):", "Also help (optional):")));
         lines.AddRange(more.Select(p => new BoxLine(LineKind.Option, _game.NameOf(p.EvolutionId) + (p.SpecializationId is { } s ? ": " + _game.SpecName(s) : ""))));
     }
@@ -319,32 +450,25 @@ public class TrackerMod : MelonMod
     void RefreshBadges()
     {
         var badges = new List<Badge>();
-        if (!_open) { }
-        else if (!_listOpen && _setup != null && _setupAdvisor is { } setup && Tracked is { } goal && _skin.Ready())
+        var open = _tracks.Where(t => t.Open).ToList();
+        if (open.Count == 0) { }
+        else if (!_listOpen && _setup != null && _setupAdvisor is { } setup && _skin.Ready())
         {
-            foreach (var t in _setup.ChallengeTiles) AddTile(badges, t.Info.Id, t.Screen, setup.ForChallenge(goal, t.Info, t.Tier, t.Beaten));
-            foreach (var t in _setup.GeneticTiles) AddTile(badges, t.Id, t.Screen, setup.ForGenetic(goal, t.Id, _setup.Splicing));
+            void AddTile(string key, Rect screen, Func<Recipe, FitAdvice> fit)
+            {
+                var all = open.Select(t => fit(t.R).Fit).ToList();
+                if (Several.Worst(all) is { } w) badges.Add(TileBadge(key, screen, all[w.Index]));
+            }
+            foreach (var t in _setup.ChallengeTiles) AddTile(t.Info.Id, t.Screen, r => setup.ForChallenge(r, t.Info, t.Tier, t.Beaten));
+            foreach (var t in _setup.GeneticTiles) AddTile(t.Id, t.Screen, r => setup.ForGenetic(r, t.Id, _setup.Splicing));
         }
-        else if (!_listOpen && _advisor != null && _run != null && Current is { } r && _skin.Ready())
+        else if (!_listOpen && _advisor != null && _run != null && _skin.Ready())
             foreach (var c in _game.ReadCards())
             {
-                var advice = c.SpecializationId == null
-                    ? _advisor.ForEvolution(r, _run, c.EvolutionId, c.Rarity)
-                    : _advisor.ForSpecialization(r, _run, c.EvolutionId, c.SpecializationId);
-                var target = advice.AffectedEvolutionId is { } t ? _game.NameOf(t) : "";
-                // Outra especialização da mesma evolução: o que se perde é a especialização, não a evolução.
-                if (c.SpecializationId != null && advice.AffectedEvolutionId == c.EvolutionId
-                    && r.Parts.FirstOrDefault(p => p.EvolutionId == c.EvolutionId)?.SpecializationId is { } wanted) target = _game.SpecName(wanted);
-                if (advice.Verdict == Verdict.None) continue;
-                var (style, text) = advice.Verdict switch
-                {
-                    Verdict.Needed => (BadgeStyle.Good, _lang.T("NECESSÁRIA", "NEEDED")),
-                    Verdict.Prerequisite => (BadgeStyle.Hint, _lang.T("PRÉ-REQUISITO: ", "PREREQUISITE: ") + target),
-                    Verdict.Helps => (BadgeStyle.Help, _lang.T("AJUDA", "HELPS")),
-                    Verdict.Hurts => (BadgeStyle.Hurt, _lang.T("ATRAPALHA", "HURTS")),
-                    _ => (BadgeStyle.Bad, _lang.T("BLOQUEIA ", "BLOCKS ") + target),
-                };
-                badges.Add(new($"{c.EvolutionId}[{c.SpecializationId}]", c.Screen, c.SpecializationId == null ? BadgePlace.CardBottom : BadgePlace.CardTop, style, text));
+                var all = open.Select(t => c.SpecializationId == null
+                    ? _advisor.ForEvolution(t.R, _run, c.EvolutionId, c.Rarity)
+                    : _advisor.ForSpecialization(t.R, _run, c.EvolutionId, c.SpecializationId)).ToList();
+                if (Several.Worst(all.Select(x => x.Verdict).ToList()) is { } w) badges.Add(CardBadge(c, open[w.Index], all[w.Index], w.Others));
             }
         _ui.ShowBadges(badges);
         var log = string.Join("; ", badges.Select(b => $"{b.Key} = {b.Text}"));
@@ -352,17 +476,37 @@ public class TrackerMod : MelonMod
         _lastBadgeLog = log;
     }
 
-    void AddTile(List<Badge> badges, string key, Rect screen, FitAdvice f)
+    Badge CardBadge(CardView c, Track t, Advice advice, int others)
     {
-        if (f.Fit == Fit.None) return;
-        var (style, text) = f.Fit switch
+        var target = advice.AffectedEvolutionId is { } id ? _game.NameOf(id) : "";
+        // Outra especialização da mesma evolução: o que se perde é a especialização, não a evolução.
+        if (c.SpecializationId != null && advice.AffectedEvolutionId == c.EvolutionId
+            && t.R.Parts.FirstOrDefault(p => p.EvolutionId == c.EvolutionId)?.SpecializationId is { } wanted) target = _game.SpecName(wanted);
+        // Com várias conquistas, importa saber de qual delas é o aviso.
+        var several = _tracks.Count > 1;
+        if (several) target = t.A.Title + Plus(others);
+        var suffix = several ? ": " + target : "";
+        var (style, text) = advice.Verdict switch
+        {
+            Verdict.Needed => (BadgeStyle.Good, _lang.T("NECESSÁRIA", "NEEDED") + suffix),
+            Verdict.Prerequisite => (BadgeStyle.Hint, _lang.T("PRÉ-REQUISITO: ", "PREREQUISITE: ") + target),
+            Verdict.Helps => (BadgeStyle.Help, _lang.T("AJUDA", "HELPS") + suffix),
+            Verdict.Hurts => (BadgeStyle.Hurt, _lang.T("ATRAPALHA", "HURTS") + suffix),
+            _ => (BadgeStyle.Bad, _lang.T("BLOQUEIA", "BLOCKS") + (several ? ": " : " ") + target),
+        };
+        return new($"{c.EvolutionId}[{c.SpecializationId}]", c.Screen, c.SpecializationId == null ? BadgePlace.CardBottom : BadgePlace.CardTop, style, text);
+    }
+
+    Badge TileBadge(string key, Rect screen, Fit fit)
+    {
+        var (style, text) = fit switch
         {
             Fit.Required => (BadgeStyle.Good, _lang.T("NECESSÁRIO", "NEEDED")),
             Fit.Helps => (BadgeStyle.Help, _lang.T("AJUDA", "HELPS")),
             Fit.Hurts => (BadgeStyle.Hurt, _lang.T("ATRAPALHA", "HURTS")),
             _ => (BadgeStyle.Bad, _lang.T("IMPOSSÍVEL", "IMPOSSIBLE")),
         };
-        badges.Add(new(key, screen, BadgePlace.Tile, style, text));
+        return new(key, screen, BadgePlace.Tile, style, text);
     }
 
     void LogRun()

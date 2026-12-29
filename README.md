@@ -2,7 +2,7 @@
 
 **Português** · [English](README.en.md)
 
-Mod gratuito para **Everything is Crab** que acompanha a conquista que você escolher e avisa, na hora de evoluir, quais cartas ajudam e quais estragam o plano.
+Mod gratuito para **Everything is Crab** que acompanha até 3 conquistas que você escolher e avisa, na hora de evoluir, quais cartas ajudam e quais estragam o plano.
 
 **[⬇ Baixar a versão mais recente](https://github.com/viitus/CrabTracker/releases/latest)** · [Como instalar](#como-instalar) · [Como usar](#como-usar) · [Problemas comuns](#problemas-comuns) · [Como desinstalar](#como-desinstalar)
 
@@ -74,10 +74,16 @@ Na Steam, clique com o botão direito em **Everything is Crab** > **Gerenciar** 
 
 ## Como usar
 
-1. Aperte **F8** e clique na conquista que quer acompanhar. A roda do mouse rola a lista, e F8 fecha.
+1. Aperte **F8** e clique na conquista que quer acompanhar. Clique de novo para desmarcar. A roda do mouse rola a lista, e F8 fecha.
 2. A estrela marca as conquistas que têm avisos, e o troféu azul marca as que também existem na Steam. Nas outras, a caixa mostra a descrição e o progresso.
 3. Jogue normalmente. Os avisos aparecem sozinhos. A conquista escolhida também aparece no canto do menu principal. Durante o jogo, a caixa mostra só os objetivos. Nas telas de escolher evolução e especialização, ela cresce e mostra também as condições (por exemplo, se é preciso vencer a partida) e uma lista de evoluções opcionais que ajudam.
 4. Para parar, aperte F8 e escolha **Nenhuma**.
+
+### Várias conquistas ao mesmo tempo
+
+Você pode marcar **até 3** conquistas para tentar na mesma partida. As que não cabem juntas ficam apagadas na lista e não podem ser marcadas. Passe o mouse para ver o motivo, por exemplo: "Conflita com Zen: uma pede causar dano e a outra proíbe". Se uma só dificulta a outra, o mod avisa e deixa você escolher.
+
+Com duas ou três marcadas, a caixa mostra uma linha por conquista durante o jogo e os objetivos de cada uma na escolha de evolução. O selo da carta mostra o aviso mais grave e o nome da conquista, como **BLOQUEIA: Tubarããão!**. Um "+1" quer dizer que outra conquista tem o mesmo aviso.
 
 ![Lista de conquistas aberta com a tecla F8](docs/imagens/lista.jpg)
 
