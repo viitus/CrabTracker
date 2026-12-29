@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.8.0", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.8.1", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -176,10 +176,10 @@ public class TrackerMod : MelonMod
     {
         if (_listOpen) { _listOpen = false; _ui.CloseList(); return; }
         if (!_skin.Ready() || _game.ReadAchievements() is not { } all) return;
-        _rows = new() { new(null, _lang.T("Nenhuma", "None"), _lang.T("Não acompanhar nenhuma conquista.", "Don't track any achievement."), "", "", false, false) };
+        _rows = new() { new(null, _lang.T("Nenhuma", "None"), _lang.T("Não acompanhar nenhuma conquista.", "Don't track any achievement."), "", "", false, false, false) };
         _rows.AddRange(all.OrderBy(a => a.Unlocked).ThenByDescending(a => _recipes.ContainsKey(a.Id))
             .Select(a => new ListRow(a.Id, a.Title, a.Description, _setupAdvisor?.Where(new(a.Id, "", "", Array.Empty<Part>()) { Modes = a.Modes }) ?? "",
-                a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "", _recipes.ContainsKey(a.Id), a.Unlocked)));
+                a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "", _recipes.ContainsKey(a.Id), a.Unlocked, a.OnSteam)));
         _listOpen = true;
         _ui.OpenList(_rows.FindIndex(r => r.Id == _settings.SelectedAchievementId));
     }

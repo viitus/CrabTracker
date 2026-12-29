@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CrabTracker.Mod;
 
-/// <summary>Fonte, sprites e cores do próprio jogo, achados na memória. Nada é copiado para o mod.</summary>
+/// <summary>Fonte, sprites e cores do próprio jogo, achados na memória. Nada é copiado para o mod; só o troféu é desenho próprio.</summary>
 class GameSkin
 {
     public static readonly Color Ink = Hex(0x3F201D), Soft = Hex(0x7C4B46), Value = Hex(0x905751),
@@ -54,7 +54,37 @@ class GameSkin
         return Font != null;
     }
 
-    public Sprite? Sprite(string name) => _sprites.TryGetValue(name, out var s) && s != null ? s : null;
+    /// <summary>Marca das conquistas que também existem na Steam. O troféu do jogo só é carregado em algumas telas.</summary>
+    public const string Trophy = "trofeu";
+    static readonly string[] TrophyPixels =
+    {
+        ".#########.",
+        "##ooooooo##",
+        "#.#o+ooo#.#",
+        "#.#o+ooo#.#",
+        ".##ooooo##.",
+        "...#ooo#...",
+        "....#o#....",
+        "....#o#....",
+        "...#ooo#...",
+        "..#######..",
+    };
+    Sprite? _trophy;
+
+    static Sprite DrawTrophy()
+    {
+        int w = TrophyPixels[0].Length, h = TrophyPixels.Length;
+        var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+        for (var y = 0; y < h; y++)
+            for (var x = 0; x < w; x++)
+                tex.SetPixel(x, h - 1 - y, TrophyPixels[y][x] switch { '#' => Ink, 'o' => Hex(0x58B4E8), '+' => Color.white, _ => new Color(0, 0, 0, 0) });
+        tex.Apply();
+        var s = UnityEngine.Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100);
+        s.hideFlags = HideFlags.HideAndDontSave;
+        return s;
+    }
+
+    public Sprite? Sprite(string name) => name == Trophy ? _trophy ??= DrawTrophy() : _sprites.TryGetValue(name, out var s) && s != null ? s : null;
     public static Color Fallback(string name) => Wanted[name];
     static Color Hex(int c) => new((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f);
 }

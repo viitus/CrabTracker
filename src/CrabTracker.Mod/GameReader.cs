@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace CrabTracker.Mod;
 
-record AchievementInfo(string Id, string Title, string Description, bool Unlocked, int Progress, int Needed, Modes Modes);
+record AchievementInfo(string Id, string Title, string Description, bool Unlocked, int Progress, int Needed, Modes Modes, bool OnSteam);
 record CardView(string EvolutionId, string? SpecializationId, Rect Screen, int? Rarity = null);
 
 /// <summary>Único ponto que conversa com as classes do jogo. Só lê.</summary>
@@ -167,7 +167,7 @@ partial class GameReader
     static AchievementInfo? Read(AchievementsRuntimeManager m, EAchievement id)
     {
         if (!m.UnlockRequirementsData.TryGetData(id, out var a) || a == null) return null;
-        return new(id.ToString(), a.Title ?? id.ToString(), (a.Description ?? "").Trim(), m.IsUnlocked(id), m.GetProgress(id), m.GetProgressNeeded(id), (Modes)(int)a._unlockMode);
+        return new(id.ToString(), a.Title ?? id.ToString(), (a.Description ?? "").Trim(), m.IsUnlocked(id), m.GetProgress(id), m.GetProgressNeeded(id), (Modes)(int)a._unlockMode, a._isPlatformAchievement);
     }
 
     /// <summary>A tela de escolher evolução ou especialização está aberta.</summary>

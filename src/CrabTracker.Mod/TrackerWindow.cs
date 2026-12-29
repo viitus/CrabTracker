@@ -9,7 +9,7 @@ namespace CrabTracker.Mod;
 enum LineKind { Done, Missing, Lost, Locked, Info, Warning, Success, Option }
 record BoxLine(LineKind Kind, string Text);
 record BoxContent(string Title, string Count, IReadOnlyList<BoxLine> Lines);
-record ListRow(string? Id, string Title, string Description, string Where, string Count, bool Star, bool Unlocked);
+record ListRow(string? Id, string Title, string Description, string Where, string Count, bool Star, bool Unlocked, bool OnSteam);
 enum BadgeStyle { Good, Hint, Help, Bad }
 /// <summary>Onde o selo encosta: borda de baixo da carta, borda de cima da especialização ou topo de um quadro pequeno.</summary>
 enum BadgePlace { CardBottom, CardTop, Tile }
@@ -175,7 +175,8 @@ class TrackerWindow
             NewImage(p, "Linha", bg, 10, y, 180, 18);
             if (row.Unlocked) NewIcon(p, "check_icon", 13, y + 4, 10);
             else if (row.Star) NewIcon(p, "star_icon_big", 13, y + 4, 10);
-            NewText(p, row.Title, 12, row.Unlocked ? GameSkin.Value : GameSkin.Ink, 27, y, 110, 18, align: TextAlignmentOptions.Left);
+            NewText(p, row.Title, 12, row.Unlocked ? GameSkin.Value : GameSkin.Ink, 27, y, row.OnSteam ? 93 : 110, 18, align: TextAlignmentOptions.Left);
+            if (row.OnSteam) NewIcon(p, GameSkin.Trophy, 122, y + 4, 11);
             NewText(p, row.Count, 12, GameSkin.Value, 138, y, 48, 18, align: TextAlignmentOptions.Right);
         }
         if (rows.Count > Rows)
@@ -188,7 +189,7 @@ class TrackerWindow
         var shown = hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected);
         NewText(p, shown?.Description ?? "", 9, GameSkin.Soft, 12, 189, ListW - 24, 28, wrap: true);
         NewText(p, shown?.Where ?? "", 8, GameSkin.Value, 12, 217, ListW - 24, 9);
-        NewText(p, Lang.T("Clique escolhe, roda do mouse rola, F8 fecha. Estrela: tem avisos.", "Click to pick, mouse wheel scrolls, F8 closes. Star: has advice."), 7, GameSkin.Ink, 12, 226, ListW - 24, 9);
+        NewText(p, Lang.T("Clique escolhe, F8 fecha. Estrela: tem avisos. Troféu: também na Steam.", "Click to pick, F8 closes. Star: has advice. Trophy: also on Steam."), 7, GameSkin.Ink, 12, 226, ListW - 24, 9);
     }
 
     /// <summary>Linha sob o mouse (pixels, origem no topo), ou -1.</summary>

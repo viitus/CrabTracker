@@ -75,7 +75,7 @@ Na Steam, clique com o botão direito em **Everything is Crab** > **Gerenciar** 
 ## Como usar
 
 1. Aperte **F8** e clique na conquista que quer acompanhar. A roda do mouse rola a lista, e F8 fecha.
-2. A estrela marca as conquistas que têm avisos. Nas outras, a caixa mostra a descrição e o progresso.
+2. A estrela marca as conquistas que têm avisos, e o troféu azul marca as que também existem na Steam. Nas outras, a caixa mostra a descrição e o progresso.
 3. Jogue normalmente. Os avisos aparecem sozinhos. A conquista escolhida também aparece no canto do menu principal. Durante o jogo, a caixa mostra só os objetivos. Nas telas de escolher evolução e especialização, ela cresce e mostra também as condições (por exemplo, se é preciso vencer a partida) e uma lista de evoluções opcionais que ajudam.
 4. Para parar, aperte F8 e escolha **Nenhuma**.
 
