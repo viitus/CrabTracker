@@ -7,7 +7,7 @@ using Object = UnityEngine.Object;
 namespace CrabTracker.Mod;
 
 /// <summary>Head: nome de uma conquista, com o contador à direita. HeadDone e HeadLost: já concluída ou perdida nesta partida.</summary>
-enum LineKind { Head, HeadDone, HeadLost, Done, Missing, Lost, Locked, Info, Warning, Success, Option }
+enum LineKind { Head, HeadDone, HeadLost, Done, Missing, Lost, Locked, Info, Warning, Success, Option, Path }
 record BoxLine(LineKind Kind, string Text, string Count = "");
 /// <summary>Smaller: versão mais curta, usada quando esta não cabe no lugar.</summary>
 record BoxContent(IReadOnlyList<BoxLine> Lines, BoxContent? Smaller = null);
@@ -95,9 +95,11 @@ class TrackerWindow
                 LineKind.Option => ("star_icon_big", GameSkin.Ink),
                 LineKind.Warning => (null, GameSkin.Bad),
                 LineKind.Success => (null, GameSkin.Good),
+                LineKind.Path => (null, GameSkin.Soft),
                 _ => ((string?)null, GameSkin.Ink),
             };
-            var x = icon == null ? Pad : Pad + 8;
+            // O caminho fica recuado, alinhado com o nome da peça a que pertence.
+            var x = icon == null && l.Kind != LineKind.Path ? Pad : Pad + 8;
             var t = NewText(root, l.Text, 7, color, x, y, place.Width - Pad - x, 8, wrap: true);
             if (l.Kind == LineKind.Lost) t.fontStyle = FontStyles.Strikethrough;
             var h = Math.Max(8, (float)Math.Ceiling(t.GetPreferredValues(t.text, place.Width - Pad - x, 0).y));

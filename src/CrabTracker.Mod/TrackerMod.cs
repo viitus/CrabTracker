@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.1", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.2", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -367,30 +367,34 @@ public class TrackerMod : MelonMod
         var open = _tracks.Where(t => t.Open).ToList();
         var options = new List<BoxLine>();
         AddOptions(options, Several.Suggestions(advisor, open.Select(t => t.R).ToList(), run));
-        BoxContent Join(Func<Track, IEnumerable<BoxLine>> describe, BoxContent? smaller) => new(_tracks.SelectMany(describe).Concat(options).ToList(), smaller);
+        BoxContent Join(Func<Track, IEnumerable<BoxLine>> describe, BoxContent? smaller, bool extras = true) => new(_tracks.SelectMany(describe).Concat(extras ? options : new()).ToList(), smaller);
+        IEnumerable<BoxLine> Only(Track t, bool path) => t.Open ? Objectives(t, advisor, path) : new() { Summary(t) };
         IEnumerable<BoxLine> Goals(Track t, bool notes)
         {
             if (!t.Open) return new[] { Summary(t) };
-            var lines = Objectives(t, advisor);
+            var lines = Objectives(t, advisor, true);
             if (notes) AddNotes(lines, t);
             AddHarm(lines, advisor, t.R, run);
             return lines;
         }
-        return Join(t => Goals(t, true), Join(t => Goals(t, false), Join(t => t.Open ? Objectives(t, advisor) : new() { Summary(t) }, Join(t => new[] { Summary(t) }, null))));
+        // Quando falta espaço, saem primeiro as dicas e os opcionais; o que evitar e o caminho ficam o máximo possível.
+        return Join(t => Goals(t, true), Join(t => Goals(t, false), Join(t => Goals(t, false),
+            Join(t => Only(t, true), Join(t => Only(t, false), Join(t => new[] { Summary(t) }, null)), extras: false), extras: false)));
     }
 
     /// <param name="full">Falso: só os objetivos e avisos urgentes. Verdadeiro: também condições, dicas e o que ajuda.</param>
     List<BoxLine> Describe(Track t, Advisor advisor, bool full)
     {
         if (t.A.Unlocked && !full) return new() { new(LineKind.Head, t.A.Title), new(LineKind.Success, Completed) };
-        var lines = Objectives(t, advisor);
+        var lines = Objectives(t, advisor, full);
         // As condições só interessam enquanto a conquista ainda pode sair nesta partida.
         if (full && t.Open) AddDetails(lines, t, advisor, _run ?? EmptyRun);
         return lines;
     }
 
     /// <summary>Nome, contador e o que falta cumprir.</summary>
-    List<BoxLine> Objectives(Track t, Advisor advisor)
+    /// <param name="path">Mostra também o que pegar antes de cada peça que ainda não pode aparecer.</param>
+    List<BoxLine> Objectives(Track t, Advisor advisor, bool path = false)
     {
         var (a, recipe, _, wrong) = t;
         var lines = new List<BoxLine>();
@@ -408,7 +412,11 @@ public class TrackerMod : MelonMod
         else
         {
             var status = recipe.Parts.Select(p => (part: p, st: advisor.StatusOf(recipe, run, p))).ToList();
-            lines.AddRange(status.Select(x => PartLine(x.part, x.st, run)));
+            foreach (var (part, st) in status)
+            {
+                lines.Add(PartLine(part, st, run));
+                if (path && t.Open && advisor.Path(recipe, run, part) is { Count: > 0 } before) lines.Add(new(LineKind.Path, Advisor.Describe(before, _game.NameOf, _lang)));
+            }
             // Ter a evolução raramente basta: o objetivo entra na lista como mais um item a cumprir.
             var goal = Completion.Of(a.Id) is not { PartsAreAll: true };
             if (goal) lines.Add(new(a.Unlocked ? LineKind.Done : LineKind.Missing, a.Description + (progress == "" ? "" : $" ({progress})")));

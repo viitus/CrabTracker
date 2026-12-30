@@ -94,7 +94,7 @@ Com duas ou três marcadas, a caixa mostra uma linha por conquista durante o jog
 | Selo na carta | O que quer dizer |
 |---|---|
 | **NECESSÁRIA** | É uma peça da conquista. |
-| **PRÉ-REQUISITO** | Libera uma peça da conquista. |
+| **PRÉ-REQUISITO** | Libera uma peça da conquista, direto ou em mais de uma etapa. |
 | **BLOQUEIA** | Impede uma peça da conquista. Evite. |
 | **AJUDA** | Facilita, mas não é obrigatória. |
 | **ATRAPALHA** | Joga contra, sem impedir. |
@@ -103,7 +103,7 @@ Carta sem selo não interfere na conquista, até onde o mod sabe. Os selos tamb�
 
 ![Tela de especialização: Dominante bloqueia e Barbatana Caudal é necessária](docs/imagens/especializacao.jpg)
 
-A caixa no canto superior direito mostra o que você já tem e o que falta. Quando uma dica do jogo usa o mesmo lugar, a caixa encolhe e desce para baixo dela. Ela some nas telas que ocupam esse canto, como a de personagem, o códice e o fim da partida.
+A caixa no canto superior direito mostra o que você já tem e o que falta. Na escolha de evolução, se uma peça depende de outras, a linha **Antes** mostra o caminho: "Antes: Braços ou Tentáculos 3, depois Pinça". Quando uma dica do jogo usa o mesmo lugar, a caixa encolhe e desce para baixo dela. Ela some nas telas que ocupam esse canto, como a de personagem, o códice e o fim da partida.
 
 ### Antes da partida
 

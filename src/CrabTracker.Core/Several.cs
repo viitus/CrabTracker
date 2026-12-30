@@ -29,7 +29,7 @@ public static class Several
     public static IReadOnlyList<Part> Suggestions(Advisor advisor, IReadOnlyList<Recipe> recipes, RunState s)
     {
         var each = recipes.Select(r => advisor.Suggestions(r, s)).ToList();
-        bool Bad(Recipe r, Part p) => r.Parts.Any(q => q.EvolutionId == p.EvolutionId)
+        bool Bad(Recipe r, Part p) => r.Parts.Any(q => q.EvolutionId == p.EvolutionId) || advisor.Listed(r, s, p)
             || advisor.ForEvolution(r, s, p.EvolutionId).Verdict is Verdict.Blocks or Verdict.Hurts
             || p.SpecializationId is { } spec && advisor.ForSpecialization(r, s, p.EvolutionId, spec).Verdict is Verdict.Blocks or Verdict.Hurts;
         return each.SelectMany((list, k) => list.Select((part, order) => (part, order, k)))

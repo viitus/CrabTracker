@@ -94,14 +94,14 @@ With two or three picked, the box shows one line per achievement while you play,
 | Badge on the card | What it means |
 |---|---|
 | **NEEDED** | It's a piece of the achievement. |
-| **PREREQUISITE** | It unlocks a piece of the achievement. |
+| **PREREQUISITE** | It unlocks a piece of the achievement, directly or in more than one step. |
 | **BLOCKS** | It rules out a piece of the achievement. Avoid it. |
 | **HELPS** | It makes things easier, but isn't required. |
 | **HURTS** | It works against you, without ruling anything out. |
 
 A card with no badge doesn't affect the achievement, as far as the mod knows. Badges also disappear once the achievement is unlocked or no longer possible this run.
 
-The box in the top-right corner shows what you have and what's missing. When a game tooltip uses the same spot, the box shrinks and moves below it. It hides on screens that fill that corner, such as the character screen, the codex and the end of the run.
+The box in the top-right corner shows what you have and what's missing. When you choose an evolution, if a piece depends on others, the **First** line shows the way: "First: Arms or Tentacles 3, then Pincer". When a game tooltip uses the same spot, the box shrinks and moves below it. It hides on screens that fill that corner, such as the character screen, the codex and the end of the run.
 
 ### Before a run
 
