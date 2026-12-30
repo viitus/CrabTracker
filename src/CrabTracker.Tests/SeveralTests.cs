@@ -14,6 +14,13 @@ public class SeveralTests
         Assert.Equal((1, 0), Several.Worst(new[] { Fit.Required, Fit.Impossible }));
     }
 
+    [Fact]
+    public void BadgeNamesFromLongestToShortest()
+    {
+        Assert.Equal(new[] { "A, B, C", "A, B +1", "A +2" }, Several.Names(new[] { "A", "B", "C" }));
+        Assert.Equal(new[] { "A" }, Several.Names(new[] { "A" }));
+    }
+
     static EvolutionInfo Evo(string id, params string[] bans) => new(id, id, bans, Array.Empty<IReadOnlyList<Prereq>>());
     static readonly RunState Empty = new(new Dictionary<string, int>(), new Dictionary<string, string>(), new HashSet<string>());
 

@@ -21,6 +21,10 @@ public static class Several
         return null;
     }
 
+    /// <summary>Nomes para uma etiqueta, do texto mais completo ao mais curto: "A, B, C", "A, B +1", "A +2".</summary>
+    public static IReadOnlyList<string> Names(IReadOnlyList<string> titles) =>
+        Enumerable.Range(0, titles.Count).Select(cut => string.Join(", ", titles.Take(titles.Count - cut)) + (cut > 0 ? $" +{cut}" : "")).ToList();
+
     /// <summary>O que ajuda alguma sem bloquear, atrapalhar nem repetir peça de outra; primeiro o que ajuda mais conquistas.</summary>
     public static IReadOnlyList<Part> Suggestions(Advisor advisor, IReadOnlyList<Recipe> recipes, RunState s)
     {

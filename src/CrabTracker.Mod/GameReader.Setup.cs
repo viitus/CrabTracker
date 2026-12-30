@@ -14,9 +14,10 @@ namespace CrabTracker.Mod;
 enum SetupScreen { MainMenu, Pressure, Challenges, Mix, Genetics }
 record GeneticTile(string Id, Rect Screen);
 record ChallengeTile(ChallengeInfo Info, int? Tier, bool Beaten, Rect Screen);
-/// <summary>O que está na tela antes da partida. Pressure: nulo quando não se aplica. Challenges: os já escolhidos.</summary>
+/// <summary>O que está na tela antes da partida. Pressure: nulo quando não se aplica. Challenges: os já escolhidos.
+/// FreeUntil: onde começa o primeiro botão do menu principal, em pixels.</summary>
 record SetupView(SetupScreen Screen, int? Pressure, IReadOnlyList<ChallengeInfo> Challenges, bool Splicing,
-    IReadOnlyList<GeneticTile> GeneticTiles, IReadOnlyList<ChallengeTile> ChallengeTiles);
+    IReadOnlyList<GeneticTile> GeneticTiles, IReadOnlyList<ChallengeTile> ChallengeTiles, float? FreeUntil = null);
 
 /// <summary>Leitura das telas de pressão, desafio e genética.</summary>
 partial class GameReader
@@ -53,7 +54,7 @@ partial class GameReader
             return _menu._currentState switch
             {
                 EMainMenuState.MainMenu when MenuIsFree(_menu) =>
-                    new(SetupScreen.MainMenu, null, Array.Empty<ChallengeInfo>(), false, Array.Empty<GeneticTile>(), Array.Empty<ChallengeTile>()),
+                    new(SetupScreen.MainMenu, null, Array.Empty<ChallengeInfo>(), false, Array.Empty<GeneticTile>(), Array.Empty<ChallengeTile>(), FirstButtonTop(_menu)),
                 EMainMenuState.DifficultySelector when _menu._difficultySelectorScreenUI is { } d && d != null =>
                     new(SetupScreen.Pressure, (int)d._selectedDifficulty, Array.Empty<ChallengeInfo>(), false, Array.Empty<GeneticTile>(), Array.Empty<ChallengeTile>()),
                 EMainMenuState.Challenges or EMainMenuState.BonusChallenges when _menu._challengesSelectionScreenUI is { } c && c != null =>
@@ -72,6 +73,14 @@ partial class GameReader
         m.isActiveAndEnabled && !m._isWaitingOnInitialInteraction && !Il2CppWorld.UI.GenericPopupUI.IsShowing
         && !(m._settingsPanel is { } s && s != null && s.isActiveAndEnabled && (s._canvas == null || s._canvas.enabled))
         && !(m._leaveAReviewPopup is { } r && r != null && r.isActiveAndEnabled);
+
+    /// <summary>"Continuar" só existe com uma partida salva e fica acima de "Nova partida".</summary>
+    static float? FirstButtonTop(MainMenuScreenUI m)
+    {
+        foreach (var b in new[] { m._continueRunButton, m._startRunButton })
+            if (b != null && b.gameObject.activeInHierarchy && ScreenRect(b) is { } r) return r.yMin;
+        return null;
+    }
 
     SetupView? ReadGenetics(GeneticsManagerUI? ui)
     {

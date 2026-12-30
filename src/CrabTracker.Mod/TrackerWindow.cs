@@ -17,9 +17,14 @@ record ListRow(string? Id, string Title, string Description, string Where, strin
 enum BadgeStyle { Good, Hint, Help, Hurt, Bad }
 /// <summary>Onde o selo encosta: borda de baixo da carta, borda de cima da especialização ou topo de um quadro pequeno.</summary>
 enum BadgePlace { CardBottom, CardTop, Tile }
-record Badge(string Key, Rect Screen, BadgePlace Place, BadgeStyle Style, string Text);
-/// <summary>Left negativo conta a partir da borda direita da tela. Bottom: até onde a lista opcional pode descer. Tight: sem folga entre as linhas e a borda.</summary>
-record BoxPlace(float Left, float Top, float Width, float Bottom = 270, bool Tight = false);
+/// <summary>Texts: do mais completo ao mais curto; aparece o primeiro que cabe.</summary>
+record Badge(string Key, Rect Screen, BadgePlace Place, BadgeStyle Style, params string[] Texts)
+{
+    public string Text => Texts[0];
+}
+/// <summary>Left negativo conta a partir da borda direita da tela. Bottom: até onde a lista opcional pode descer. Tight: sem folga entre as linhas e a borda.
+/// MustFit: some se nem a versão mais curta couber.</summary>
+record BoxPlace(float Left, float Top, float Width, float Bottom = 270, bool Tight = false, bool MustFit = false);
 
 /// <summary>
 /// Desenha a caixa, a lista e os selos com os recursos do jogo. Não decide nada sobre a partida.
@@ -33,6 +38,7 @@ class TrackerWindow
     readonly GameSkin _skin;
     GameObject? _hudRoot, _listRoot, _box, _panel;
     readonly List<GameObject> _badgeObjects = new();
+    bool _boxFits;
     string _boxKey = "", _badgeKey = "", _listKey = "";
     int _scroll;
     public Lang Lang { get; set; } = Lang.En;
@@ -42,15 +48,21 @@ class TrackerWindow
     static float K => Math.Min(Screen.width / 480f, Screen.height / 270f);
     static float W => Screen.width / K;
     static float H => Screen.height / K;
+    public static float ToUnits(float pixels) => pixels / K;
+    /// <summary>Área que a caixa pode ocupar nesse lugar, em pixels.</summary>
+    public static Rect ScreenArea(BoxPlace p) => new((p.Left < 0 ? W + p.Left - p.Width : p.Left) * K, p.Top * K, p.Width * K, (p.Bottom - p.Top) * K);
 
     // ---------- caixa ----------
     public void ShowBox(BoxContent? c, BoxPlace place)
     {
         if (c == null) { if (_box != null) _box.SetActive(false); return; }
         var key = $"{_skin.Version}|{place}|{W}|{string.Join("|", c.Lines)}";
-        if (_box != null && key == _boxKey) { _box.SetActive(true); return; }
+        if (_box != null && key == _boxKey) { _box.SetActive(_boxFits); return; }
         _boxKey = key;
-        while (!DrawBox(c, place) && c.Smaller != null) c = c.Smaller;
+        bool fits;
+        while (!(fits = DrawBox(c, place)) && c.Smaller != null) c = c.Smaller;
+        _boxFits = fits || !place.MustFit;
+        _box!.SetActive(_boxFits);
     }
 
     /// <summary>Falso se o conteúdo passou do limite do lugar.</summary>
@@ -167,7 +179,11 @@ class TrackerWindow
         // Laranja claro: a etiqueta laranja do jogo já é a de BLOQUEIA e IMPOSSÍVEL.
         if (b.Style == BadgeStyle.Hurt) img.color *= GameSkin.HurtTint;
         var t = NewText(img.transform, b.Text, size, GameSkin.Ink, x, 0, 100, h, align: TextAlignmentOptions.Left);
-        var w = Math.Min(120, (float)Math.Ceiling(t.GetPreferredValues(t.text).x));
+        // A carta de evolução tem 194 de largura e a de especialização, 175; a etiqueta fica deslocada do centro.
+        float Width(string s) => (float)Math.Ceiling(t.GetPreferredValues(s).x);
+        float max = (b.Place == BadgePlace.CardBottom ? 154 : 130) - x;
+        t.text = b.Texts.FirstOrDefault(s => Width(s) <= max) ?? b.Texts[^1];
+        var w = Math.Min(max, Width(t.text));
         t.rectTransform.sizeDelta = new(w + 1, h);
         img.rectTransform.sizeDelta = new(x + w + 4, h);
         if (!tile && icon != null) NewIcon(img.transform, icon, 2, 1, 8);

@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.0", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.1", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -44,6 +44,7 @@ public class TrackerMod : MelonMod
     public override void OnInitializeMelon()
     {
         _skin = new(LoggerInstance.Msg);
+        _game.LiveFailed = LoggerInstance.Error;
         _ui = new(_skin);
         _settings = Settings.Load(SettingsPath);
         _recipes = RecipeStore.Load(Path.Combine(Dir, "recipes.json"), LoggerInstance.Warning)
@@ -107,22 +108,37 @@ public class TrackerMod : MelonMod
     BoxPlace ChoiceBox => RunBox with { Width = 112, Bottom = 173 };
     /// <summary>Na especialização não há esses botões: o limite é o de pular.</summary>
     BoxPlace SpecializationBox => ChoiceBox with { Bottom = 220 };
+    /// <summary>Nos pontos de interesse o lado direito fica livre até embaixo.</summary>
+    BoxPlace PoiBox => ChoiceBox with { Bottom = 250 };
+    /// <summary>Na pausa, entre o botão de relato e os dados da partida.</summary>
+    BoxPlace PauseBox => ChoiceBox with { Top = Math.Max(_settings.BoxTop, 40), Bottom = 184 };
 
     void DrawBox()
     {
         if (_listOpen || !_skin.Ready()) { _ui.ShowBox(null, RunBox); return; }
         if (_setup == null)
         {
-            var choosing = GameReader.IsChoosing;
-            var content = _run != null && _game.BoxFits() ? choosing ? _fullContent : _content : null;
-            _ui.ShowBox(content, !choosing ? RunBox : GameReader.IsChoosingSpecialization ? SpecializationBox : ChoiceBox);
+            var screen = _run == null ? RunScreen.Full : _game.ReadRunScreen();
+            var free = screen switch
+            {
+                RunScreen.Evolution => ChoiceBox,
+                RunScreen.Specialization => SpecializationBox,
+                RunScreen.Poi => PoiBox,
+                RunScreen.Paused => PauseBox,
+                _ => RunBox,
+            };
+            if (screen is RunScreen.Full or RunScreen.Playing) { _ui.ShowBox(screen == RunScreen.Full ? null : _content, free); return; }
+            // As dicas do jogo abrem no mesmo canto: a caixa curta desce para baixo delas, se couber.
+            if (_game.TooltipsBottom(TrackerWindow.ScreenArea(free)) is { } bottom)
+                _ui.ShowBox(_content, RunBox with { Top = (float)Math.Ceiling(TrackerWindow.ToUnits(bottom)) + 3, Bottom = free.Bottom, MustFit = true });
+            else _ui.ShowBox(_fullContent, free);
             return;
         }
         // Áreas livres de cada tela, em unidades da interface do jogo.
         var place = _setup.Screen switch
         {
-            // Acima dos botões, mesmo com "Continuar" na tela, e à esquerda do logotipo.
-            SetupScreen.MainMenu => new BoxPlace(4, 4, 150, 105),
+            // Acima dos botões e à esquerda do logotipo.
+            SetupScreen.MainMenu => new BoxPlace(4, 4, 150, _setup.FreeUntil is { } y ? (float)Math.Floor(TrackerWindow.ToUnits(y)) - 1 : 60),
             SetupScreen.Pressure => new BoxPlace(-12, 46, 104, 230),
             // Os vistos dos quadros de cima começam logo abaixo.
             SetupScreen.Challenges => new BoxPlace(3, 1, 164, Tight: true),
@@ -139,7 +155,7 @@ public class TrackerMod : MelonMod
         BoxContent content;
         // Entre a borda e os quadros dos desafios só cabe uma linha além do nome.
         if (several && v.Screen == SetupScreen.Challenges) content = SetupInOneLine(v);
-        else if (!several) content = new(SetupLines(_tracks[0], v, true));
+        else if (!several) content = new(SetupLines(_tracks[0], v, true), v.Screen == SetupScreen.MainMenu ? new(SetupLines(_tracks[0], v, false)) : null);
         else content = new(_tracks.SelectMany(t => SetupLines(t, v, true)).ToList(),
             new(_tracks.SelectMany(t => SetupLines(t, v, false)).ToList(), new(_tracks.Select(Summary).Concat(WorstFit(v) is { } w ? new[] { w.Line with { Text = $"{w.Title}: {w.Line.Text}" } } : Array.Empty<BoxLine>()).ToList())));
         var log = $"{v.Screen}: {string.Join(" | ", content.Lines.Select(l => l.Text))}"
@@ -150,7 +166,15 @@ public class TrackerMod : MelonMod
     }
 
     string Completed => _lang.T("Conquista concluída!", "Achievement completed!");
-    static string Progress(AchievementInfo a) => a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "";
+
+    /// <summary>O número do objetivo: ao vivo quando o jogo o guarda; senão, o progresso da própria conquista. Vazio se não há nenhum.</summary>
+    string Progress(AchievementInfo a, Recipe? r = null)
+    {
+        if (a.Unlocked) return "";
+        if (_game.ReadLive(a.Id, _lang) is { } live) return live;
+        if (r?.Affinity != null && _game.ReadAffinity(r.Affinity) is { } points) return $"{points}/{r.AffinityGoal}";
+        return a.Needed > 1 ? $"{a.Progress}/{a.Needed}" : "";
+    }
 
     /// <param name="full">Falso: só a exigência e os avisos sobre a opção na tela.</param>
     List<BoxLine> SetupLines(Track t, SetupView v, bool full)
@@ -158,7 +182,7 @@ public class TrackerMod : MelonMod
         var (a, r, _, _) = t;
         var several = _tracks.Count > 1;
         var menu = v.Screen == SetupScreen.MainMenu;
-        var lines = new List<BoxLine> { new(LineKind.Head, a.Title, menu ? Progress(a) : "") };
+        var lines = new List<BoxLine> { new(LineKind.Head, a.Title, menu ? Progress(a, r) : "") };
         // Já concluída: as exigências de antes da partida não interessam mais.
         if (a.Unlocked && several) return new() { Summary(t) };
         if (a.Unlocked && !menu) return new() { lines[0], new(LineKind.Success, Completed) };
@@ -249,7 +273,7 @@ public class TrackerMod : MelonMod
         _rows = new() { new(null, _lang.T("Nenhuma", "None"), _lang.T("Não acompanhar nenhuma conquista.", "Don't track any achievement."), "", "", false, false, false) };
         _rows.AddRange(all.OrderBy(a => a.Unlocked).ThenByDescending(a => _recipes.ContainsKey(a.Id))
             .Select(a => new ListRow(a.Id, a.Title, a.Description, _setupAdvisor?.Where(new(a.Id, "", "", Array.Empty<Part>()) { Modes = a.Modes }) ?? "",
-                a.Needed > 1 && !a.Unlocked ? $"{a.Progress}/{a.Needed}" : "", _recipes.ContainsKey(a.Id), a.Unlocked, a.OnSteam)));
+                Progress(a), _recipes.ContainsKey(a.Id), a.Unlocked, a.OnSteam)));
         MarkClashes();
         _listOpen = true;
         _ui.OpenList(_rows.FindIndex(r => r.Id == Selected.FirstOrDefault()));
@@ -308,7 +332,7 @@ public class TrackerMod : MelonMod
         _content = _tracks.Count switch
         {
             0 => null,
-            1 => new(Describe(_tracks[0], _advisor, false)),
+            1 => Describe(_tracks[0], _advisor, false) is var l ? new(l, new(l.Take(1).ToList())) : null,
             _ => new(_tracks.Select(Summary).ToList()),
         };
         _fullContent = _tracks.Count switch
@@ -317,17 +341,24 @@ public class TrackerMod : MelonMod
             1 => new(Describe(_tracks[0], _advisor, true)),
             _ => DescribeSeveral(_advisor),
         };
-        var log = _run == null || _fullContent == null ? "" : string.Join(" | ", _fullContent.Lines.Where(l => l.Kind != LineKind.Option).Select(l => l.Text));
-        if (log != _lastBoxLog && log != "") LoggerInstance.Msg("Card completo: " + log);
+        var log = _run == null || _fullContent == null ? "" : string.Join(" | ", _fullContent.Lines.Where(l => l.Kind != LineKind.Option).Select(l => l.Count == "" ? l.Text : $"{l.Text} [{l.Count}]"));
+        // Os contadores mudam a toda hora: quando só o número mudou, basta uma linha de vez em quando.
+        var now = Time.realtimeSinceStartup;
+        if (log == _lastBoxLog || log != "" && WithoutNumbers(log) == WithoutNumbers(_lastBoxLog) && now < _nextBoxLog) return;
+        if (log != "") LoggerInstance.Msg("Card completo: " + log);
         _lastBoxLog = log;
+        _nextBoxLog = now + 20;
     }
+
+    static string WithoutNumbers(string s) => string.Concat(s.Where(c => !char.IsDigit(c)));
+    float _nextBoxLog;
 
     /// <summary>Uma linha: o nome e o contador, ou o que aconteceu com a conquista.</summary>
     BoxLine Summary(Track t) =>
         t.A.Unlocked ? new(LineKind.HeadDone, t.A.Title, _lang.T("concluída", "done"))
         : t.Wrong != null ? new(LineKind.HeadLost, t.A.Title, _lang.T("não vale", "wrong mode"))
         : !t.Open ? new(LineKind.HeadLost, t.A.Title, _lang.T("perdida", "lost"))
-        : new(LineKind.Head, t.A.Title, _run == null ? Progress(t.A) : Objectives(t, _advisor!)[0].Count);
+        : new(LineKind.Head, t.A.Title, Progress(t.A, t.R) is var p && (p != "" || _run == null) ? p : Objectives(t, _advisor!)[0].Count);
 
     /// <summary>Várias na escolha de evolução: os objetivos de cada uma e, no fim, o que ajuda sem atrapalhar as outras.</summary>
     BoxContent DescribeSeveral(Advisor advisor)
@@ -368,11 +399,11 @@ public class TrackerMod : MelonMod
         else if (wrong != null) lines.Add(new(LineKind.Warning, wrong));
 
         string count;
-        var progress = Progress(a);
+        var progress = Progress(a, recipe);
         if (recipe.Parts.Count == 0)
         {
             lines.Add(new(LineKind.Info, a.Description));
-            count = recipe.Affinity != null && _game.ReadAffinity(recipe.Affinity) is { } points ? $"{points}/{recipe.AffinityGoal}" : progress;
+            count = progress;
         }
         else
         {
@@ -468,7 +499,8 @@ public class TrackerMod : MelonMod
                 var all = open.Select(t => c.SpecializationId == null
                     ? _advisor.ForEvolution(t.R, _run, c.EvolutionId, c.Rarity)
                     : _advisor.ForSpecialization(t.R, _run, c.EvolutionId, c.SpecializationId)).ToList();
-                if (Several.Worst(all.Select(x => x.Verdict).ToList()) is { } w) badges.Add(CardBadge(c, open[w.Index], all[w.Index], w.Others));
+                if (Several.Worst(all.Select(x => x.Verdict).ToList()) is { } w)
+                    badges.Add(CardBadge(c, open[w.Index], all[w.Index], open.Where((_, i) => all[i].Verdict == all[w.Index].Verdict).Select(t => t.A.Title).ToList()));
             }
         _ui.ShowBadges(badges);
         var log = string.Join("; ", badges.Select(b => $"{b.Key} = {b.Text}"));
@@ -476,7 +508,7 @@ public class TrackerMod : MelonMod
         _lastBadgeLog = log;
     }
 
-    Badge CardBadge(CardView c, Track t, Advice advice, int others)
+    Badge CardBadge(CardView c, Track t, Advice advice, IReadOnlyList<string> titles)
     {
         var target = advice.AffectedEvolutionId is { } id ? _game.NameOf(id) : "";
         // Outra especialização da mesma evolução: o que se perde é a especialização, não a evolução.
@@ -484,17 +516,18 @@ public class TrackerMod : MelonMod
             && t.R.Parts.FirstOrDefault(p => p.EvolutionId == c.EvolutionId)?.SpecializationId is { } wanted) target = _game.SpecName(wanted);
         // Com várias conquistas, importa saber de qual delas é o aviso.
         var several = _tracks.Count > 1;
-        if (several) target = t.A.Title + Plus(others);
-        var suffix = several ? ": " + target : "";
-        var (style, text) = advice.Verdict switch
+        var suffix = several ? ": " : "";
+        var (style, word) = advice.Verdict switch
         {
             Verdict.Needed => (BadgeStyle.Good, _lang.T("NECESSÁRIA", "NEEDED") + suffix),
-            Verdict.Prerequisite => (BadgeStyle.Hint, _lang.T("PRÉ-REQUISITO: ", "PREREQUISITE: ") + target),
+            Verdict.Prerequisite => (BadgeStyle.Hint, _lang.T("PRÉ-REQUISITO: ", "PREREQUISITE: ")),
             Verdict.Helps => (BadgeStyle.Help, _lang.T("AJUDA", "HELPS") + suffix),
             Verdict.Hurts => (BadgeStyle.Hurt, _lang.T("ATRAPALHA", "HURTS") + suffix),
-            _ => (BadgeStyle.Bad, _lang.T("BLOQUEIA", "BLOCKS") + (several ? ": " : " ") + target),
+            _ => (BadgeStyle.Bad, _lang.T("BLOQUEIA", "BLOCKS") + (several ? ": " : " ")),
         };
-        return new($"{c.EvolutionId}[{c.SpecializationId}]", c.Screen, c.SpecializationId == null ? BadgePlace.CardBottom : BadgePlace.CardTop, style, text);
+        var texts = several ? Several.Names(titles).Select(n => word + n).ToArray()
+            : new[] { advice.Verdict is Verdict.Prerequisite or Verdict.Blocks ? word + target : word };
+        return new($"{c.EvolutionId}[{c.SpecializationId}]", c.Screen, c.SpecializationId == null ? BadgePlace.CardBottom : BadgePlace.CardTop, style, texts);
     }
 
     Badge TileBadge(string key, Rect screen, Fit fit)

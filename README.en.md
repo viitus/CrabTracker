@@ -76,14 +76,16 @@ In Steam, right-click **Everything is Crab** > **Manage** > **Browse local files
 
 1. Press **F8** and click the achievement you want to track. Click it again to remove it. The mouse wheel scrolls the list, and F8 closes it.
 2. A star marks achievements that have advice, and a blue trophy marks the ones that also exist on Steam. For the others, the box shows the description and progress.
-3. Play as usual. The advice appears by itself. The chosen achievement also shows in the corner of the main menu. While you play, the box only shows the goals. On the evolution and specialization screens it grows to also show the conditions (for example, whether you need to win the run) and a list of optional evolutions that help.
+3. Play as usual. The advice appears by itself. The chosen achievement also shows in the corner of the main menu. While you play, the box only shows the goals. On the pause screen, at points of interest (such as the Oasis) and on the evolution and specialization screens it grows to also show the conditions (for example, whether you need to win the run) and a list of optional evolutions that help.
 4. To stop, press F8 and choose **None**.
 
 ### Several achievements at once
 
 You can pick **up to 3** achievements to try in the same run. The ones that can't go together are greyed out in the list and can't be picked. Hover to see why, for example: "Conflicts with Zen: one needs you to deal damage and the other forbids it". If one only makes the other harder, the mod warns you and lets you decide.
 
-With two or three picked, the box shows one line per achievement while you play, and each one's goals when you choose an evolution. A card's badge shows the most serious advice and the achievement's name, such as **HURTS: Zen**. A "+1" means another achievement has the same advice.
+The counter next to the name follows the goal live, starting from zero: charmed Turtoids (0/10), different mushrooms, Size, Dodge, damage this run and more. When an achievement has a limit, it is shown too, such as **85%, max 50%**. Some goals have no number in the game and show no counter.
+
+With two or three picked, the box shows one line per achievement while you play, and each one's goals when you choose an evolution. A card's badge shows the most serious advice and the achievement's name, such as **HURTS: Zen**. If the advice applies to more than one, the names are shown together, such as **HELPS: Zen, Frens**. When they do not all fit, a "+1" counts the missing ones.
 
 ![Achievement list opened with F8](docs/imagens/list-en.jpg)
 
@@ -99,7 +101,7 @@ With two or three picked, the box shows one line per achievement while you play,
 
 A card with no badge doesn't affect the achievement, as far as the mod knows. Badges also disappear once the achievement is unlocked or no longer possible this run.
 
-The box in the top-right corner shows what you have and what's missing. It hides when a game tooltip uses the same spot.
+The box in the top-right corner shows what you have and what's missing. When a game tooltip uses the same spot, the box shrinks and moves below it. It hides on screens that fill that corner, such as the character screen, the codex and the end of the run.
 
 ### Before a run
 

@@ -17,6 +17,9 @@ namespace CrabTracker.Mod;
 record AchievementInfo(string Id, string Title, string Description, bool Unlocked, int Progress, int Needed, Modes Modes, bool OnSteam);
 record CardView(string EvolutionId, string? SpecializationId, Rect Screen, int? Rarity = null);
 
+/// <summary>Full: outra tela do jogo ocupa o lugar da caixa.</summary>
+enum RunScreen { Full, Playing, Evolution, Specialization, Poi, Paused }
+
 /// <summary>Único ponto que conversa com as classes do jogo. Só lê.</summary>
 partial class GameReader
 {
@@ -170,30 +173,42 @@ partial class GameReader
         return new(id.ToString(), a.Title ?? id.ToString(), (a.Description ?? "").Trim(), m.IsUnlocked(id), m.GetProgress(id), m.GetProgressNeeded(id), (Modes)(int)a._unlockMode, a._isPlatformAchievement);
     }
 
-    /// <summary>A tela de escolher evolução ou especialização está aberta.</summary>
-    public static bool IsChoosing => IsChoosingSpecialization || WorldGuiManager.Instance is { } g && g != null && g.IsShowingEvolutionPickerScreen;
-    public static bool IsChoosingSpecialization => WorldGuiManager.Instance is { } g && g != null && g.IsShowingSpecializationPickerUI;
-
-    /// <summary>Falso quando outra tela do jogo ocupa o lugar da caixa (canto superior direito).</summary>
-    public bool BoxFits()
+    /// <summary>
+    /// Tela aberta na partida, do ponto de vista da caixa. Personagem, códice, troca de teclas, fim e progresso
+    /// ocupam a tela até a borda direita: neles não há lugar.
+    /// </summary>
+    public RunScreen ReadRunScreen()
     {
         var g = WorldGuiManager.Instance;
-        if (g == null || g.IsPauseOrCharacterScreenOrCodexOpen || g.IsEndScreenOpen || g.IsShowingPoiScreen
-            || g.IsShowingGeneticsScreen || g.IsShowingProgressScreen) return false;
-        if (!IsChoosing) return true;
-        foreach (var p in new[] { g.EvolutionPickerUI, g.EvolutionPickerUI_Touch })
-            if (p != null && IsOn(p._secondaryStatsPopup)) return false;
-        return !TooltipAtRight();
+        if (g == null || g.IsShowingCharacterScreen || g.IsShowingCodex || g.IsEndScreenOpen
+            || g.IsShowingGeneticsScreen || g.IsShowingProgressScreen) return RunScreen.Full;
+        if (_pause == null && g.PauseScreen != null) _pause = g.PauseScreen.GetComponent<Il2CppWorld.UI.PauseScreenUI>();
+        // O formulário de relato (F1) fecha a pausa e abre por cima de tudo.
+        if (_pause != null && _pause._listeningToBugReport) return RunScreen.Full;
+        if (g.IsShowingPauseScreen)
+            // Com o mouse na câmera, a pausa fica transparente para fotografar a criatura: a caixa não pode sair na foto.
+            return g.IsInputRebindigOpen || Il2CppWorld.UI.GenericPopupUI.IsShowing
+                || _pause != null && _pause._contentCanvasGroup is { } c && c != null && c.alpha < 0.5f ? RunScreen.Full : RunScreen.Paused;
+        if (g.IsShowingSpecializationPickerUI || g.IsShowingEvolutionPickerScreen)
+            foreach (var p in new[] { g.EvolutionPickerUI, g.EvolutionPickerUI_Touch })
+                if (p != null && IsOn(p._secondaryStatsPopup)) return RunScreen.Full;
+        if (g.IsShowingSpecializationPickerUI) return RunScreen.Specialization;
+        // A votação da Twitch usa o mesmo canto.
+        if (g.IsShowingPoiScreen)
+            return g.PoiChoicePickerUI is { } poi && poi != null && poi._twitchPollCountdownUI is { } poll && poll != null && poll.isActiveAndEnabled ? RunScreen.Full : RunScreen.Poi;
+        return g.IsShowingEvolutionPickerScreen ? RunScreen.Evolution : RunScreen.Playing;
     }
+    Il2CppWorld.UI.PauseScreenUI? _pause;
 
-    /// <summary>As dicas das cartas abrem no mesmo canto; a caixa cede o lugar a elas.</summary>
-    bool TooltipAtRight()
+    /// <summary>Até onde descem as dicas do jogo abertas dentro da área dada, em pixels; nulo sem nenhuma.</summary>
+    public float? TooltipsBottom(Rect area)
     {
         if (_tooltips.Count == 0 || _tooltips[0] == null)
             _tooltips = UnityEngine.Object.FindObjectsOfType<Il2CppWorld.UI.GenericTooltip>(true).ToList();
+        float? bottom = null;
         foreach (var t in _tooltips)
-            if (t != null && t.isActiveAndEnabled && ScreenRect(t) is { } r && r.xMax > Screen.width * 0.76f && r.yMin < Screen.height * 0.4f && r.xMin < Screen.width) return true;
-        return false;
+            if (t != null && t.isActiveAndEnabled && ScreenRect(t) is { } r && r.Overlaps(area)) bottom = Math.Max(bottom ?? 0, r.yMax);
+        return bottom;
     }
     List<Il2CppWorld.UI.GenericTooltip> _tooltips = new();
 

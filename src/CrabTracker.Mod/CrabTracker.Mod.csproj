@@ -5,6 +5,7 @@
     <AssemblyName>CrabTracker</AssemblyName>
     <RootNamespace>CrabTracker.Mod</RootNamespace>
     <NoWarn>$(NoWarn);MSB3277;CS8632</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
     <!-- Core compilado junto: um único DLL para instalar -->

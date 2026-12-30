@@ -76,14 +76,16 @@ Na Steam, clique com o botão direito em **Everything is Crab** > **Gerenciar** 
 
 1. Aperte **F8** e clique na conquista que quer acompanhar. Clique de novo para desmarcar. A roda do mouse rola a lista, e F8 fecha.
 2. A estrela marca as conquistas que têm avisos, e o troféu azul marca as que também existem na Steam. Nas outras, a caixa mostra a descrição e o progresso.
-3. Jogue normalmente. Os avisos aparecem sozinhos. A conquista escolhida também aparece no canto do menu principal. Durante o jogo, a caixa mostra só os objetivos. Nas telas de escolher evolução e especialização, ela cresce e mostra também as condições (por exemplo, se é preciso vencer a partida) e uma lista de evoluções opcionais que ajudam.
+3. Jogue normalmente. Os avisos aparecem sozinhos. A conquista escolhida também aparece no canto do menu principal. Durante o jogo, a caixa mostra só os objetivos. Na pausa, nos pontos de interesse (como o Oásis) e nas telas de escolher evolução e especialização, ela cresce e mostra também as condições (por exemplo, se é preciso vencer a partida) e uma lista de evoluções opcionais que ajudam.
 4. Para parar, aperte F8 e escolha **Nenhuma**.
 
 ### Várias conquistas ao mesmo tempo
 
 Você pode marcar **até 3** conquistas para tentar na mesma partida. As que não cabem juntas ficam apagadas na lista e não podem ser marcadas. Passe o mouse para ver o motivo, por exemplo: "Conflita com Zen: uma pede causar dano e a outra proíbe". Se uma só dificulta a outra, o mod avisa e deixa você escolher.
 
-Com duas ou três marcadas, a caixa mostra uma linha por conquista durante o jogo e os objetivos de cada uma na escolha de evolução. O selo da carta mostra o aviso mais grave e o nome da conquista, como **BLOQUEIA: Tubarããão!**. Um "+1" quer dizer que outra conquista tem o mesmo aviso.
+O contador ao lado do nome acompanha o objetivo ao vivo, começando do zero: Cascoferas encantadas (0/10), cogumelos diferentes, Tamanho, Esquiva, dano da partida e outros. Quando a conquista tem um limite, ele aparece junto, como **85%, máx. 50%**. Alguns objetivos não têm número no jogo e ficam sem contador.
+
+Com duas ou três marcadas, a caixa mostra uma linha por conquista durante o jogo e os objetivos de cada uma na escolha de evolução. O selo da carta mostra o aviso mais grave e o nome da conquista, como **BLOQUEIA: Tubarããão!**. Se o aviso vale para mais de uma, os nomes aparecem juntos, como **AJUDA: Amo tartarugas, Rebelde**. Quando não cabem todos, um "+1" conta os que faltam.
 
 ![Lista de conquistas aberta com a tecla F8](docs/imagens/lista.jpg)
 
@@ -101,7 +103,7 @@ Carta sem selo não interfere na conquista, até onde o mod sabe. Os selos tamb�
 
 ![Tela de especialização: Dominante bloqueia e Barbatana Caudal é necessária](docs/imagens/especializacao.jpg)
 
-A caixa no canto superior direito mostra o que você já tem e o que falta. Ela some quando uma dica do jogo usa o mesmo lugar.
+A caixa no canto superior direito mostra o que você já tem e o que falta. Quando uma dica do jogo usa o mesmo lugar, a caixa encolhe e desce para baixo dela. Ela some nas telas que ocupam esse canto, como a de personagem, o códice e o fim da partida.
 
 ### Antes da partida
 
