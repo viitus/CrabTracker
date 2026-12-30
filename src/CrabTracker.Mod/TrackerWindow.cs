@@ -36,11 +36,13 @@ class TrackerWindow
     const float ListW = 211, ListH = 240, Pad = 5;
 
     readonly GameSkin _skin;
-    GameObject? _hudRoot, _listRoot, _box, _panel;
+    GameObject? _hudRoot, _listRoot, _box, _panel, _card, _chosen;
     readonly List<GameObject> _badgeObjects = new();
     bool _boxFits;
-    string _boxKey = "", _badgeKey = "", _listKey = "";
+    string _boxKey = "", _badgeKey = "", _listKey = "", _cardKey = "", _chosenKey = "";
     int _scroll;
+    /// <summary>Ponto da alça que o mouse segura; nulo quando não está arrastando.</summary>
+    float? _grab;
     public Lang Lang { get; set; } = Lang.En;
 
     public TrackerWindow(GameSkin skin) => _skin = skin;
@@ -66,12 +68,14 @@ class TrackerWindow
     }
 
     /// <summary>Falso se o conteúdo passou do limite do lugar.</summary>
-    bool DrawBox(BoxContent c, BoxPlace place)
+    bool DrawBox(BoxContent c, BoxPlace place) => Draw(c, place, HudRoot(), ref _box);
+
+    bool Draw(BoxContent c, BoxPlace place, Transform parent, ref GameObject? box)
     {
-        Destroy(ref _box);
-        var img = NewImage(HudRoot(), "Caixa", "tooltip_box_taller", place.Left < 0 ? W + place.Left - place.Width : place.Left, place.Top, place.Width, 20);
-        _box = img.gameObject;
-        var root = _box.transform;
+        Destroy(ref box);
+        var img = NewImage(parent, "Caixa", "tooltip_box_taller", place.Left < 0 ? W + place.Left - place.Width : place.Left, place.Top, place.Width, 20);
+        box = img.gameObject;
+        var root = box.transform;
         var inner = place.Width - 2 * Pad;
         float y = Pad;
         bool fits = true, anyOption = false;
@@ -197,15 +201,51 @@ class TrackerWindow
     {
         _scroll = Math.Max(0, selectedIndex - Rows / 2);
         _listKey = "";
+        _grab = null;
         ListRoot().SetActive(true);
     }
 
-    public void CloseList() { if (_listRoot != null) _listRoot.SetActive(false); }
+    public void CloseList() { ShowCards(null, null); if (_listRoot != null) _listRoot.SetActive(false); }
+
+    /// <summary>Dos dois lados da lista, na mesma altura dela.</summary>
+    static BoxPlace CardPlace => new(PanelX + ListW + 6, PanelY, 112, PanelY + ListH);
+    static BoxPlace ChosenPlace => CardPlace with { Left = PanelX - 6 - 112 };
+
+    /// <summary>À esquerda, as conquistas marcadas; à direita, a que está sob o mouse. Nulo tira da tela.</summary>
+    public void ShowCards(BoxContent? chosen, BoxContent? hovered)
+    {
+        ShowCard(chosen, ChosenPlace, ref _chosen, ref _chosenKey);
+        ShowCard(hovered, CardPlace, ref _card, ref _cardKey);
+    }
+
+    void ShowCard(BoxContent? c, BoxPlace place, ref GameObject? card, ref string lastKey)
+    {
+        if (c == null) { Destroy(ref card); return; }
+        var key = $"{_skin.Version}|{place}|{string.Join("|", c.Lines)}";
+        if (card != null && key == lastKey) return;
+        lastKey = key;
+        while (!Draw(c, place, ListRoot().transform, ref card) && c.Smaller != null) c = c.Smaller;
+    }
 
     public void Scroll(float delta, int count)
     {
         if (delta != 0) _scroll -= Math.Sign(delta) * 2;
         _scroll = Math.Clamp(_scroll, 0, Math.Max(0, count - Rows));
+    }
+
+    const float BarX = 193, BarY = 30;
+    static ScrollBar Bar(int count) => new(Rows * RowStep - 2, Rows, count);
+
+    /// <summary>Arrasta a barra de rolagem. Verdadeiro enquanto o mouse a segura, mesmo que ele saia de cima dela.</summary>
+    public bool Drag(bool pressed, bool held, int count, Vector2 mousePx)
+    {
+        float x = mousePx.x / K - PanelX - BarX, y = mousePx.y / K - PanelY - BarY;
+        if (!held || count <= Rows) _grab = null;
+        // Um pouco mais larga que o desenho, para ser fácil de pegar.
+        else if (pressed && x >= -2 && x <= 13 && y >= 0 && y <= Bar(count).Track) _grab = Bar(count).GrabAt(y, _scroll);
+        if (_grab is not { } grab) return false;
+        _scroll = Bar(count).ScrollAt(y - grab);
+        return true;
     }
 
     public void ShowList(IReadOnlyList<ListRow> rows, IReadOnlyList<string> selected, Vector2 mousePx)
@@ -239,10 +279,9 @@ class TrackerWindow
         }
         if (rows.Count > Rows)
         {
-            const float track = Rows * RowStep - 2;
-            NewImage(p, "Trilho", "slider_bar_box", 193, 30, 10, track);
-            var h = Math.Max(16, track * Rows / rows.Count);
-            NewImage(p, "Alca", "slider_bar", 194, 30 + (track - h) * _scroll / (rows.Count - Rows), 8, h);
+            var bar = Bar(rows.Count);
+            NewImage(p, "Trilho", "slider_bar_box", BarX, BarY, 10, bar.Track);
+            NewImage(p, "Alca", "slider_bar", BarX + 1, BarY + bar.TopOf(_scroll), 8, bar.Handle);
         }
         var shown = hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected.FirstOrDefault());
         NewText(p, shown?.Description ?? "", 9, GameSkin.Soft, 12, 189, ListW - 24, 28, wrap: true);

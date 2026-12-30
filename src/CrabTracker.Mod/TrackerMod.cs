@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.2", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.3", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -69,14 +69,19 @@ public class TrackerMod : MelonMod
         _tracks = new();
         foreach (var id in Selected)
         {
-            if (_game.ReadAchievement(id) is not { } a) continue;
-            var r = RecipeOf(a);
-            var wrong = _run == null ? null : _setupAdvisor!.WrongMode(r, GameReader.CurrentMode, GameReader.CurrentPressure);
-            _tracks.Add(new(a, r, !a.Unlocked && wrong == null && !(_run != null && _advisor!.IsLost(r, _run)), wrong));
+            if (_game.ReadAchievement(id) is { } a) _tracks.Add(TrackOf(a));
         }
         var log = string.Join(", ", _tracks.Select(t => $"{t.A.Id} (vale em {t.A.Modes})"));
         if (log != _lastTrackLog) LoggerInstance.Msg("Acompanhando: " + (log == "" ? "nada" : log));
         _lastTrackLog = log;
+    }
+
+    /// <summary>Só depois de o catálogo carregar.</summary>
+    Track TrackOf(AchievementInfo a)
+    {
+        var r = RecipeOf(a);
+        var wrong = _run == null ? null : _setupAdvisor!.WrongMode(r, GameReader.CurrentMode, GameReader.CurrentPressure);
+        return new(a, r, !a.Unlocked && wrong == null && !(_run != null && _advisor!.IsLost(r, _run)), wrong);
     }
 
     public override void OnSceneWasLoaded(int buildIndex, string sceneName)
@@ -92,7 +97,7 @@ public class TrackerMod : MelonMod
         if (Time.realtimeSinceStartup >= _nextRefresh)
         {
             _nextRefresh = Time.realtimeSinceStartup + 0.5f;
-            Guard("estado", RefreshState, () => { _content = _fullContent = null; _run = null; _tracks = new(); });
+            Guard("estado", RefreshState, () => { _content = _fullContent = _chosenCard = null; _run = null; _tracks = new(); });
         }
         Guard("preparo", () => _setup = _advisor != null && Selected.Count > 0 && !_listOpen ? _game.ReadSetup() : null, () => _setup = null);
         // Sem nada a mostrar, desenha mais uma vez: é o que tira da tela o que estava lá.
@@ -245,6 +250,8 @@ public class TrackerMod : MelonMod
         return new(p.x, Screen.height - p.y);
     }
 
+    static (bool Pressed, bool Held) LeftButton(Mouse m) => (m.leftButton.wasPressedThisFrame, m.leftButton.isPressed);
+
     void HandleList()
     {
         var kb = Keyboard.current;
@@ -252,8 +259,39 @@ public class TrackerMod : MelonMod
         if (!_listOpen || Mouse.current is not { } m) return;
         var mouse = MousePosition();
         _ui.Scroll(m.scroll.ReadValue().y, _rows.Count);
-        if (m.leftButton.wasPressedThisFrame && _ui.RowIndexAt(_rows.Count, mouse) is >= 0 and var i) Toggle(_rows[i]);
+        var (pressed, held) = LeftButton(m);
+        // Enquanto arrasta a barra, o mouse não aponta para nenhuma linha.
+        if (_ui.Drag(pressed, held, _rows.Count, mouse)) mouse = new(-1, -1);
+        if (pressed && _ui.RowIndexAt(_rows.Count, mouse) is >= 0 and var i) Toggle(_rows[i]);
         _ui.ShowList(_rows, Selected, mouse);
+        ShowCard(_ui.RowIndexAt(_rows.Count, mouse) is >= 0 and var h ? _rows[h].Id : null);
+    }
+
+    /// <summary>A conquista cujo card está pronto; nulo refaz o conteúdo.</summary>
+    string? _cardId;
+    /// <summary>Card: a conquista sob o mouse. ChosenCard: as marcadas.</summary>
+    BoxContent? _card, _chosenCard;
+
+    /// <summary>Card completo da conquista sob o mouse na lista. Nulo: o mouse não está em nenhuma.</summary>
+    void ShowCard(string? id)
+    {
+        if (id != null && id != _cardId)
+        {
+            _card = _advisor != null && _game.ReadAchievement(id) is { } a ? new(DescribeInList(TrackOf(a), _advisor)) : null;
+            _cardId = id;
+        }
+        _ui.ShowCards(_chosenCard, id == null ? null : _card);
+    }
+
+    /// <summary>Fora de partida entra também a exigência de pressão, desafio ou genética; numa já concluída não há peças a conferir.</summary>
+    List<BoxLine> DescribeInList(Track t, Advisor advisor)
+    {
+        if (_run != null) return Describe(t, advisor, true);
+        var requirement = new BoxLine(LineKind.Info, _setupAdvisor!.Requirement(t.R));
+        if (t.A.Unlocked) return new() { new(LineKind.Head, t.A.Title), new(LineKind.Info, t.A.Description), requirement, new(LineKind.Success, Completed) };
+        var lines = Describe(t, advisor, true);
+        if (t.R.Setup != null) lines.Insert(1, requirement);
+        return lines;
     }
 
     /// <summary>Marca ou desmarca; "Nenhuma" desmarca tudo. O que não cabe junto não entra.</summary>
@@ -326,6 +364,7 @@ public class TrackerMod : MelonMod
             LoggerInstance.Msg($"Catálogo: {_game.Catalog.Count} evoluções");
         }
         _run = _game.ReadRun();
+        _cardId = null;
         LogRun();
 
         ReadTracks();
@@ -341,6 +380,7 @@ public class TrackerMod : MelonMod
             1 => new(Describe(_tracks[0], _advisor, true)),
             _ => DescribeSeveral(_advisor),
         };
+        _chosenCard = _tracks.Count == 1 ? new(DescribeInList(_tracks[0], _advisor)) : _fullContent;
         var log = _run == null || _fullContent == null ? "" : string.Join(" | ", _fullContent.Lines.Where(l => l.Kind != LineKind.Option).Select(l => l.Count == "" ? l.Text : $"{l.Text} [{l.Count}]"));
         // Os contadores mudam a toda hora: quando só o número mudou, basta uma linha de vez em quando.
         var now = Time.realtimeSinceStartup;
@@ -373,6 +413,7 @@ public class TrackerMod : MelonMod
         {
             if (!t.Open) return new[] { Summary(t) };
             var lines = Objectives(t, advisor, true);
+            if (notes && _run == null && t.R.Setup != null) lines.Insert(1, new(LineKind.Info, _setupAdvisor!.Requirement(t.R)));
             if (notes) AddNotes(lines, t);
             AddHarm(lines, advisor, t.R, run);
             return lines;
