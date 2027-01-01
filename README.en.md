@@ -74,7 +74,7 @@ In Steam, right-click **Everything is Crab** > **Manage** > **Browse local files
 
 ## How to use
 
-1. Press **F8** and click the achievement you want to track. Click it again to remove it. The tracked ones are shown to the left of the list. Hover over an achievement to see its full box on the right, even without tracking it. Scroll with the mouse wheel or by dragging the bar, and close with F8.
+1. Press **F8** and click the achievement you want to track. Click it again to remove it. The tracked ones are shown to the left of the list. Hover over an achievement to see its full box on the right, even without tracking it. Scroll with the mouse wheel or by dragging the bar, and close with F8. During a run, the ones that don't count in it (in Endless, for example) are greyed out; you can still track them for another run. The **Show only valid ones** button, at the top of the list, hides the ones already done, the ones in conflict with those you track and the ones not possible right now, including those that need something you haven't unlocked in the game yet.
 2. A star marks achievements that have advice, and a blue trophy marks the ones that also exist on Steam. For the others, the box shows the description and progress.
 3. Play as usual. The advice appears by itself. The chosen achievement also shows in the corner of the main menu. While you play, the box only shows the goals. On the pause screen, at points of interest (such as the Oasis) and on the evolution and specialization screens it grows to also show the conditions (for example, whether you need to win the run) and a list of optional evolutions that help.
 4. To stop, press F8 and choose **None**.

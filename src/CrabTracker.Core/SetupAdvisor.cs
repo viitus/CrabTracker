@@ -90,6 +90,17 @@ public class SetupAdvisor(IReadOnlyDictionary<string, EvolutionInfo> catalog, Fu
         };
     }
 
+    /// <summary>Por que a partida em curso não serve para a conquista: modo, pressão ou genética; nulo se serve.</summary>
+    public string? WrongNow(Recipe r, Modes current, int pressure, RunState s)
+    {
+        if (WrongMode(r, current, pressure) is { } mode) return mode;
+        var start = lang.T("Não vale nesta partida: ", "Doesn't count this run: ");
+        if (current == Modes.Pressure && r.Setup?.Pressure is { } need && pressure < need) return start + lang.T("precisa de Pressão ", "needs Pressure ") + need;
+        if (r.Setup?.AvoidGenetic is { } avoid && s.Genetics?.Contains(avoid) == true)
+            return start + lang.T($"a genética {geneticName(avoid)} está em uso", $"genetic {geneticName(avoid)} is in use");
+        return WrongRun(r, s);
+    }
+
     /// <summary>Aviso quando a genética exigida falta na partida ou já foi desperdiçada; nulo se está tudo certo.</summary>
     public string? WrongRun(Recipe r, RunState s)
     {
@@ -99,6 +110,35 @@ public class SetupAdvisor(IReadOnlyDictionary<string, EvolutionInfo> catalog, Fu
         return lang.T("Não dá mais nesta partida: ", "No longer possible this run: ") + n
             + (n == 1 ? lang.T(" escolha sem o ícone de DNA", " choice without the DNA icon") : lang.T(" escolhas sem o ícone de DNA", " choices without the DNA icon"));
     }
+
+    /// <summary>O que falta liberar no jogo antes de a conquista ser possível; nulo se nada falta.</summary>
+    public string? NotYet(Recipe r, Unlocks u)
+    {
+        var start = lang.T("Falta liberar ", "Not unlocked yet: ");
+        string From(string key) => lang.T(", da conquista ", ", from the achievement ") + u.Locked[key];
+        if ((r.Setup?.Pressure ?? (r.Modes == Modes.Endless ? EndlessPressure : 0)) is var need && u.Pressure < need) return start + lang.T("a Pressão ", "Pressure ") + need;
+        if (r.Modes == Modes.Challenges && !u.Challenges) return start + lang.T("os Desafios", "Challenges");
+        if (r.Setup?.Genetic is { } g && u.Locked.ContainsKey(Unlocks.Genetic(g))) return start + lang.T("a genética ", "genetic ") + geneticName(g) + From(Unlocks.Genetic(g));
+        foreach (var p in r.Parts)
+        {
+            if (LockedOn(p.EvolutionId, u, new()) is { } id) return start + NameOf(id) + From(id);
+            if (p.SpecializationId is { } spec && u.Locked.ContainsKey(spec)) return start + lang.T("uma especialização de ", "a specialisation of ") + NameOf(p.EvolutionId) + From(spec);
+        }
+        return null;
+    }
+
+    /// <summary>A própria evolução, se travada, ou a que trava o único caminho até ela.</summary>
+    string? LockedOn(string id, Unlocks u, HashSet<string> above)
+    {
+        if (u.Locked.ContainsKey(id)) return id;
+        if (!above.Add(id) || !catalog.TryGetValue(id, out var e)) return null;
+        var found = e.Requires.Where(g => g.Count > 0).Select(g => g.Select(q => LockedOn(q.EvolutionId, u, above)).ToList())
+            .FirstOrDefault(g => g.All(x => x != null))?[0];
+        above.Remove(id);
+        return found;
+    }
+
+    string NameOf(string id) => catalog.TryGetValue(id, out var e) ? e.Name : id;
 
     const int EndlessPressure = 10;
 

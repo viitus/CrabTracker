@@ -74,7 +74,7 @@ Na Steam, clique com o botão direito em **Everything is Crab** > **Gerenciar** 
 
 ## Como usar
 
-1. Aperte **F8** e clique na conquista que quer acompanhar. Clique de novo para desmarcar. As marcadas ficam à esquerda da lista. Passe o mouse sobre uma conquista para ver o card completo dela à direita, mesmo sem marcar. Role com a roda do mouse ou arrastando a barra, e feche com F8.
+1. Aperte **F8** e clique na conquista que quer acompanhar. Clique de novo para desmarcar. As marcadas ficam à esquerda da lista. Passe o mouse sobre uma conquista para ver o card completo dela à direita, mesmo sem marcar. Role com a roda do mouse ou arrastando a barra, e feche com F8. Durante uma partida, ficam apagadas as que não valem nela (no Infinito, por exemplo); ainda dá para marcá-las para outra partida. O botão **Mostrar só as válidas**, no topo da lista, esconde as já feitas, as que conflitam com as marcadas e as que não dá para fazer agora, inclusive por falta de algo que você ainda não liberou no jogo.
 2. A estrela marca as conquistas que têm avisos, e o troféu azul marca as que também existem na Steam. Nas outras, a caixa mostra a descrição e o progresso.
 3. Jogue normalmente. Os avisos aparecem sozinhos. A conquista escolhida também aparece no canto do menu principal. Durante o jogo, a caixa mostra só os objetivos. Na pausa, nos pontos de interesse (como o Oásis) e nas telas de escolher evolução e especialização, ela cresce e mostra também as condições (por exemplo, se é preciso vencer a partida) e uma lista de evoluções opcionais que ajudam.
 4. Para parar, aperte F8 e escolha **Nenhuma**.

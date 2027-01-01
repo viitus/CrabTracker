@@ -1,7 +1,10 @@
 using CrabTracker.Core;
 using Il2Cpp;
 using Il2CppUnlockables.Achievements;
+using Il2CppUnlockables.Challenges;
+using Il2CppUnlockables.Difficulties;
 using Il2CppUnlockables.Genetics;
+using Il2CppUnlockables.Rewards;
 using Il2CppWorld;
 using Il2CppWorld.Characters;
 using Il2CppWorld.Evolutions;
@@ -160,6 +163,30 @@ partial class GameReader
         foreach (var id in Enum.GetValues<EAchievement>())
             if (Read(m, id) is { } a) list.Add(a);
         return list;
+    }
+
+    /// <summary>O jogo libera evoluções, especializações e genéticas como recompensa de conquistas.</summary>
+    public Unlocks ReadUnlocks()
+    {
+        var locked = new Dictionary<string, string>();
+        var m = AchievementsRuntimeManager.Instance;
+        if (m != null && m.UnlockRequirementsData != null)
+            foreach (var id in Enum.GetValues<EAchievement>())
+            {
+                if (!m.UnlockRequirementsData.TryGetData(id, out var a) || a == null || a._rewards == null || m.IsUnlocked(id)) continue;
+                for (var i = 0; i < a._rewards.Count; i++)
+                {
+                    var r = a._rewards[i];
+                    var key = r?.TryCast<EvolutionReward>() is { } evo ? evo._evolutionAbilityId.ToString()
+                        : r?.TryCast<SpecialisationReward>() is { } spec ? spec._specializationAbilityId.ToString()
+                        : r?.TryCast<GeneticReward>() is { } gen ? Unlocks.Genetic(gen._genetic.ToString()) : null;
+                    if (key != null) locked.TryAdd(key, a.Title ?? id.ToString());
+                }
+            }
+        // Sem resposta do jogo, não esconde nada.
+        var pressures = DifficultiesRuntimeManager.Instance;
+        var challenges = ChallengeRuntimeManager.Instance;
+        return new(locked, pressures == null ? 20 : (int)pressures.HighestUnlockedRegularDifficulty, challenges == null || challenges.AreChallengesUnlocked());
     }
 
     public AchievementInfo? ReadAchievement(string id)

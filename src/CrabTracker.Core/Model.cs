@@ -54,6 +54,13 @@ public record RunState(
     public int StubbornMisses { get; init; }
 }
 
+/// <summary>O que o jogador já liberou. Locked: evolução, especialização ou genética ainda travada -> conquista que a dá.</summary>
+public record Unlocks(IReadOnlyDictionary<string, string> Locked, int Pressure = 20, bool Challenges = true)
+{
+    /// <summary>Genéticas e evoluções podem ter o mesmo nome no jogo.</summary>
+    public static string Genetic(string id) => "Genetic:" + id;
+}
+
 public enum Verdict { None, Needed, Prerequisite, Blocks, Helps, Hurts }
 public enum PartStatus { Done, Missing, Locked, Lost }
 public record Advice(Verdict Verdict, string? AffectedEvolutionId);

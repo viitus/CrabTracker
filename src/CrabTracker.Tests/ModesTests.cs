@@ -63,6 +63,32 @@ public class ModesTests
         Assert.Equal("Só vale no Infinito (Pressão 10 ou maior)", Pt.WrongMode(In(Modes.Endless), Modes.Pressure, 9));
     }
 
+    static RunState Run(params string[] genetics) => new(new Dictionary<string, int>(), new Dictionary<string, string>(), new HashSet<string>()) { Genetics = genetics.ToHashSet() };
+
+    [Theory]
+    [InlineData(Modes.Pressure, Modes.Endless, 10, "Não vale no Infinito")]
+    [InlineData(Modes.Pressure, Modes.Challenges, 0, "Não vale em Desafios")]
+    [InlineData(Modes.Pressure, Modes.Exploration, 0, "Não vale no modo Exploração")]
+    [InlineData(Modes.Challenges, Modes.Pressure, 5, "Não vale em Partidas de Pressão")]
+    [InlineData(Modes.Endless, Modes.Endless, 10, null)]
+    [InlineData(Modes.Pressure | Modes.Challenges, Modes.Challenges, 0, null)]
+    public void TellsWhyTheCurrentRunDoesNotCount(Modes worksIn, Modes playing, int pressure, string? why) =>
+        Assert.Equal(why, Pt.WrongNow(In(worksIn), playing, pressure, Run()));
+
+    [Fact]
+    public void RunOfTheRightModeStillNeedsThePressureAndTheGenetic()
+    {
+        var hard = In(Modes.Pressure, new(Pressure: 20));
+        Assert.Equal("Não vale nesta partida: precisa de Pressão 20", Pt.WrongNow(hard, Modes.Pressure, 19, Run()));
+        Assert.Equal("Doesn't count this run: needs Pressure 20", En.WrongNow(hard, Modes.Pressure, 1, Run()));
+        Assert.Null(Pt.WrongNow(hard, Modes.Pressure, 20, Run()));
+        var hoarder = In(Modes.Pressure, new(AvoidGenetic: "Simple"));
+        Assert.Equal("Não vale nesta partida: a genética Simple está em uso", Pt.WrongNow(hoarder, Modes.Pressure, 1, Run("Simple")));
+        Assert.Equal("Doesn't count this run: genetic Simple is in use", En.WrongNow(hoarder, Modes.Pressure, 1, Run("Simple")));
+        Assert.Null(Pt.WrongNow(hoarder, Modes.Pressure, 1, Run("Vegan")));
+        Assert.Equal("Não vale nesta partida: falta a genética Stubborn", Pt.WrongNow(In(Modes.Pressure, new(Genetic: "Stubborn")), Modes.Pressure, 1, Run()));
+    }
+
     /// <summary>As regras escritas nas receitas têm de combinar com os modos que o jogo declara.</summary>
     [Fact]
     public void ShippedRecipesAgreeWithTheModesOfTheGame()

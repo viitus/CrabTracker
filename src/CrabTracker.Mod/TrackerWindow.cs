@@ -11,9 +11,9 @@ enum LineKind { Head, HeadDone, HeadLost, Done, Missing, Lost, Locked, Info, War
 record BoxLine(LineKind Kind, string Text, string Count = "");
 /// <summary>Smaller: versão mais curta, usada quando esta não cabe no lugar.</summary>
 record BoxContent(IReadOnlyList<BoxLine> Lines, BoxContent? Smaller = null);
-/// <summary>Clash e Reason: se a conquista cabe na mesma partida das que já estão marcadas.</summary>
+/// <summary>Clash e Reason: se a conquista cabe na mesma partida das que já estão marcadas. Wrong: por que ela não sai agora, na partida em curso ou por falta de algo a liberar.</summary>
 record ListRow(string? Id, string Title, string Description, string Where, string Count, bool Star, bool Unlocked, bool OnSteam,
-    Clash Clash = Clash.None, string Reason = "");
+    Clash Clash = Clash.None, string Reason = "", string? Wrong = null);
 enum BadgeStyle { Good, Hint, Help, Hurt, Bad }
 /// <summary>Onde o selo encosta: borda de baixo da carta, borda de cima da especialização ou topo de um quadro pequeno.</summary>
 enum BadgePlace { CardBottom, CardTop, Tile }
@@ -32,8 +32,8 @@ record BoxPlace(float Left, float Top, float Width, float Bottom = 270, bool Tig
 /// </summary>
 class TrackerWindow
 {
-    const int Rows = 8, RowStep = 20;
-    const float ListW = 211, ListH = 240, Pad = 5;
+    const int Rows = 7, RowStep = 20;
+    const float ListW = 211, ListH = 240, Pad = 5, RowsY = 49, FilterY = 30, FilterH = 15;
 
     readonly GameSkin _skin;
     GameObject? _hudRoot, _listRoot, _box, _panel, _card, _chosen;
@@ -233,7 +233,7 @@ class TrackerWindow
         _scroll = Math.Clamp(_scroll, 0, Math.Max(0, count - Rows));
     }
 
-    const float BarX = 193, BarY = 30;
+    const float BarX = 193, BarY = RowsY;
     static ScrollBar Bar(int count) => new(Rows * RowStep - 2, Rows, count);
 
     /// <summary>Arrasta a barra de rolagem. Verdadeiro enquanto o mouse a segura, mesmo que ele saia de cima dela.</summary>
@@ -248,10 +248,12 @@ class TrackerWindow
         return true;
     }
 
-    public void ShowList(IReadOnlyList<ListRow> rows, IReadOnlyList<string> selected, Vector2 mousePx)
+    /// <param name="valid">Quantas conquistas dá para fazer e marcar agora.</param>
+    public void ShowList(IReadOnlyList<ListRow> rows, IReadOnlyList<string> selected, Vector2 mousePx, bool onlyValid, int valid)
     {
         var hover = RowIndexAt(rows.Count, mousePx);
-        var key = $"{_skin.Version}|{Lang}|{_scroll}|{hover}|{string.Join(",", selected)}|{Screen.width}x{Screen.height}";
+        var overFilter = OverFilter(mousePx);
+        var key = $"{_skin.Version}|{Lang}|{_scroll}|{hover}|{overFilter}|{onlyValid}|{valid}|{rows.Count}|{string.Join(",", selected)}|{Screen.width}x{Screen.height}";
         if (_panel != null && key == _listKey) return;
         _listKey = key;
         Destroy(ref _panel);
@@ -260,16 +262,20 @@ class TrackerWindow
         _panel = panel.gameObject;
         var p = panel.transform;
         NewText(p, Lang.T($"Conquistas acompanhadas: {selected.Count}/{Several.Limit}", $"Tracked achievements: {selected.Count}/{Several.Limit}"), 14, GameSkin.Ink, 10, 8, ListW - 20, 18, bold: true, align: TextAlignmentOptions.Center);
+        NewImage(p, "Filtro", onlyValid ? "boxes" : overFilter ? "boxes_hovered" : "boxes_empty", 10, FilterY, 191, FilterH);
+        NewIcon(p, onlyValid ? "check_icon" : "locked_box", 14, FilterY + 3, 9);
+        NewText(p, Lang.T("Mostrar só as válidas", "Show only valid ones"), 10, GameSkin.Ink, 27, FilterY, 130, FilterH, align: TextAlignmentOptions.Left);
+        NewText(p, valid.ToString(), 10, GameSkin.Value, 157, FilterY, 40, FilterH, align: TextAlignmentOptions.Right);
         for (var i = 0; i < Rows && i + _scroll < rows.Count; i++)
         {
             var index = i + _scroll;
             var row = rows[index];
-            var y = 30 + i * RowStep;
+            var y = RowsY + i * RowStep;
             var chosen = row.Id == null ? selected.Count == 0 : selected.Contains(row.Id);
             var bg = chosen ? "boxes" : index == hover ? "boxes_hovered" : "boxes_empty";
             var line = NewImage(p, "Linha", bg, 10, y, 180, 18);
-            // Não cabe na mesma partida das marcadas: fica apagada.
-            var blocked = !chosen && row.Clash == Clash.Conflict;
+            // Não cabe na mesma partida das marcadas, ou não vale na que está em curso: fica apagada.
+            var blocked = !chosen && (row.Clash == Clash.Conflict || row.Wrong != null);
             if (blocked) line.color *= GameSkin.BlockedTint;
             if (row.Unlocked) NewIcon(p, "check_icon", 13, y + 4, 10);
             else if (row.Star) NewIcon(p, "star_icon_big", 13, y + 4, 10);
@@ -283,21 +289,34 @@ class TrackerWindow
             NewImage(p, "Trilho", "slider_bar_box", BarX, BarY, 10, bar.Track);
             NewImage(p, "Alca", "slider_bar", BarX + 1, BarY + bar.TopOf(_scroll), 8, bar.Handle);
         }
-        var shown = hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected.FirstOrDefault());
-        NewText(p, shown?.Description ?? "", 9, GameSkin.Soft, 12, 189, ListW - 24, 28, wrap: true);
-        if (shown is { Clash: not Clash.None })
+        // Nenhuma válida e nenhuma marcada: sobra só a linha "Nenhuma", e sem explicação pareceria defeito.
+        if (onlyValid && rows.Count <= 1)
+            NewText(p, Lang.T("Nenhuma conquista que falta pode ser feita agora.", "None of your missing achievements can be done right now."), 10, GameSkin.Soft, 20, RowsY + 2 * RowStep, 160, 40, wrap: true, align: TextAlignmentOptions.Top);
+        var shown = overFilter ? null : hover >= 0 ? rows[hover] : rows.FirstOrDefault(r => r.Id == selected.FirstOrDefault());
+        NewText(p, overFilter ? Lang.T("Esconde as já feitas, as que conflitam com as marcadas e as que não dá para fazer agora.", "Hides the ones already done, in conflict with the tracked ones or not possible right now.") : shown?.Description ?? "", 9, GameSkin.Soft, 12, 189, ListW - 24, 28, wrap: true);
+        // O conflito vem primeiro porque impede marcar; a que só não vale agora ainda pode ser marcada para a próxima.
+        var why = shown is { Clash: Clash.Conflict } ? shown.Reason
+            : shown?.Wrong is { } wrong ? wrong + (selected.Contains(shown.Id!) ? "." : Lang.T(". Dá para marcar mesmo assim.", ". You can still track it."))
+            : shown?.Reason ?? "";
+        if (why != "")
         {
-            NewText(p, shown.Reason, 8, GameSkin.Bad, 12, 217, ListW - 24, 18, wrap: true);
+            NewText(p, why, 8, GameSkin.Bad, 12, 217, ListW - 24, 18, wrap: true);
             return;
         }
         NewText(p, shown?.Where ?? "", 8, GameSkin.Value, 12, 217, ListW - 24, 9);
         NewText(p, Lang.T("Clique marca ou desmarca, F8 fecha. Estrela: tem avisos. Troféu: na Steam.", "Click to add or remove, F8 closes. Star: has advice. Trophy: on Steam."), 7, GameSkin.Ink, 12, 226, ListW - 24, 9);
     }
 
+    public bool OverFilter(Vector2 mousePx)
+    {
+        float x = mousePx.x / K - PanelX - 10, y = mousePx.y / K - PanelY - FilterY;
+        return x >= 0 && x <= 191 && y >= 0 && y <= FilterH;
+    }
+
     /// <summary>Linha sob o mouse (pixels, origem no topo), ou -1.</summary>
     public int RowIndexAt(int count, Vector2 mousePx)
     {
-        float x = mousePx.x / K - PanelX - 10, y = mousePx.y / K - PanelY - 30;
+        float x = mousePx.x / K - PanelX - 10, y = mousePx.y / K - PanelY - RowsY;
         if (x < 0 || x > 180 || y < 0) return -1;
         var i = (int)(y / RowStep);
         return i < Rows && y % RowStep <= 18 && i + _scroll < count ? i + _scroll : -1;

@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.4", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.5", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -31,7 +31,8 @@ public class TrackerMod : MelonMod
     float _rereadNames = float.MaxValue;
 
     bool _listOpen;
-    List<ListRow> _rows = new();
+    /// <summary>AllRows: a lista inteira. Rows: o que aparece, conforme o botão "só as válidas".</summary>
+    List<ListRow> _allRows = new(), _rows = new();
     float _nextRefresh = 10f;
     /// <summary>Durante o jogo, só os objetivos; na escolha de evolução, também as condições e o que ajuda.</summary>
     BoxContent? _content, _fullContent;
@@ -80,7 +81,7 @@ public class TrackerMod : MelonMod
     Track TrackOf(AchievementInfo a)
     {
         var r = RecipeOf(a);
-        var wrong = _run == null ? null : _setupAdvisor!.WrongMode(r, GameReader.CurrentMode, GameReader.CurrentPressure) ?? _setupAdvisor.WrongRun(r, _run);
+        var wrong = _run == null ? null : _setupAdvisor!.WrongNow(r, GameReader.CurrentMode, GameReader.CurrentPressure, _run);
         return new(a, r, !a.Unlocked && wrong == null && !(_run != null && _advisor!.IsLost(r, _run)), wrong);
     }
 
@@ -262,10 +263,25 @@ public class TrackerMod : MelonMod
         var (pressed, held) = LeftButton(m);
         // Enquanto arrasta a barra, o mouse não aponta para nenhuma linha.
         if (_ui.Drag(pressed, held, _rows.Count, mouse)) mouse = new(-1, -1);
-        if (pressed && _ui.RowIndexAt(_rows.Count, mouse) is >= 0 and var i) Toggle(_rows[i]);
-        _ui.ShowList(_rows, Selected, mouse);
+        if (pressed && _ui.OverFilter(mouse))
+        {
+            _settings.OnlyValid = !_settings.OnlyValid;
+            _settings.Save(SettingsPath);
+            FilterRows();
+            _ui.OpenList(FirstSelectedRow);
+        }
+        else if (pressed && _ui.RowIndexAt(_rows.Count, mouse) is >= 0 and var i) Toggle(_rows[i]);
+        _ui.ShowList(_rows, Selected, mouse, _settings.OnlyValid, _allRows.Count(Valid));
         ShowCard(_ui.RowIndexAt(_rows.Count, mouse) is >= 0 and var h ? _rows[h].Id : null);
     }
+
+    int FirstSelectedRow => _rows.FindIndex(r => r.Id != null && Selected.Contains(r.Id));
+
+    /// <summary>Ainda não feita, possível agora e sem conflito com as marcadas.</summary>
+    static bool Valid(ListRow r) => r.Id != null && !r.Unlocked && r.Wrong == null && r.Clash != Clash.Conflict;
+
+    /// <summary>As marcadas ficam sempre à vista, para poderem ser desmarcadas.</summary>
+    void FilterRows() => _rows = _settings.OnlyValid ? _allRows.Where(r => r.Id == null || Selected.Contains(r.Id) || Valid(r)).ToList() : _allRows;
 
     /// <summary>A conquista cujo card está pronto; nulo refaz o conteúdo.</summary>
     string? _cardId;
@@ -308,22 +324,33 @@ public class TrackerMod : MelonMod
     {
         if (_listOpen) { _listOpen = false; _ui.CloseList(); return; }
         if (!_skin.Ready() || _game.ReadAchievements() is not { } all) return;
-        _rows = new() { new(null, _lang.T("Nenhuma", "None"), _lang.T("Não acompanhar nenhuma conquista.", "Don't track any achievement."), "", "", false, false, false) };
-        _rows.AddRange(all.OrderBy(a => a.Unlocked).ThenByDescending(a => _recipes.ContainsKey(a.Id))
+        _allRows = new() { new(null, _lang.T("Nenhuma", "None"), _lang.T("Não acompanhar nenhuma conquista.", "Don't track any achievement."), "", "", false, false, false) };
+        _allRows.AddRange(all.OrderBy(a => a.Unlocked).ThenByDescending(a => _recipes.ContainsKey(a.Id))
             .Select(a => new ListRow(a.Id, a.Title, a.Description, _setupAdvisor?.Where(new(a.Id, "", "", Array.Empty<Part>()) { Modes = a.Modes }) ?? "",
                 Progress(a), _recipes.ContainsKey(a.Id), a.Unlocked, a.OnSteam)));
         MarkClashes();
         _listOpen = true;
-        _ui.OpenList(_rows.FindIndex(r => r.Id == Selected.FirstOrDefault()));
+        _ui.OpenList(FirstSelectedRow);
     }
 
-    /// <summary>Marca na lista o que não cabe na mesma partida das escolhidas. Uma já concluída não disputa a partida.</summary>
+    /// <summary>Por que a conquista não sai mais na partida em curso; nulo fora de partida, se ela ainda pode sair ou se já saiu.</summary>
+    string? WrongInRun(string id)
+    {
+        if (_run == null || _advisor == null || _game.ReadAchievement(id) is not { Unlocked: false } a) return null;
+        var t = TrackOf(a);
+        return t.Wrong ?? (t.Open ? null : _lang.T("Não dá mais nesta partida: falta uma peça que não pode mais vir", "No longer possible this run: a piece can't show up anymore"));
+    }
+
+    /// <summary>Marca na lista o que não vale na partida em curso, o que depende de algo ainda não liberado e o que não cabe junto das escolhidas. Uma já concluída não disputa a partida.</summary>
     void MarkClashes()
     {
         var chosen = Selected.Select(_game.ReadAchievement).Where(a => a is { Unlocked: false }).Select(a => (a!.Title, Recipe: RecipeOf(a))).ToList();
-        for (var i = 0; i < _rows.Count; i++)
+        var unlocks = _game.ReadUnlocks();
+        for (var i = 0; i < _allRows.Count; i++)
         {
-            var row = _rows[i] with { Clash = Clash.None, Reason = "" };
+            var row = _allRows[i] with { Clash = Clash.None, Reason = "", Wrong = null };
+            if (row is { Id: { } x, Unlocked: false })
+                row = row with { Wrong = WrongInRun(x) ?? (_game.ReadAchievement(x) is { } info ? _setupAdvisor?.NotYet(RecipeOf(info), unlocks) : null) };
             if (row.Id is { } id)
             {
                 if (!row.Unlocked && _pairAdvisor is { } pairs && _game.ReadAchievement(id) is { } a)
@@ -333,8 +360,9 @@ public class TrackerMod : MelonMod
                 if (row.Clash != Clash.Conflict && Selected.Count >= Several.Limit && !Selected.Contains(id))
                     row = row with { Clash = Clash.Conflict, Reason = _lang.T($"Já há {Several.Limit} marcadas: desmarque uma para trocar.", $"{Several.Limit} already tracked: remove one to swap.") };
             }
-            _rows[i] = row;
+            _allRows[i] = row;
         }
+        FilterRows();
     }
 
     /// <summary>Trocar o idioma no menu do jogo troca também os textos do mod e os nomes guardados.</summary>

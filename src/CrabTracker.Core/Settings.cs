@@ -10,6 +10,9 @@ public class Settings
     public string? SelectedAchievementId { get; set; }
     public List<string> SelectedAchievementIds { get; set; } = new();
 
+    /// <summary>Mostrar na lista só as conquistas que dá para fazer e marcar.</summary>
+    public bool OnlyValid { get; set; }
+
     /// <summary>Distância da caixa até a direita e o topo durante a partida, em unidades da interface do jogo (tela de 480 x 270).</summary>
     public float BoxRight { get; set; } = 12;
     public float BoxTop { get; set; } = 27;
