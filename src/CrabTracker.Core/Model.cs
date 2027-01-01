@@ -48,6 +48,10 @@ public record RunState(
 {
     /// <summary>Evoluções e especializações banidas pelo desafio em curso.</summary>
     public IReadOnlySet<string> Banned { get; init; } = new HashSet<string>();
+    /// <summary>Genéticas em uso; nulo se não deu para saber.</summary>
+    public IReadOnlySet<string>? Genetics { get; init; }
+    /// <summary>Quantas vezes o jogador pegou uma carta que não era a escolha de Teimoso.</summary>
+    public int StubbornMisses { get; init; }
 }
 
 public enum Verdict { None, Needed, Prerequisite, Blocks, Helps, Hurts }

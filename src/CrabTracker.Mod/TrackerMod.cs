@@ -5,7 +5,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.3", "CrabTracker")]
+[assembly: MelonInfo(typeof(TrackerMod), "CrabTracker", "0.9.4", "CrabTracker")]
 [assembly: MelonGame("Odd Dreams Digital", "Everything is Crab")]
 
 namespace CrabTracker.Mod;
@@ -80,7 +80,7 @@ public class TrackerMod : MelonMod
     Track TrackOf(AchievementInfo a)
     {
         var r = RecipeOf(a);
-        var wrong = _run == null ? null : _setupAdvisor!.WrongMode(r, GameReader.CurrentMode, GameReader.CurrentPressure);
+        var wrong = _run == null ? null : _setupAdvisor!.WrongMode(r, GameReader.CurrentMode, GameReader.CurrentPressure) ?? _setupAdvisor.WrongRun(r, _run);
         return new(a, r, !a.Unlocked && wrong == null && !(_run != null && _advisor!.IsLost(r, _run)), wrong);
     }
 
@@ -396,7 +396,7 @@ public class TrackerMod : MelonMod
     /// <summary>Uma linha: o nome e o contador, ou o que aconteceu com a conquista.</summary>
     BoxLine Summary(Track t) =>
         t.A.Unlocked ? new(LineKind.HeadDone, t.A.Title, _lang.T("concluída", "done"))
-        : t.Wrong != null ? new(LineKind.HeadLost, t.A.Title, _lang.T("não vale", "wrong mode"))
+        : t.Wrong != null ? new(LineKind.HeadLost, t.A.Title, _lang.T("não vale", "not valid"))
         : !t.Open ? new(LineKind.HeadLost, t.A.Title, _lang.T("perdida", "lost"))
         : new(LineKind.Head, t.A.Title, Progress(t.A, t.R) is var p && (p != "" || _run == null) ? p : Objectives(t, _advisor!)[0].Count);
 
@@ -543,14 +543,20 @@ public class TrackerMod : MelonMod
             foreach (var t in _setup.GeneticTiles) AddTile(t.Id, t.Screen, r => setup.ForGenetic(r, t.Id, _setup.Splicing));
         }
         else if (!_listOpen && _advisor != null && _run != null && _skin.Ready())
-            foreach (var c in _game.ReadCards())
+        {
+            var cards = _game.ReadCards();
+            foreach (var c in cards)
             {
-                var all = open.Select(t => c.SpecializationId == null
+                var all = open.Select(t => c.EvolutionId == "" ? new(Verdict.None, null) : c.SpecializationId == null
                     ? _advisor.ForEvolution(t.R, _run, c.EvolutionId, c.Rarity)
                     : _advisor.ForSpecialization(t.R, _run, c.EvolutionId, c.SpecializationId)).ToList();
+                var recommended = all.Any(x => x.Verdict is Verdict.Needed or Verdict.Prerequisite or Verdict.Helps);
+                for (var i = 0; i < open.Count; i++)
+                    if (Stubborn.Wanted(open[i].R)) all[i] = new(Stubborn.For(c.Stubborn, cards.Any(x => x.Stubborn), recommended), null);
                 if (Several.Worst(all.Select(x => x.Verdict).ToList()) is { } w)
                     badges.Add(CardBadge(c, open[w.Index], all[w.Index], open.Where((_, i) => all[i].Verdict == all[w.Index].Verdict).Select(t => t.A.Title).ToList()));
             }
+        }
         _ui.ShowBadges(badges);
         var log = string.Join("; ", badges.Select(b => $"{b.Key} = {b.Text}"));
         if (log != _lastBadgeLog && log != "") LoggerInstance.Msg("Selos: " + log);
@@ -594,7 +600,8 @@ public class TrackerMod : MelonMod
     void LogRun()
     {
         var text = _run == null ? "sem partida" : $"{_run.Levels.Count} evoluções: " +
-            string.Join(", ", _run.Levels.Select(l => $"{l.Key}={l.Value}" + (_run.Specializations.TryGetValue(l.Key, out var s) ? $"[{s}]" : "")));
+            string.Join(", ", _run.Levels.Select(l => $"{l.Key}={l.Value}" + (_run.Specializations.TryGetValue(l.Key, out var s) ? $"[{s}]" : ""))) + (_run.Genetics is { Count: > 0 } g ? $" | genéticas: {string.Join(", ", g)}" : "")
+            + (_run.StubbornMisses > 0 ? $" | sem a escolha de Teimoso: {_run.StubbornMisses}" : "");
         if (text == _lastRunLog) return;
         _lastRunLog = text;
         LoggerInstance.Msg("Partida: " + text);

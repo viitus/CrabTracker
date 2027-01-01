@@ -90,6 +90,16 @@ public class SetupAdvisor(IReadOnlyDictionary<string, EvolutionInfo> catalog, Fu
         };
     }
 
+    /// <summary>Aviso quando a genética exigida falta na partida ou já foi desperdiçada; nulo se está tudo certo.</summary>
+    public string? WrongRun(Recipe r, RunState s)
+    {
+        if (r.Setup?.Genetic is not { } need || s.Genetics is not { } used) return null;
+        if (!used.Contains(need)) return lang.T("Não vale nesta partida: falta a genética ", "Doesn't count this run: missing genetic ") + geneticName(need);
+        if (!Stubborn.Wanted(r) || s.StubbornMisses is not (> 0 and var n)) return null;
+        return lang.T("Não dá mais nesta partida: ", "No longer possible this run: ") + n
+            + (n == 1 ? lang.T(" escolha sem o ícone de DNA", " choice without the DNA icon") : lang.T(" escolhas sem o ícone de DNA", " choices without the DNA icon"));
+    }
+
     const int EndlessPressure = 10;
 
     /// <summary>Exploração fica de fora do texto: só valem nela o tutorial, abrir o Discord e juntar todas as genéticas.</summary>

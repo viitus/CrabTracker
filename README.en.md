@@ -93,7 +93,7 @@ With two or three picked, the box shows one line per achievement while you play,
 
 | Badge on the card | What it means |
 |---|---|
-| **NEEDED** | It's a piece of the achievement. |
+| **NEEDED** | It's a piece of the achievement. For Hardheaded, it's the card with the DNA icon. |
 | **PREREQUISITE** | It unlocks a piece of the achievement, directly or in more than one step. |
 | **BLOCKS** | It rules out a piece of the achievement. Avoid it. |
 | **HELPS** | It makes things easier, but isn't required. |

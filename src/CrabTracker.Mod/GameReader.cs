@@ -15,7 +15,8 @@ using UnityEngine;
 namespace CrabTracker.Mod;
 
 record AchievementInfo(string Id, string Title, string Description, bool Unlocked, int Progress, int Needed, Modes Modes, bool OnSteam);
-record CardView(string EvolutionId, string? SpecializationId, Rect Screen, int? Rarity = null);
+/// <summary>EvolutionId vazio: opção de um ponto de interesse. Stubborn: tem o ícone de DNA da genética Teimoso.</summary>
+record CardView(string EvolutionId, string? SpecializationId, Rect Screen, int? Rarity = null, bool Stubborn = false);
 
 /// <summary>Full: outra tela do jogo ocupa o lugar da caixa.</summary>
 enum RunScreen { Full, Playing, Evolution, Specialization, Poi, Paused }
@@ -134,7 +135,14 @@ partial class GameReader
         if (set != null) foreach (var id in EvoIds) if (set.Contains(id)) locked.Add(id.ToString());
         var genetics = GeneticsRuntimeManager.Instance;
         _usingExpert = genetics != null && genetics.IsUsingGenetic(EGenetic.Expert);
-        return new(levels, specs, locked) { Banned = CurrentChallenges().SelectMany(c => c.Banned).ToHashSet() };
+        return new(levels, specs, locked)
+        {
+            Banned = CurrentChallenges().SelectMany(c => c.Banned).ToHashSet(),
+            Genetics = genetics == null ? null : GeneticIds.Where(g => genetics.IsUsingGenetic(g)).Select(g => g.ToString()).ToHashSet(),
+            StubbornMisses = genetics == null ? 0 : Math.Max(Misses(genetics._initialGeneticRuntimeLogic), Misses(genetics._secondGeneticRuntimeLogic)),
+        };
+
+        static int Misses(AGeneticRuntimeLogic? g) => g?.TryCast<Il2CppUnlockables.Genetics.Stubborn.Stubborn_GeneticRuntimeLogic>() is { } s ? s._numTimesStubbornNotChosen : 0;
     }
 
     /// <summary>Pontos de afinidade da partida em curso; nulo fora dela.</summary>
@@ -212,6 +220,8 @@ partial class GameReader
     }
     List<Il2CppWorld.UI.GenericTooltip> _tooltips = new();
 
+    static bool HasDna(Il2CppWorld.UI.StubbornMpIcon? icon) => icon != null && IsOn(icon.gameObject);
+
     static bool IsOn(GameObject? o) => o != null && o.activeInHierarchy;
 
     /// <summary>Cartas visíveis agora. Não revela cartas ainda viradas nem as escondidas pela Amnésia.</summary>
@@ -232,6 +242,11 @@ partial class GameReader
             return cards;
         }
 
+        if (gui.IsShowingPoiScreen && gui.PoiChoicePickerUI is { } poi && poi != null && poi._availableCards is { } options)
+            for (var i = 0; i < options.Count; i++)
+                if (options[i] is { } o && o != null && o.IsRevealed && HasDna(o._stubbornMpIcon) && ScreenRect(o) is { } r)
+                    cards.Add(new("", null, r, Stubborn: true));
+
         if (!gui.IsShowingEvolutionPickerScreen) return cards;
         foreach (var picker in new[] { gui.EvolutionPickerUI, gui.EvolutionPickerUI_Touch })
         {
@@ -242,7 +257,7 @@ partial class GameReader
             {
                 var c = picker._availableCards[i];
                 if (c == null || !c.gameObject.activeInHierarchy || c._IsAmnesiac_k__BackingField) continue;
-                if (ScreenRect(c) is { } r) cards.Add(new(c.UpgradeData.EvolutionAbilityId.ToString(), null, r, (int)c.UpgradeData.Rarity));
+                if (ScreenRect(c) is { } r) cards.Add(new(c.UpgradeData.EvolutionAbilityId.ToString(), null, r, (int)c.UpgradeData.Rarity, HasDna(c._stubbornMpIcon)));
             }
         }
         return cards;

@@ -93,7 +93,7 @@ Com duas ou três marcadas, a caixa mostra uma linha por conquista durante o jog
 
 | Selo na carta | O que quer dizer |
 |---|---|
-| **NECESSÁRIA** | É uma peça da conquista. |
+| **NECESSÁRIA** | É uma peça da conquista. No Cabeça-dura, é a carta com o ícone de DNA. |
 | **PRÉ-REQUISITO** | Libera uma peça da conquista, direto ou em mais de uma etapa. |
 | **BLOQUEIA** | Impede uma peça da conquista. Evite. |
 | **AJUDA** | Facilita, mas não é obrigatória. |

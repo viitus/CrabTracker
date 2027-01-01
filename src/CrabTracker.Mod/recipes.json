@@ -291,7 +291,9 @@
   },
   {
     "achievementId": "Feats_Hardheaded",
-    "setup": { "genetic": "Stubborn", "note": "Faça só escolhas de Teimoso", "noteEn": "Pick only Stubborn choices" }
+    "setup": { "genetic": "Stubborn", "note": "Faça só escolhas de Teimoso", "noteEn": "Pick only Stubborn choices" },
+    "tip": "Pegue sempre a carta com o ícone de DNA, também nos pontos de interesse. Trocar as cartas ou pular não conta contra",
+    "tipEn": "Always take the card with the DNA icon, at points of interest too. Rerolling or skipping doesn't count against you"
   },
   {
     "achievementId": "Playstyle_Hoarder",
