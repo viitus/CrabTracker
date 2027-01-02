@@ -35,7 +35,13 @@ public record Recipe(string AchievementId, string Title, string Description, IRe
 
 /// <summary>ChallengeTier: só contam os desafios dessa categoria.</summary>
 public record SetupRule(int? Pressure = null, bool OrHigher = false, string? Genetic = null, string? AvoidGenetic = null,
-    bool ChallengeOnly = false, int? ChallengeTier = null, string? Note = null, string? NoteEn = null);
+    bool ChallengeOnly = false, int? ChallengeTier = null, string? Note = null, string? NoteEn = null)
+{
+    /// <summary>Genéticas que facilitam a conquista, sem serem exigidas.</summary>
+    public IReadOnlyList<GeneticHelp>? GeneticHelps { get; init; }
+}
+
+public record GeneticHelp(string Id, string Why, string WhyEn);
 
 /// <summary>Banned: evoluções e especializações que o desafio não oferece.</summary>
 public record ChallengeInfo(string Id, string Name, IReadOnlySet<string> Banned, string? StartsWith = null, bool RandomEvolutions = false);

@@ -87,7 +87,7 @@ O contador ao lado do nome acompanha o objetivo ao vivo, começando do zero: Cas
 
 Com duas ou três marcadas, a caixa mostra uma linha por conquista durante o jogo e os objetivos de cada uma na escolha de evolução. O selo da carta mostra o aviso mais grave e o nome da conquista, como **BLOQUEIA: Tubarããão!**. Se o aviso vale para mais de uma, os nomes aparecem juntos, como **AJUDA: Amo tartarugas, Rebelde**. Quando não cabem todos, um "+1" conta os que faltam.
 
-![Lista de conquistas aberta com a tecla F8](docs/imagens/lista.jpg)
+![Lista aberta com a tecla F8: o botão "Mostrar só as válidas" no topo, as conquistas marcadas à esquerda e a que está sob o mouse à direita](docs/imagens/lista.jpg)
 
 ### Durante a partida
 

@@ -78,4 +78,19 @@ public class ShippedRecipesTests
             Assert.Equal(r.Tip == null, r.TipEn == null);
         }
     }
+
+    [Theory]
+    [InlineData("Playstyle_Hoarder")]
+    [InlineData("Playstyle_HoarderPlus")]
+    [InlineData("Playstyle_HoarderPlusPlus")]
+    public void HoarderKnowsWhichGeneticsGiveMutagen(string id)
+    {
+        var r = RecipeStore.Load(Path.Combine(AppContext.BaseDirectory, "recipes.json"), m => Assert.Fail(m)).Single(r => r.AchievementId == id);
+        SetupAdvisor A(Lang lang) => new(new Dictionary<string, EvolutionInfo>(), g => g, lang);
+        Assert.Equal(new FitAdvice(Fit.Helps, "dá Pontos de Mutágeno"), A(Lang.Pt).ForGenetic(r, "Stubborn"));
+        Assert.Equal(new FitAdvice(Fit.Helps, "grants Mutagen Points"), A(Lang.En).ForGenetic(r, "Stubborn", splicing: true));
+        Assert.Equal(Fit.Helps, A(Lang.Pt).ForGenetic(r, "Grandiose").Fit);
+        Assert.Equal(Fit.Impossible, A(Lang.Pt).ForGenetic(r, "Simple").Fit);
+        Assert.Equal(Fit.None, A(Lang.Pt).ForGenetic(r, "Standard").Fit);
+    }
 }

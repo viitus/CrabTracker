@@ -45,6 +45,7 @@ public class SetupAdvisor(IReadOnlyDictionary<string, EvolutionInfo> catalog, Fu
             if (need == genetic) return new(Fit.Required, lang.T("a conquista exige", "required by the achievement"));
             if (!splicing) return new(Fit.Impossible, lang.T("precisa de ", "needs ") + geneticName(need));
         }
+        if (r.Setup?.GeneticHelps?.FirstOrDefault(h => h.Id == genetic) is { } help) return new(Fit.Helps, lang.T(help.Why, help.WhyEn));
         if (genetic == VeganGenetic && catalog.TryGetValue(VeganEvolution, out var vegan))
         {
             var banned = r.Parts.Where(p => vegan.Bans.Contains(p.EvolutionId)

@@ -297,21 +297,39 @@
   },
   {
     "achievementId": "Playstyle_Hoarder",
-    "setup": { "avoidGenetic": "Simple" },
+    "setup": {
+      "avoidGenetic": "Simple",
+      "geneticHelps": [
+        { "id": "Stubborn", "why": "dá Pontos de Mutágeno", "whyEn": "grants Mutagen Points" },
+        { "id": "Grandiose", "why": "mais Mutágeno quanto menor você é", "whyEn": "more Mutagen the smaller you are" }
+      ]
+    },
     "helps": [
       { "evolutionId": "Attack_Beak", "specializationId": "Beak_Long" }
     ]
   },
   {
     "achievementId": "Playstyle_HoarderPlus",
-    "setup": { "avoidGenetic": "Simple" },
+    "setup": {
+      "avoidGenetic": "Simple",
+      "geneticHelps": [
+        { "id": "Stubborn", "why": "dá Pontos de Mutágeno", "whyEn": "grants Mutagen Points" },
+        { "id": "Grandiose", "why": "mais Mutágeno quanto menor você é", "whyEn": "more Mutagen the smaller you are" }
+      ]
+    },
     "helps": [
       { "evolutionId": "Attack_Beak", "specializationId": "Beak_Long" }
     ]
   },
   {
     "achievementId": "Playstyle_HoarderPlusPlus",
-    "setup": { "avoidGenetic": "Simple" },
+    "setup": {
+      "avoidGenetic": "Simple",
+      "geneticHelps": [
+        { "id": "Stubborn", "why": "dá Pontos de Mutágeno", "whyEn": "grants Mutagen Points" },
+        { "id": "Grandiose", "why": "mais Mutágeno quanto menor você é", "whyEn": "more Mutagen the smaller you are" }
+      ]
+    },
     "helps": [
       { "evolutionId": "Attack_Beak", "specializationId": "Beak_Long" }
     ]
